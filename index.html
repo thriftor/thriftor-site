@@ -147,9 +147,9 @@ p { margin: 0; }
 .kpi strong { display: block; margin-top: 4px; font-size: 1.2rem; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .kpi.win strong { color: #5EEAB8; }
 .bar { margin-top: 14px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.07); display: flex; overflow: hidden; }
-.bar i:nth-child(1) { width: 66%; background: rgba(255,255,255,.22); }
-.bar i:nth-child(2) { width: 11%; background: var(--cyan); }
-.bar i:nth-child(3) { width: 23%; background: var(--green); }
+.bar i:nth-child(1) { width: 82%; background: rgba(255,255,255,.22); }
+.bar i:nth-child(2) { width: 6%; background: var(--cyan); }
+.bar i:nth-child(3) { width: 12%; background: var(--green); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-family: var(--sans); font-size: .72rem; color: var(--night-dim); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 8px; height: 8px; border-radius: 2px; }
@@ -254,6 +254,20 @@ p { margin: 0; }
 .sec-card p { margin-top: 10px; color: var(--night-dim); font-size: .98rem; }
 @media (max-width: 920px) { .sec-grid { grid-template-columns: minmax(0, 1fr); } }
 
+/* faq */
+.faq { margin: 48px auto 0; max-width: 840px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 22px 4px; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font: 400 1.6rem/1 var(--sans); color: var(--green-strong); transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--green-strong); }
+.faq details p { padding: 0 4px 24px; color: var(--ink-2); max-width: 70ch; }
+.faq details p + p { padding-top: 0; margin-top: -10px; }
+
 /* team */
 .team { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .person { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
@@ -336,9 +350,10 @@ footer nav a:hover { color: #fff; }
       <a href="#trial">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
       <a href="#team">Company</a>
     </nav>
-    <a class="btn btn-primary header-cta" href="#contact">Book a trial</a>
+    <a class="btn btn-primary header-cta" href="#contact">Talk to us</a>
   </div>
 </header>
 
@@ -350,7 +365,7 @@ footer nav a:hover { color: #fff; }
         <h1>Pay less for every agent step. <span class="grad">Prove it to finance.</span></h1>
         <p class="lede">Thriftor sends the easy steps to cheaper models, answers exact repeats from cache, and gives you a monthly statement showing what each step saved, checked for equal quality.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#contact">Start a free watch-only trial <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-primary" href="#contact">Apply as a design partner <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-ghost-dark" href="#trial">See how it works</a>
         </div>
         <ul class="hero-points">
@@ -369,7 +384,7 @@ footer nav a:hover { color: #fff; }
         <div class="screen-body">
           <div class="kpis">
             <div class="kpi"><span>Model spend</span><strong>$18,420</strong></div>
-            <div class="kpi win"><span>Billable savings</span><strong>$9,140</strong></div>
+            <div class="kpi win"><span>Billable savings</span><strong>$3,870</strong></div>
             <div class="kpi"><span>Steps verified</span><strong>2 of 3</strong></div>
           </div>
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -379,10 +394,10 @@ footer nav a:hover { color: #fff; }
             <span><i style="background:var(--green)"></i>Saved, routing</span>
           </div>
           <div class="rows">
-            <div class="row"><span class="step">support.triage</span><span class="chip ok">Routed · verified</span><span class="amt">$3,910</span></div>
-            <div class="row"><span class="step">support.answer</span><span class="chip cache">Cache</span><span class="amt">$2,960</span></div>
-            <div class="row"><span class="step">code.review</span><span class="chip ok">Routed · verified</span><span class="amt">$2,270</span></div>
-            <div class="row muted"><span class="step">research.summary</span><span class="chip wait">Not billed yet</span><span class="amt">$910</span></div>
+            <div class="row"><span class="step">support.triage</span><span class="chip ok">Routed · verified</span><span class="amt">$1,640</span></div>
+            <div class="row"><span class="step">support.answer</span><span class="chip cache">Cache</span><span class="amt">$1,310</span></div>
+            <div class="row"><span class="step">code.review</span><span class="chip ok">Routed · verified</span><span class="amt">$920</span></div>
+            <div class="row muted"><span class="step">research.summary</span><span class="chip wait">Not billed yet</span><span class="amt">$410</span></div>
           </div>
           <div class="screen-foot">
             <span class="seal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l5.5 2v4.2c0 3.4-2.3 6.3-5.5 7.3-3.2-1-5.5-3.9-5.5-7.3V3L8 1z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 8.1l1.8 1.8 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Signed with your key</span>
@@ -515,8 +530,56 @@ llm = <span class="f">ThriftorChatModel</span>(
         <div class="sec-card">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.4 9-8 10-4.6-1-8-5-8-10V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></span>
           <h3>Cross-user checks built in</h3>
-          <p>If an agent's memory pulls another user's data into a prompt, Thriftor flags it, and can block it.</p>
+          <p>If an agent's memory pulls another user's data into a prompt, Thriftor flags it, and can block it. The check runs inside your environment, like everything else.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">FAQ</span>
+        <h2>What teams ask us first.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What data leaves our environment?</summary>
+          <p>Only the monthly statement: dollar totals per step. You review it, rename steps if you like, and send it. Prompts, responses and per-call records stay with you, because Thriftor runs as a library inside your own code.</p>
+        </details>
+        <details>
+          <summary>How do you prove quality is equal?</summary>
+          <p>For each step, we compare answers from the cheaper model with answers from your main model on the same requests, scored the way that step should be scored: tests for code, known answers for data and SQL, reference answers for Q&amp;A, and a calibrated AI judge for writing.</p>
+          <p>A step's savings count only when a paired statistical test shows its quality is within a 2-point margin of your main model, with a correction for testing many steps at once. Steps that don't pass stay on your main model.</p>
+        </details>
+        <details>
+          <summary>You measure the savings you're paid on. Who checks that?</summary>
+          <p>You do. The baseline is agreed and locked before we start, the statement is produced inside your environment and signed with your key, and your team can rerun the quality test on its own data. Provider price cuts never count as our savings.</p>
+        </details>
+        <details>
+          <summary>Where does it run, and does it add latency?</summary>
+          <p>Inside your process, as a wrapper around the model clients you already use. There's no proxy and no extra network hop to us. For the Claude Agent SDK it runs as a small local gateway. When a request is answered from cache, the model call is skipped entirely.</p>
+        </details>
+        <details>
+          <summary>How do we turn it off?</summary>
+          <p>Switch it back to watch-only with one setting, or remove the wrapper. Either way your calls go straight to your models as before. If Thriftor itself hits an error, it fails open and the call goes to your main model.</p>
+        </details>
+        <details>
+          <summary>What happens to us if Thriftor goes away?</summary>
+          <p>Your agents keep working. Thriftor runs in your environment with no service of ours in the request path, and it fails open by design. You keep all your own logs and configuration.</p>
+        </details>
+        <details>
+          <summary>What do we have to change in our code?</summary>
+          <p>A few lines: wrap your model clients with Thriftor and give your steps names. During the two-week watch-only period nothing about how your agent behaves changes.</p>
+        </details>
+        <details>
+          <summary>Do you have SOC 2?</summary>
+          <p>Not yet. Because Thriftor runs in your environment and we only receive monthly dollar totals, we hold very little of your data. We're glad to walk through our security setup and answer your questionnaire.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Design partners pay a share of the savings we verify, with a monthly cap you choose. We set the exact terms together. If a step doesn't pass the quality test, its savings aren't billed.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -555,7 +618,7 @@ llm = <span class="f">ThriftorChatModel</span>(
           <h2>See what your agents would save.</h2>
           <p>Share a few details and we'll get back to you to set up a two-week watch-only trial. You get the savings report whether or not you go further.</p>
           <ul class="close-points">
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No cost for the trial</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A 20-minute call first, no commitment</li>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing changes in production</li>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your prompts stay in your environment</li>
           </ul>
@@ -593,13 +656,13 @@ llm = <span class="f">ThriftorChatModel</span>(
             </div>
             <div class="field"><label for="lf-msg">Anything we should know? <span>(optional)</span></label><textarea id="lf-msg" name="message" rows="3" placeholder="What your agents do, which models you use"></textarea></div>
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-primary submit" type="submit"><span class="submit-label">Request a trial</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="btn btn-primary submit" type="submit"><span class="submit-label">Send request</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             <p class="form-alt">Prefer email? Write to <a href="mailto:sayed@thriftor.ai">sayed@thriftor.ai</a></p>
           </form>
           <div class="form-done" id="form-done" tabindex="-1" hidden>
             <h3>Thanks, we've got it.</h3>
-            <p>We'll reply from sayed@thriftor.ai to set up your trial. If anything is urgent, email us directly.</p>
+            <p>We'll reply from sayed@thriftor.ai to find a time to talk. If anything is urgent, email us directly.</p>
           </div>
         </div>
       </div>
@@ -618,6 +681,8 @@ llm = <span class="f">ThriftorChatModel</span>(
       <a href="#trial">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
       <a href="mailto:sayed@thriftor.ai">Contact</a>
     </nav>
   </div>
@@ -705,7 +770,7 @@ llm = <span class="f">ThriftorChatModel</span>(
       })
       .then(function () {
         btn.disabled = false;
-        label.textContent = "Request a trial";
+        label.textContent = "Send request";
       });
   });
 })();
