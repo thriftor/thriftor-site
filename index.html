@@ -271,7 +271,7 @@ p { margin: 0; }
 /* team */
 .team { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .person { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
-.avatar { width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center; color: #fff; font-weight: 650; font-size: 1.4rem; letter-spacing: -0.02em; background: linear-gradient(135deg, var(--green), var(--cyan)); }
+.avatar { object-fit: cover; width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center; color: #fff; font-weight: 650; font-size: 1.4rem; letter-spacing: -0.02em; background: linear-gradient(135deg, var(--green), var(--cyan)); }
 .person h3 { font-size: 1.3rem; }
 .role { margin-top: 2px; font-family: var(--mono); font-size: .8rem; color: var(--green-strong); }
 .person p { margin-top: 12px; color: var(--ink-2); font-size: 1rem; }
@@ -592,7 +592,7 @@ llm = <span class="f">ThriftorChatModel</span>(
       </div>
       <div class="team">
         <div class="person">
-          <span class="avatar" aria-hidden="true">SS</span>
+          <img class="avatar" src="team/sayed.jpg" alt="Sayed Sabir" width="72" height="72" loading="lazy">
           <div>
             <h3>Sayed Sabir</h3>
             <div class="role">Co-founder</div>
@@ -600,7 +600,7 @@ llm = <span class="f">ThriftorChatModel</span>(
           </div>
         </div>
         <div class="person">
-          <span class="avatar" aria-hidden="true">WH</span>
+          <img class="avatar" src="team/waheeda.jpg" alt="Waheeda Hakim" width="72" height="72" loading="lazy">
           <div>
             <h3>Waheeda Hakim</h3>
             <div class="role">Co-founder</div>
