@@ -28,7 +28,7 @@ var HEADERS = ['Received', 'Name', 'Work email', 'Company', 'Framework',
 var MAX_LEN = 2000;          // longest value kept from any field
 var PER_EMAIL_PER_HOUR = 3;  // more than this from one address is ignored
 var MIN_FILL_MS = 3000;      // faster than this after page load = a bot
-var BLOCK_PERSONAL = true;   // set to false to accept Gmail, Outlook.com and similar
+var BLOCK_PERSONAL = false;  // true = turn away Gmail, Outlook.com and similar
 
 // Personal inboxes: fine for people, but we ask for a work email.
 var PERSONAL_DOMAINS = [
