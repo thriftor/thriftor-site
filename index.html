@@ -267,17 +267,45 @@ p { margin: 0; }
 .close .wrap { padding-block: 0 112px; }
 .close-card {
   position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; padding: 64px 56px; color: #fff; background: var(--night);
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start;
 }
 .close-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 90% at 0% 0%, rgba(18,184,134,.5), transparent 65%), radial-gradient(60% 90% at 100% 100%, rgba(56,189,248,.35), transparent 65%); }
 .close-card h2 { font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem); }
 .close-card p { margin-top: 14px; color: #C4CEE0; }
-.contact { display: grid; gap: 12px; }
-.email-box { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
-.email { flex: 1; min-width: 0; font-family: var(--mono); font-size: 1rem; color: #fff; text-decoration: none; user-select: all; overflow: hidden; text-overflow: ellipsis; }
-.copy { font: 600 .88rem var(--sans); color: #04130D; background: var(--green); border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
-.copy:hover { background: #1FCB97; }
-.copied { font-size: .85rem; color: #C4CEE0; min-height: 1.3em; }
+.close-points { display: grid; gap: 10px; margin-top: 26px; padding: 0; list-style: none; color: #DCE3F0; font-size: .98rem; }
+.close-points li { display: flex; align-items: center; gap: 10px; }
+.close-points svg { width: 16px; height: 16px; color: #5EEAB8; flex: none; }
+.lead-form { position: relative; display: grid; gap: 14px; padding: 26px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: .85rem; font-weight: 500; color: #DCE3F0; }
+.field label span { color: #94A0B8; font-weight: 400; }
+.field input, .field select, .field textarea {
+  width: 100%; font: 400 .98rem/1.4 var(--sans); color: #fff; background: rgba(7,11,22,.55);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 12px 14px; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field select {
+  appearance: none; -webkit-appearance: none; padding-right: 38px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2394A0B8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
+.field select option { color: #0A1022; background: #FFFFFF; }
+.field textarea { resize: vertical; min-height: 84px; }
+.field input::placeholder, .field textarea::placeholder { color: #6B7690; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(18,184,134,.28); }
+.field [aria-invalid="true"] { border-color: #F87171; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.submit { width: 100%; margin-top: 4px; }
+.submit[disabled] { opacity: .7; cursor: wait; transform: none; }
+.form-status { min-height: 1.2em; font-size: .9rem; color: #FCA5A5; }
+.form-status.note { color: #C4CEE0; }
+.form-alt { font-size: .88rem; color: #C4CEE0; }
+.form-alt a { color: #5EEAB8; }
+.form-done { padding: 34px 30px; border-radius: 16px; background: rgba(18,184,134,.14); border: 1px solid rgba(94,234,184,.35); outline: none; }
+.form-done h3 { font-size: 1.45rem; color: #fff; }
+.form-done p { margin-top: 10px; color: #C4CEE0; }
+@media (max-width: 560px) { .field-row { grid-template-columns: minmax(0, 1fr); } .lead-form { padding: 20px; } }
 @media (max-width: 860px) { .close-card { grid-template-columns: minmax(0, 1fr); padding: 40px 24px; } }
 
 /* footer */
@@ -525,14 +553,54 @@ llm = <span class="f">ThriftorChatModel</span>(
       <div class="close-card">
         <div>
           <h2>See what your agents would save.</h2>
-          <p>Tell us which framework you run and roughly what you spend on models each month. We'll set up a two-week watch-only trial, and you'll get the report whether or not you go further.</p>
+          <p>Share a few details and we'll get back to you to set up a two-week watch-only trial. You get the savings report whether or not you go further.</p>
+          <ul class="close-points">
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No cost for the trial</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing changes in production</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your prompts stay in your environment</li>
+          </ul>
         </div>
-        <div class="contact">
-          <div class="email-box">
-            <a class="email" href="mailto:sayed@thriftor.ai?subject=Thriftor%20trial">sayed@thriftor.ai</a>
-            <button class="copy" id="copy-email" type="button">Copy</button>
+        <div>
+          <form class="lead-form" id="lead-form" data-endpoint="" method="POST" novalidate>
+            <div class="field-row">
+              <div class="field"><label for="lf-name">Name</label><input id="lf-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="lf-email">Work email</label><input id="lf-email" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="lf-company">Company</label><input id="lf-company" name="company" type="text" autocomplete="organization" required></div>
+              <div class="field"><label for="lf-framework">Agent framework</label>
+                <select id="lf-framework" name="framework">
+                  <option value="">Choose one</option>
+                  <option>LangGraph / LangChain</option>
+                  <option>OpenAI Agents SDK</option>
+                  <option>CrewAI</option>
+                  <option>Google ADK</option>
+                  <option>Claude Agent SDK</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="lf-spend">Monthly model spend</label>
+              <select id="lf-spend" name="monthly_spend">
+                <option value="">Choose a range</option>
+                <option>Under $10K</option>
+                <option>$10K to $50K</option>
+                <option>$50K to $150K</option>
+                <option>$150K to $500K</option>
+                <option>Over $500K</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div class="field"><label for="lf-msg">Anything we should know? <span>(optional)</span></label><textarea id="lf-msg" name="message" rows="3" placeholder="What your agents do, which models you use"></textarea></div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary submit" type="submit"><span class="submit-label">Request a trial</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-alt">Prefer email? Write to <a href="mailto:sayed@thriftor.ai">sayed@thriftor.ai</a></p>
+          </form>
+          <div class="form-done" id="form-done" tabindex="-1" hidden>
+            <h3>Thanks, we've got it.</h3>
+            <p>We'll reply from sayed@thriftor.ai to set up your trial. If anything is urgent, email us directly.</p>
           </div>
-          <span class="copied" id="copy-status" aria-live="polite"></span>
         </div>
       </div>
     </div>
@@ -559,21 +627,68 @@ llm = <span class="f">ThriftorChatModel</span>(
 (function () {
   var y = document.getElementById("year");
   if (y) y.textContent = String(new Date().getFullYear());
-  var btn = document.getElementById("copy-email");
-  var status = document.getElementById("copy-status");
-  var email = document.querySelector(".email");
-  if (!btn || !email) return;
-  btn.addEventListener("click", function () {
-    function selectIt() {
-      var r = document.createRange(); r.selectNodeContents(email);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      status.textContent = "Selected. Press Ctrl+C or ⌘C to copy.";
+  var form = document.getElementById("lead-form");
+  if (!form) return;
+  var ENDPOINT = (form.getAttribute("data-endpoint") || "").trim();
+  var TO = "sayed@thriftor.ai";
+  var statusEl = document.getElementById("form-status");
+  var done = document.getElementById("form-done");
+  var btn = form.querySelector(".submit");
+  var label = form.querySelector(".submit-label");
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function say(text, isNote) { statusEl.textContent = text; statusEl.classList.toggle("note", !!isNote); }
+  function showDone() { form.hidden = true; done.hidden = false; done.focus(); }
+  function openMail(lead) {
+    var lines = [
+      "Name: " + val("lf-name"),
+      "Work email: " + val("lf-email"),
+      "Company: " + val("lf-company"),
+      "Framework: " + (val("lf-framework") || "-"),
+      "Monthly model spend: " + (val("lf-spend") || "-"),
+      "",
+      val("lf-msg")
+    ];
+    window.location.href = "mailto:" + TO +
+      "?subject=" + encodeURIComponent("Thriftor trial request: " + val("lf-company")) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+    say(lead + "Your email app should open with your details filled in. Press Send to reach us.", true);
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    say("");
+    if (form.website && form.website.value) { showDone(); return; }
+    var firstBad = null;
+    ["lf-name", "lf-email", "lf-company"].forEach(function (id) {
+      var el = document.getElementById(id);
+      var v = el.value.trim();
+      var ok = v !== "" && (el.type !== "email" || emailRe.test(v));
+      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      say("Please add your name, a valid work email and your company.");
+      firstBad.focus();
+      return;
     }
-    try {
-      navigator.clipboard.writeText("sayed@thriftor.ai").then(function () {
-        status.textContent = "Copied to your clipboard.";
-      }, selectIt);
-    } catch (e) { selectIt(); }
+    if (!ENDPOINT) { openMail(""); return; }
+    btn.disabled = true;
+    label.textContent = "Sending…";
+    var data = new URLSearchParams(new FormData(form));
+    data.set("page", location.href);
+    fetch(ENDPOINT, { method: "POST", body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error((d && d.error) || "failed");
+        showDone();
+      })
+      .catch(function () {
+        openMail("We couldn't send that from here. ");
+      })
+      .then(function () {
+        btn.disabled = false;
+        label.textContent = "Request a trial";
+      });
   });
 })();
 </script>
