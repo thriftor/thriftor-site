@@ -636,6 +636,24 @@ llm = <span class="f">ThriftorChatModel</span>(
   var btn = form.querySelector(".submit");
   var label = form.querySelector(".submit-label");
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var started = Date.now();
+  var PERSONAL = ["gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "hotmail.com", "outlook.com", "live.com", "msn.com", "aol.com", "icloud.com", "me.com", "mac.com", "proton.me", "protonmail.com", "gmx.com", "mail.com", "yandex.com", "qq.com"];
+  var MESSAGES = {
+    personal_email: "Please use your work email address. Personal inboxes like Gmail or Outlook.com can't be used for a trial.",
+    disposable_email: "That looks like a temporary inbox. Please use your work email address.",
+    bad_domain: "We couldn't find a mail server for that email's domain. Please check the address.",
+    missing_fields: "Please add your name, a valid work email and your company."
+  };
+  function emailProblem(email) {
+    var domain = email.split("@").pop().toLowerCase();
+    return PERSONAL.indexOf(domain) !== -1 ? "personal_email" : null;
+  }
+  function flagEmail(code) {
+    var el = document.getElementById("lf-email");
+    el.setAttribute("aria-invalid", "true");
+    say(MESSAGES[code]);
+    el.focus();
+  }
   function val(id) { return document.getElementById(id).value.trim(); }
   function say(text, isNote) { statusEl.textContent = text; statusEl.classList.toggle("note", !!isNote); }
   function showDone() { form.hidden = true; done.hidden = false; done.focus(); }
@@ -671,16 +689,23 @@ llm = <span class="f">ThriftorChatModel</span>(
       firstBad.focus();
       return;
     }
+    var local = emailProblem(val("lf-email"));
+    if (local) { flagEmail(local); return; }
     if (!ENDPOINT) { openMail(""); return; }
     btn.disabled = true;
     label.textContent = "Sending…";
     var data = new URLSearchParams(new FormData(form));
     data.set("page", location.href);
+    data.set("t", String(Date.now() - started));
     fetch(ENDPOINT, { method: "POST", body: data })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok) throw new Error((d && d.error) || "failed");
-        showDone();
+        if (d && d.ok) { showDone(); return; }
+        if (d && MESSAGES[d.error]) {
+          if (d.error === "missing_fields") say(MESSAGES.missing_fields); else flagEmail(d.error);
+          return;
+        }
+        throw new Error((d && d.error) || "failed");
       })
       .catch(function () {
         openMail("We couldn't send that from here. ");

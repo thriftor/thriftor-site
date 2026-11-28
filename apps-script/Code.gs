@@ -27,6 +27,28 @@ var HEADERS = ['Received', 'Name', 'Work email', 'Company', 'Framework',
                'Monthly model spend', 'Message', 'Page'];
 var MAX_LEN = 2000;          // longest value kept from any field
 var PER_EMAIL_PER_HOUR = 3;  // more than this from one address is ignored
+var MIN_FILL_MS = 3000;      // faster than this after page load = a bot
+var BLOCK_PERSONAL = true;   // set to false to accept Gmail, Outlook.com and similar
+
+// Personal inboxes: fine for people, but we ask for a work email.
+var PERSONAL_DOMAINS = [
+  'gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'rocketmail.com', 'hotmail.com',
+  'outlook.com', 'live.com', 'msn.com', 'aol.com', 'icloud.com', 'me.com', 'mac.com',
+  'proton.me', 'protonmail.com', 'pm.me', 'gmx.com', 'gmx.net', 'gmx.de', 'mail.com',
+  'yandex.com', 'yandex.ru', 'qq.com', '163.com', '126.com', 'hey.com', 'fastmail.com',
+  'web.de', 'mail.ru', 'inbox.com', 'zohomail.com', 'tutanota.com', 'tuta.io'
+];
+
+// Throwaway inboxes that exist only to dodge forms like this one.
+var DISPOSABLE_DOMAINS = [
+  'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'sharklasers.com', 'grr.la',
+  '10minutemail.com', '10minutemail.net', 'temp-mail.org', 'tempmail.com', 'tempmail.net',
+  'tempmailo.com', 'yopmail.com', 'yopmail.net', 'trashmail.com', 'trashmail.de',
+  'getnada.com', 'nada.email', 'dispostable.com', 'maildrop.cc', 'throwawaymail.com',
+  'fakeinbox.com', 'mintemail.com', 'emailondeck.com', 'mohmal.com', 'mailnesia.com',
+  'spamgourmet.com', 'mytemp.email', 'tempinbox.com', 'burnermail.io', 'moakt.com',
+  'mailcatch.com', 'inboxkitten.com', 'mail.tm', 'tmpmail.org', 'discard.email'
+];
 
 function doGet() {
   return ContentService.createTextOutput('Thriftor lead form is running.');
@@ -38,6 +60,9 @@ function doPost(e) {
 
     // Bots fill in the hidden "website" field; people never see it.
     if (p.website) return reply_({ ok: true });
+    // So do forms sent faster than a person can type.
+    var elapsed = Number(p.t || 0);
+    if (elapsed && elapsed < MIN_FILL_MS) return reply_({ ok: true });
 
     var lead = {
       name: clean_(p.name),
@@ -52,6 +77,9 @@ function doPost(e) {
     if (!lead.name || !lead.company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
       return reply_({ ok: false, error: 'missing_fields' });
     }
+
+    var domainProblem = checkDomain_(lead.email.split('@').pop());
+    if (domainProblem) return reply_({ ok: false, error: domainProblem });
 
     // Light flood protection per sender.
     var cache = CacheService.getScriptCache();
@@ -106,6 +134,49 @@ function notify_(lead) {
     subject: 'Trial request: ' + lead.company + ' (' + lead.name + ')',
     body: lines.join('\n')
   });
+}
+
+// Returns null when the domain looks like a real work domain, or an error code.
+function checkDomain_(domain) {
+  domain = String(domain || '').toLowerCase();
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) return 'bad_domain';
+  if (matches_(domain, DISPOSABLE_DOMAINS)) return 'disposable_email';
+  if (BLOCK_PERSONAL && matches_(domain, PERSONAL_DOMAINS)) return 'personal_email';
+  return hasMailServer_(domain) ? null : 'bad_domain';
+}
+
+function matches_(domain, list) {
+  for (var i = 0; i < list.length; i++) {
+    if (domain === list[i] || domain.slice(-(list[i].length + 1)) === '.' + list[i]) return true;
+  }
+  return false;
+}
+
+// Asks public DNS whether the domain can receive email (an MX record, or
+// failing that an address record). If DNS can't be reached, it lets the
+// request through rather than lose a real lead.
+function hasMailServer_(domain) {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get('mx:' + domain);
+  if (hit) return hit === 'yes';
+  var ok = true;
+  try {
+    ok = dnsHas_(domain, 'MX', 15) || dnsHas_(domain, 'A', 1);
+  } catch (err) {
+    console.warn('DNS check skipped for ' + domain + ': ' + err);
+    return true;
+  }
+  cache.put('mx:' + domain, ok ? 'yes' : 'no', 21600);
+  return ok;
+}
+
+function dnsHas_(domain, type, code) {
+  var res = UrlFetchApp.fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=' + type,
+                              { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) throw new Error('DNS lookup failed: ' + res.getResponseCode());
+  var data = JSON.parse(res.getContentText());
+  if (data.Status === 3) return false; // the domain doesn't exist
+  return (data.Answer || []).some(function (a) { return a.type === code; });
 }
 
 function clean_(v) {
