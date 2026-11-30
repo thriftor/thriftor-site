@@ -117,6 +117,9 @@ p { margin: 0; }
   display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: 999px;
   border: 1px solid var(--night-line); background: rgba(255,255,255,.05); font-size: .85rem; color: var(--night-fg);
 }
+a.pill { text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+a.pill:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); }
+a.pill .go { color: #5EEAB8; }
 .pill b { font-weight: 600; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; background: rgba(18,184,134,.18); color: #5EEAB8; padding: 3px 8px; border-radius: 999px; }
 .hero h1 { margin-top: 22px; font-size: clamp(2.6rem, 1.5rem + 4.2vw, 4.6rem); font-weight: 650; color: #fff; }
 .hero .lede { margin-top: 22px; max-width: 54ch; font-size: 1.2rem; line-height: 1.55; color: var(--night-dim); }
@@ -354,6 +357,7 @@ footer nav a:hover { color: #fff; }
       <a href="#pricing">Pricing</a>
       <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
+      <a href="blog/">Blog</a>
       <a href="#team">Company</a>
     </nav>
     <a class="btn btn-primary header-cta" href="#contact">Talk to us</a>
@@ -364,9 +368,9 @@ footer nav a:hover { color: #fff; }
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="pill"><b>New</b>Now taking design partners</span>
+        <a class="pill" href="blog/the-ai-bill-nobody-can-read/"><b>Story</b>Why agent bills are so hard to read <span class="go" aria-hidden="true">→</span></a>
         <h1>Pay less for every agent step. <span class="grad">Prove it to finance.</span></h1>
-        <p class="lede">Thriftor sends the easy steps to cheaper models, answers exact repeats from cache, and gives you a monthly statement showing what each step saved, checked for equal quality.</p>
+        <p class="lede">Thriftor shows what every agent step costs, keeps each team inside its budget, sends easy steps to cheaper models and answers repeats from cache. Every month you get a statement showing what each step saved, checked for equal quality.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#contact">Apply as a design partner <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-ghost-dark" href="#trial">See how it works</a>
@@ -387,7 +391,7 @@ footer nav a:hover { color: #fff; }
         <div class="screen-body">
           <div class="kpis">
             <div class="kpi"><span>Model spend</span><strong>$18,420</strong></div>
-            <div class="kpi win"><span>Billable savings</span><strong>$3,870</strong></div>
+            <div class="kpi win"><span>Verified savings</span><strong>$3,870</strong></div>
             <div class="kpi"><span>Steps verified</span><strong>2 of 3</strong></div>
           </div>
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -420,6 +424,7 @@ footer nav a:hover { color: #fff; }
         <li>CrewAI</li>
         <li>Google ADK</li>
         <li>Claude Agent SDK</li>
+        <li>Any OpenAI-compatible app</li>
       </ul>
     </div>
   </section>
@@ -445,7 +450,22 @@ footer nav a:hover { color: #fff; }
         <div class="feature">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
           <h3>See where the money goes</h3>
-          <p>Cost by step, conversation, team and user. Spot runaway loops, prompt-cache misses, and the workflow eating half the budget.</p>
+          <p>Cost by step, conversation, team and user, at your negotiated rates and matched to your invoice. Spot runaway loops, cache misses, and the workflow eating half the budget.</p>
+        </div>
+        <div class="feature">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Budgets that hold the line</h3>
+          <p>A monthly budget per team, alerts before it runs out, a warning when it's on pace to overrun, and your choice at the limit: alert, switch to a cheaper model, or stop.</p>
+        </div>
+        <div class="feature">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v4M17 4v4M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z"/></svg></span>
+          <h3>Half price for work that can wait</h3>
+          <p>Overnight reports and backfills run on the provider's batch tier at about half the cost, and runaway long answers get capped before they cost you.</p>
+        </div>
+        <div class="feature">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
+          <h3>A clear yes or no on new models</h3>
+          <p>When a provider ships a new model, try it on a slice of real traffic in the background and get a signed verdict, step by step, before anyone switches.</p>
         </div>
       </div>
     </div>
@@ -455,12 +475,12 @@ footer nav a:hover { color: #fff; }
     <div class="wrap">
       <div class="head">
         <span class="kicker">How it works</span>
-        <h2>Two weeks of watching, then a report. Nothing changes until you say so.</h2>
+        <h2>Two weeks of watching, then a spend audit. Nothing changes until you say so.</h2>
       </div>
       <ol class="steps">
         <li><span class="day">Day 1</span><h3>Add a few lines</h3><p>Wrap your models with Thriftor in watch-only mode. Your agent keeps calling the same models it does today.</p></li>
         <li><span class="day">Days 1–14</span><h3>We measure</h3><p>Thriftor records what each step costs and what it would cost with routing and caching on.</p></li>
-        <li><span class="day">Day 15</span><h3>You get the report</h3><p>Savings per step, with the quality check behind each number, so you see what's worth turning on.</p></li>
+        <li><span class="day">Day 15</span><h3>You get the spend audit</h3><p>A one-page map of where the money goes and what could come back, step by step. It's yours to keep, whether or not you go further.</p></li>
         <li><span class="day">Day 16+</span><h3>Turn it on, step by step</h3><p>Only steps that passed the quality test get routed. Everything else stays on your main model.</p></li>
       </ol>
 
@@ -504,7 +524,7 @@ llm = <span class="f">ThriftorChatModel</span>(
         </div>
         <ul class="checks">
           <li><span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>The baseline is locked</strong><span>Savings are measured against your main model at your rates on the day. If a provider cuts prices, that's your saving, not ours.</span></div></li>
-          <li><span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Only verified steps are billed</strong><span>Routing savings count only where the equal-quality test passed.</span></div></li>
+          <li><span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Only verified steps are billed</strong><span>Routing savings count only where the equal-quality test passed, and we bill them only once an independent statistician has signed off on our method.</span></div></li>
           <li><span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>You set the cap</strong><span>Choose a monthly ceiling on our fee, so the bill never surprises finance.</span></div></li>
           <li><span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>It fails open</strong><span>If anything in Thriftor breaks, your calls go straight to your main model, as they do today.</span></div></li>
         </ul>
@@ -553,7 +573,7 @@ llm = <span class="f">ThriftorChatModel</span>(
         <details>
           <summary>How do you prove quality is equal?</summary>
           <p>For each step, we compare answers from the cheaper model with answers from your main model on the same requests, scored the way that step should be scored: tests for code, known answers for data and SQL, reference answers for Q&amp;A, and a calibrated AI judge for writing.</p>
-          <p>A step's savings count only when a paired statistical test shows its quality is within a 2-point margin of your main model, with a correction for testing many steps at once. Steps that don't pass stay on your main model.</p>
+          <p>A step's savings count only when a paired statistical test shows its quality is within the margin you agree with us before the trial starts (3 points by default: no more than 3 answers in 100 worse), checked per task and per dollar, with a correction for testing many steps at once. Steps that don't pass stay on your main model.</p>
         </details>
         <details>
           <summary>You measure the savings you're paid on. Who checks that?</summary>
@@ -561,7 +581,7 @@ llm = <span class="f">ThriftorChatModel</span>(
         </details>
         <details>
           <summary>Where does it run, and does it add latency?</summary>
-          <p>Inside your process, as a wrapper around the model clients you already use. There's no proxy and no extra network hop to us. For the Claude Agent SDK it runs as a small local gateway. When a request is answered from cache, the model call is skipped entirely.</p>
+          <p>Inside your process, as a wrapper around the model clients you already use. There's no extra network hop to us. For the Claude Agent SDK, and for apps you can't change that speak OpenAI's API, it runs as a small gateway inside your network. When a request is answered from cache, the model call is skipped entirely.</p>
         </details>
         <details>
           <summary>How do we turn it off?</summary>
@@ -576,12 +596,16 @@ llm = <span class="f">ThriftorChatModel</span>(
           <p>A few lines: wrap your model clients with Thriftor and give your steps names. During the two-week watch-only period nothing about how your agent behaves changes.</p>
         </details>
         <details>
+          <summary>Can we stop a team from overspending?</summary>
+          <p>Yes. Give each team a monthly budget and choose what happens as it fills up: alerts at the thresholds you pick, a warning when the month's pace means it will overrun, and at the limit either an alert only, a switch to a cheaper model, or a hard stop until the month turns.</p>
+        </details>
+        <details>
           <summary>Do you have SOC 2?</summary>
           <p>Not yet. Because Thriftor runs in your environment and we only receive monthly dollar totals, we hold very little of your data. We're glad to walk through our security setup and answer your questionnaire.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>
-          <p>Design partners pay a share of the savings we verify, with a monthly cap you choose. We set the exact terms together. If a step doesn't pass the quality test, its savings aren't billed.</p>
+          <p>Design partners pay a share of the savings we verify, with a monthly cap you choose. We set the exact terms together. If a step doesn't pass the quality test, its savings aren't billed. Savings from routing to cheaper models show on your statement but aren't billed until an independent statistician has signed off on our method.</p>
         </details>
       </div>
     </div>
@@ -619,7 +643,7 @@ llm = <span class="f">ThriftorChatModel</span>(
       <div class="close-card">
         <div>
           <h2>See what your agents would save.</h2>
-          <p>Share a few details and we'll get back to you to set up a two-week watch-only trial. You get the savings report whether or not you go further.</p>
+          <p>Share a few details and we'll get back to you to set up a two-week watch-only trial. You keep the spend audit whether or not you go further.</p>
           <ul class="close-points">
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A short call first, no commitment</li>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing changes in production</li>
@@ -689,6 +713,7 @@ llm = <span class="f">ThriftorChatModel</span>(
       <a href="#pricing">Pricing</a>
       <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
+      <a href="blog/">Blog</a>
       <a href="privacy.html">Privacy</a>
       <a href="mailto:sayed@thriftor.ai">Contact</a>
     </nav>

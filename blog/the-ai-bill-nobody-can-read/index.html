@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>The AI bill nobody can read · Thriftor</title>
+<meta name="description" content="Agents became one of the fastest-growing costs in software. Most companies can't say where the money goes, can't stop it at a limit, and can't prove a fix worked. Why we started Thriftor.">
+<meta property="og:title" content="The AI bill nobody can read">
+<meta property="og:description" content="Most companies can't say where their agent spend goes, can't stop it at a limit, and can't prove a fix worked. Why we started Thriftor.">
+<meta property="og:url" content="https://thriftor.ai/blog/the-ai-bill-nobody-can-read/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
+<meta property="article:published_time" content="2026-11-29">
+<link rel="canonical" href="https://thriftor.ai/blog/the-ai-bill-nobody-can-read/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #070B16; --night-2: #0D1426; --night-line: rgba(255,255,255,.09);
+  --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; font-weight: 650; }
+p { margin: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.grad { background: linear-gradient(90deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--green-strong); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 .98rem/1 var(--sans); text-decoration: none; letter-spacing: -0.01em; padding: 14px 22px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background-color .2s ease, border-color .2s ease; }
+.btn svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.btn:hover svg { transform: translateX(3px); }
+.btn-primary { background: var(--green); color: #04130D; box-shadow: 0 8px 30px -8px rgba(18,184,134,.6); }
+.btn-primary:hover { background: #1FCB97; transform: translateY(-1px); }
+.btn-ghost-dark { color: var(--night-fg); border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+.btn-ghost-dark:hover { border-color: rgba(255,255,255,.3); }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.82); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; padding: 10px 16px; font-size: .9rem; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+/* article hero */
+.a-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--night); color: var(--night-fg); }
+.a-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 70% at 10% 0%, rgba(18,184,134,.30), transparent 70%), radial-gradient(45% 60% at 90% 10%, rgba(56,189,248,.20), transparent 70%); }
+.a-hero .wrap { max-width: 880px; padding-block: 72px 64px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .88rem; color: var(--night-dim); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: #fff; }
+.cat { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; background: rgba(18,184,134,.16); padding: 4px 10px; border-radius: 999px; }
+.a-hero h1 { margin-top: 22px; color: #fff; font-size: clamp(2.3rem, 1.4rem + 3.6vw, 3.9rem); }
+.dek { margin-top: 20px; font-size: 1.22rem; line-height: 1.55; color: #C4CEE0; max-width: 62ch; }
+.byline { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.author { display: flex; align-items: center; gap: 12px; }
+.author img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; }
+.author b { display: block; color: #fff; font-weight: 600; }
+.author span { display: block; font-size: .85rem; color: var(--night-dim); }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--night-dim); }
+
+/* layout */
+.a-body .wrap { max-width: 1120px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding-block: 64px 96px; }
+.toc { position: sticky; top: 96px; align-self: start; font-size: .9rem; }
+.toc strong { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.toc a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.toc a:hover { color: var(--ink); border-left-color: var(--green); }
+.share { margin-top: 28px; display: flex; gap: 8px; }
+.share a, .share button { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); cursor: pointer; text-decoration: none; font: inherit; }
+.share a:hover, .share button:hover { color: var(--ink); border-color: #CFD8E6; }
+.share svg { width: 16px; height: 16px; }
+@media (max-width: 960px) { .a-body .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 40px 72px; } .toc { display: none; } }
+
+article { max-width: 720px; min-width: 0; }
+article > * + * { margin-top: 1.25em; }
+article h2 { margin-top: 2.4em; font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.1rem); scroll-margin-top: 90px; }
+article h2 + p { margin-top: .9em; }
+article p, article li { color: #2A334A; font-size: 1.1rem; line-height: 1.72; }
+sup { line-height: 0; font-size: .7em; }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article ul.points { padding-left: 1.2em; }
+article ul.points li + li { margin-top: .6em; }
+article ul.points li::marker { color: var(--green); }
+
+.brief { margin-top: 0; padding: 26px 28px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--line); }
+.brief h2 { margin: 0; font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--green-strong); }
+.brief ul { margin: 14px 0 0; padding-left: 1.1em; }
+.brief li { font-size: 1.02rem; line-height: 1.6; }
+.brief li + li { margin-top: .5em; }
+.brief li::marker { color: var(--green); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-block: 2em; }
+.stat { padding: 22px 20px; border-radius: 16px; background: var(--night); color: var(--night-fg); position: relative; overflow: hidden; isolation: isolate; }
+.stat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 90% at 100% 0%, rgba(18,184,134,.32), transparent 70%); }
+.stat b { display: block; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 10px; font-size: .9rem; line-height: 1.45; color: #C4CEE0; }
+.stat cite { display: block; margin-top: 10px; font-style: normal; font-family: var(--mono); font-size: .7rem; color: var(--night-dim); }
+@media (max-width: 640px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+
+blockquote { margin: 2em 0; padding: 4px 0 4px 26px; border-left: 3px solid var(--green); }
+blockquote p { font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem) !important; line-height: 1.35 !important; letter-spacing: -0.02em; color: var(--ink) !important; font-weight: 550; }
+
+.outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 1.8em; }
+.outcome { padding: 22px 22px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
+.outcome h3 { font-size: 1.15rem; }
+.outcome p { margin-top: 8px; font-size: 1rem !important; line-height: 1.6 !important; color: var(--ink-2) !important; }
+@media (max-width: 640px) { .outcomes { grid-template-columns: minmax(0, 1fr); } }
+
+.code { border-radius: 16px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; margin-block: 1.8em; }
+.code-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .78rem; color: var(--night-dim); }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.16); }
+.code pre { margin: 0; padding: 20px 22px 22px; overflow-x: auto; font-family: var(--mono); font-size: .86rem; line-height: 1.75; }
+.code .c { color: #64708A; } .code .k { color: #C4B5FD; } .code .s { color: #5EEAB8; } .code .f { color: #7DD3FC; }
+.code .del { color: #F2A3A3; } .code .add { color: #5EEAB8; }
+
+.cta { margin-top: 2.6em; position: relative; overflow: hidden; isolation: isolate; border-radius: 20px; padding: 36px 32px; background: var(--night); color: #fff; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 100% at 0% 0%, rgba(18,184,134,.45), transparent 65%), radial-gradient(60% 100% at 100% 100%, rgba(56,189,248,.3), transparent 65%); }
+.cta h2 { margin: 0 !important; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); color: #fff; }
+.cta p { margin-top: 10px !important; color: #C4CEE0 !important; font-size: 1.02rem !important; }
+.cta .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.sources { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); }
+.sources h2 { margin: 0; font-size: 1rem; font-family: var(--mono); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.sources ol { margin: 12px 0 0; padding-left: 1.2em; }
+.sources li { font-size: .92rem !important; line-height: 1.55 !important; color: var(--ink-2) !important; }
+.sources li + li { margin-top: .4em; }
+
+.more { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.more .wrap { max-width: 1120px; padding-block: 56px 72px; }
+.more h2 { font-size: 1.4rem; }
+.more-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.more-card { display: block; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.more-card:hover { transform: translateY(-2px); border-color: #CFD8E6; }
+.more-card h3 { margin-top: 10px; font-size: 1.15rem; }
+.more-card p { margin-top: 8px; color: var(--ink-2); font-size: .97rem; }
+@media (max-width: 720px) { .more-grid { grid-template-columns: minmax(0, 1fr); } }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>
+      thriftor
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../#security">Security</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+
+<main>
+  <section class="a-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Blog</a><span aria-hidden="true">/</span><span class="cat">Why we exist</span></div>
+      <h1>The AI bill <span class="grad">nobody can read</span></h1>
+      <p class="dek">Agents became one of the fastest-growing costs in software this year. Most companies can't say where the money goes, can't stop it at a limit, and can't prove a fix worked. That's the problem we started Thriftor to solve.</p>
+      <div class="byline">
+        <div class="author">
+          <img src="../../team/sayed.jpg" alt="" width="46" height="46">
+          <div><b>Sayed Sabir</b><span>Co-founder, Thriftor</span></div>
+        </div>
+        <span class="meta">November 29, 2026 · 8 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-body">
+    <div class="wrap">
+      <aside class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#nobody-can-answer">The question nobody can answer</a></li>
+          <li><a href="#cheaper-tokens">Why cheaper tokens didn't help</a></li>
+          <li><a href="#three-questions">What finance needs to know</a></li>
+          <li><a href="#a-claim">"Without hurting quality" is a claim</a></li>
+          <li><a href="#what-we-built">What we built</a></li>
+          <li><a href="#how-we-get-paid">How we get paid</a></li>
+          <li><a href="#where-we-are">Where we are</a></li>
+        </ol>
+        <div class="share" aria-label="Share">
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fthe-ai-bill-nobody-can-read%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a>
+          <a href="https://x.com/intent/post?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fthe-ai-bill-nobody-can-read%2F&amp;text=The%20AI%20bill%20nobody%20can%20read" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg></a>
+          <button type="button" id="copy-link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1-1"/></svg></button>
+        </div>
+      </aside>
+
+      <article>
+        <div class="brief">
+          <h2>In brief</h2>
+          <ul>
+            <li>Two in three enterprises ran more than 10% over their agent budget in the past year.<sup><a href="#s1">1</a></sup></li>
+            <li>77% of finance leaders at $1B+ companies have been hit by agent costs nobody budgeted. Only 13% can trace that spend to teams or agents in real time.<sup><a href="#s2">2</a></sup></li>
+            <li>Cheaper tokens didn't fix it. Agents make far more calls, and the same task can cost nearly eight times more depending on which models do the work.</li>
+            <li>Thriftor drops into the agents you already run. It shows what every step costs, holds team budgets, and cuts spend only where quality is proven to hold.</li>
+            <li>We're paid from verified savings only, and we're taking design partners now.</li>
+          </ul>
+        </div>
+
+        <h2 id="nobody-can-answer">The question nobody can answer</h2>
+        <p>Ask an engineering leader what their agents cost last month and you'll get a number. Ask what one resolved support ticket costs, or why that figure doubled since the summer, and the room tends to go quiet.</p>
+        <p>It isn't for lack of trying. The provider's invoice arrives as one big figure per model. The agents that ran it up made thousands of calls across a dozen steps, for hundreds of users, on behalf of several teams. Somewhere between the two, the trail goes cold.</p>
+        <p>That would be a curiosity if the amounts were small. They aren't. IDC's July survey found that 67% of enterprises ran more than 10% over their agent budget in the past 12 months, and that companies who can see their agent costs spend about $117,500 a month on inference and orchestration. Roughly half of the ones that went over pushed back other IT projects to cover the gap.<sup><a href="#s1">1</a></sup></p>
+
+        <div class="stats">
+          <div class="stat"><b>67%</b><span>of enterprises ran more than 10% over their agent budget</span><cite>IDC, Aug 2026</cite></div>
+          <div class="stat"><b>77%</b><span>of finance leaders have been hit by unbudgeted agent costs</span><cite>Bain, Nov 2026</cite></div>
+          <div class="stat"><b>13%</b><span>can trace agent spend to teams or agents in real time</span><cite>Bain, Nov 2026</cite></div>
+        </div>
+
+        <p>Bain put similar questions to 150 finance leaders at companies with more than $1 billion in revenue in October. 77% had already been hit with agent costs nobody budgeted for. 97% expect the spend to keep rising over the next two years, two-thirds of them by a quarter or more.<sup><a href="#s2">2</a></sup></p>
+
+        <h2 id="cheaper-tokens">Why cheaper tokens didn't help</h2>
+        <p>Prices per token have fallen fast, and for a while it looked like the bill would take care of itself. It didn't, for three reasons.</p>
+        <p><strong>Agents make many more calls than chatbots ever did.</strong> One user request can fan out into planning, retrieval, tool calls, a draft, a review and a retry. Each is a model call, and many of them send the whole conversation again.</p>
+        <p><strong>Teams default to their best model everywhere.</strong> It's the safe choice when you're shipping fast: nobody gets paged because the classifier was too smart. But a step that sorts emails into five folders doesn't need the model that writes your legal summaries.</p>
+        <p><strong>The gap between a careful setup and a careless one is huge.</strong> In an experiment Bain cites from Cursor, the same coding task cost anywhere from $1,339 to $10,565, depending on which models did which parts.<sup><a href="#s2">2</a></sup> Same work, nearly eight times the price.</p>
+        <p>Gartner saw where this leads back in mid-2025. It predicts that over 40% of agentic AI projects will be canceled by the end of 2027, and it names escalating costs first among the reasons, alongside unclear business value and weak risk controls.<sup><a href="#s3">3</a></sup></p>
+
+        <blockquote><p>Agent projects rarely die because the demo stopped working. They die when nobody can explain the bill.</p></blockquote>
+
+        <h2 id="three-questions">What finance needs to know</h2>
+        <p>When a CFO looks at agent spend, they're really asking three questions. Today most companies can't answer any of them well.</p>
+        <p><strong>Where did it go?</strong> Not by model, by workflow: what support costs, what research costs, which team, which feature. Only 13% of the companies in Bain's survey can trace agent costs to teams or agents in real time, and only 6% consistently measure cost per workflow across most of their deployments.<sup><a href="#s2">2</a></sup></p>
+        <p><strong>Can we stop it at a limit?</strong> Cloud budgets have guardrails. Most agent budgets don't. Only 30% of those finance leaders have agent spending limits at all, and just 17% can automatically slow or stop an agent when it hits one.<sup><a href="#s2">2</a></sup></p>
+        <p><strong>Did the fix work?</strong> Someone moves a step to a cheaper model, or turns on caching, and the bill drops. Was it the change, or a quiet month? Did quality slip? Without a way to tell, every saving is a claim someone has to take on trust.</p>
+
+        <h2 id="a-claim">"Without hurting quality" is a claim, not a method</h2>
+        <p>There's no shortage of tools promising to cut AI spend, often by 10x or more: routers, gateways, caches, dashboards. Most of them do something real. Almost none of them say how they'd show that quality held up.</p>
+        <p>That matters more than it sounds. Move every step to a smaller model and the bill falls the same day. The cost turns up later, in tickets answered a little worse, code reviews that miss a little more, a customer who quietly doesn't come back. By the time anyone notices, nobody connects it to the routing change three months earlier.</p>
+        <p>A finance team needs a number that survives one skeptical question: how do you know?</p>
+
+        <blockquote><p>A saving you can't defend isn't a saving finance can use.</p></blockquote>
+
+        <h2 id="what-we-built">What we built</h2>
+        <p>Thriftor is a cost layer that drops into the agents you already run. For most frameworks that's a few lines of code. For apps you can't change, it's a small gateway you point them at. Either way, your prompts and answers stay inside your environment.</p>
+        <p>Here's what changes for the business:</p>
+
+        <div class="outcomes">
+          <div class="outcome"><h3>See every dollar</h3><p>Cost by step, conversation, team and user, priced at your own negotiated rates and reconciled to your provider's invoice.</p></div>
+          <div class="outcome"><h3>Hold the budget</h3><p>A monthly budget per team, alerts before it runs out, a warning when it's on pace to overrun, and your choice at the limit: alert, switch to a cheaper model, or stop.</p></div>
+          <div class="outcome"><h3>Spend less on the same work</h3><p>Easy steps go to cheaper models, repeat requests are answered from cache, work that can wait runs at batch prices, and runaway answers get capped.</p></div>
+          <div class="outcome"><h3>Prove it</h3><p>A step's savings count only after a paired statistical test shows quality held, within a margin you agree before any data comes in. Each month you get a statement, signed with your key, that finance can check line by line.</p></div>
+        </div>
+
+        <p>None of it starts with trust. The first two weeks are watch-only: Thriftor records what every step costs, and what it would cost with savings switched on, while your agents keep running exactly as they do today. At the end you get a spend audit, a one-page map of where the money goes and what could come back, whether or not you go any further.</p>
+
+        <div class="code" role="region" aria-label="Example code">
+          <div class="code-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>agent.py · the whole change for a two-week watch-only trial</div>
+<pre><span class="del">- llm = main_model</span>
+<span class="add">+ llm = ThriftorChatModel(underlying=main_model, cheap=small_model,</span>
+<span class="add">+                         observe_only=True)   </span><span class="c"># nothing changes for your users</span></pre>
+        </div>
+
+        <h2 id="how-we-get-paid">How we get paid</h2>
+        <p>We charge a share of the savings we can verify. Not per seat, not per call. You set a monthly cap on our fee, and if Thriftor itself ever fails, your calls go straight to your models, exactly as they do today.</p>
+        <p>We hold ourselves to the standard we're asking you to hold us to. Repeat requests answered from cache are billed, because it's the same answer to the same request. Savings from moving steps to cheaper models show on the statement, but we won't bill them until an independent statistician has signed off on our method. We'd rather leave money on the table than put a saving on your invoice we can't defend.</p>
+
+        <h2 id="where-we-are">Where we are</h2>
+        <p>We're two founders. I've spent my career building products at scale, most recently leading technical product management teams at AWS. Waheeda owns the statistics behind every saving we claim.</p>
+        <p>The product is built and tested. What we don't have yet is customer numbers, and we won't put any on this site until they're real and measured the way this post describes. That's what design partners are for: a free two-week spend audit on your own traffic, a real say in what we build next, and terms we set together.</p>
+        <p>If your agents are in production and someone has asked you to explain the bill, we'd like to talk.</p>
+
+        <div class="cta">
+          <h2>See what your agents would save.</h2>
+          <p>Two weeks, watch-only, nothing changes in production. You keep the spend audit either way.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="../../#contact">Apply as a design partner <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost-dark" href="https://calendar.app.google/V6hSPNHGQNYPVGcf9" target="_blank" rel="noopener">Book a call</a>
+          </div>
+        </div>
+
+        <div class="sources">
+          <h2>Sources</h2>
+          <ol>
+            <li id="s1">IDC, Rick Villars, <a href="https://www.idc.com/resource-center/blog/the-agent-economy-is-scaling-faster-than-it-can-be-metered/" target="_blank" rel="noopener">"The agent economy is scaling faster than it can be metered"</a>, August 28, 2026 (Future Enterprise Resiliency and Spending Survey, July 2026).</li>
+            <li id="s2">Bain &amp; Company, <a href="https://www.bain.com/insights/ai-agents-are-spending-are-cfos-in-control/" target="_blank" rel="noopener">"AI Agents Are Spending. Are CFOs in Control?"</a>, November 2026 (Agentic AI Cost Governance Survey of 150 finance leaders, October 2026). The coding-task range comes from an experiment published by Cursor, as cited by Bain.</li>
+            <li id="s3">Gartner, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">"Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027"</a>, June 25, 2025.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="more" aria-label="More from Thriftor">
+    <div class="wrap">
+      <h2>Keep reading</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../../#trial"><span class="kicker">Product</span><h3>How the two-week trial works</h3><p>Watch-only first, a spend audit at the end, and nothing switched on until a step proves itself.</p></a>
+        <a class="more-card" href="../../#security"><span class="kicker">Security</span><h3>Your prompts never leave your environment</h3><p>What Thriftor sees, what it keeps, and the one thing that ever reaches us.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>
+      thriftor
+    </a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
+  var b = document.getElementById("copy-link");
+  if (b) b.addEventListener("click", function () {
+    try { navigator.clipboard.writeText(location.href.split("#")[0]); b.setAttribute("aria-label", "Link copied"); b.style.color = "#0B9A6F"; } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
