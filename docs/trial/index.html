@@ -141,7 +141,7 @@ footer nav a:hover { color: #fff; }
 <div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
 <main class="wrap layout">
   <aside class="side" aria-label="Documentation">
-    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/" aria-current="page">Watch-only trial</a><ol class="here"><li><a href="#day-1-set-it-up-about-an-hour">Day 1: set it up (about an hour)</a></li><li><a href="#day-2-check-its-working-ten-minutes">Day 2: check it&#x27;s working (ten minutes)</a></li><li><a href="#days-214-nothing">Days 2–14: nothing</a></li><li><a href="#day-14-collect-the-files">Day 14: collect the files</a></li><li><a href="#after-the-audit">After the audit</a></li><li><a href="#checklist">Checklist</a></li></ol></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ol>
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/" aria-current="page">Watch-only trial</a><ol class="here"><li><a href="#day-1-set-it-up-about-an-hour">Day 1: set it up (about an hour)</a></li><li><a href="#day-2-check-its-working-ten-minutes">Day 2: check it&#x27;s working (ten minutes)</a></li><li><a href="#days-214-nothing">Days 2–14: nothing</a></li><li><a href="#day-14-collect-the-files-and-we-build-the-audit-with-you">Day 14: collect the files, and we build the audit with you</a></li><li><a href="#after-the-audit">After the audit</a></li><li><a href="#checklist">Checklist</a></li></ol></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ol>
     <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
   </aside>
   <article>
@@ -153,7 +153,7 @@ footer nav a:hover { color: #fff; }
 <li><strong>where it could come back:</strong> each saving labelled with what it would take (nothing at all, your sign-off, or passing the equal-quality test);</li>
 <li><strong>how complete the picture is:</strong> days covered, calls with a known price, and calls whose tokens had to be estimated.</li>
 </ul>
-<p>Nothing about how your agents behave changes during the trial. Every call goes to the model it goes to today. Your engineer spends about an hour on day one and ten minutes on day fourteen.</p>
+<p>Nothing about how your agents behave changes during the trial. Every call goes to the model it goes to today. Your engineer spends about an hour on day one, and joins a 30-minute call on day fourteen where we build the audit together.</p>
 <h2 id="day-1-set-it-up-about-an-hour">Day 1: set it up (about an hour)</h2>
 <h3 id="1-wrap-your-models-in-watch-only-mode">1. Wrap your models in watch-only mode</h3>
 <p>Follow the <a href="../../docs/quickstart/">Quickstart</a> for LangGraph or LangChain, or the <a href="../../docs/frameworks/">Framework guides</a> for anything else. Whichever you use, two settings matter:</p>
@@ -199,14 +199,10 @@ kimi-k3,together,2.50,12.00,,
 <h2 id="days-214-nothing">Days 2–14: nothing</h2>
 <p>Really. Restarts, redeploys and new servers are all fine, as long as each server keeps writing to its own file on storage that survives.</p>
 <p>Two weeks matters because traffic has a weekly shape. Month-end jobs, Monday spikes and weekend lulls all change where the money goes.</p>
-<h2 id="day-14-collect-the-files">Day 14: collect the files</h2>
-<p>Gather every server's ledger file into one folder. Then either:</p>
-<ul>
-<li><strong>send us the files</strong> (and your price sheet, if you made one), and we send back the audit; or</li>
-<li><strong>run the audit with us on your own machine</strong>, if the files shouldn't leave your network.</li>
-</ul>
-<p>Before you send anything, open a file and look. Each line is one call: step name, model, token counts, cost, timing, team, and fingerprints. There's no prompt or answer text in it, and no raw user or conversation id if you set a salt. <a href="../../docs/data-and-security/">Data and security</a> lists every field.</p>
-<p>If your step names themselves are sensitive, tell us and we'll agree neutral labels before you send.</p>
+<h2 id="day-14-collect-the-files-and-we-build-the-audit-with-you">Day 14: collect the files, and we build the audit with you</h2>
+<p>Gather every server's ledger file into one folder on one machine, with your price sheet if you made one. Then we meet for about 30 minutes: we bring the audit tool, it reads the files where they are, and the one-page audit is written on your machine. We walk through it with you on the call. <strong>The files never leave your environment, and the audit is yours.</strong></p>
+<p>Before the call, open a file and look. Each line is one call: step name, model, token counts, cost, timing, team, and fingerprints. There's no prompt or answer text in it, and no raw user or conversation id if you set a salt. <a href="../../docs/data-and-security/">Data and security</a> lists every field.</p>
+<p>If it's easier for your team, you can send us the files instead and we'll send the audit back. That's your choice, never a requirement. If your step names themselves are sensitive, rename them or tell us and we'll agree neutral labels first.</p>
 <h2 id="after-the-audit">After the audit</h2>
 <p>You decide what happens next, step by step. Some savings need nothing but a yes (exact repeats, prompt-cache fixes). Some need the equal-quality test on your own tasks before they switch on (routing to a cheaper model). Watch-only stays on until you turn it off.</p>
 <h2 id="checklist">Checklist</h2>
@@ -217,7 +213,7 @@ kimi-k3,together,2.50,12.00,,
 <li>Steps named, candidate steps marked <code>easy</code></li>
 <li>Price sheet made (if you pay anything other than list price)</li>
 <li>Day 2: calls showing, steps named, prices known, few estimates</li>
-<li>Day 14: every server's file collected</li>
+<li>Day 14: every server's file in one folder, and the audit call booked</li>
 </ul>
     <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20Watch-only trial">Tell us</a>, and we'll fix the page.</div>
     <nav class="pager" aria-label="Previous and next"><a href="../../docs/gateway/"><span>Previous</span>The gateway</a><a class="next" href="../../docs/data-and-security/"><span>Next</span>Data and security</a></nav>

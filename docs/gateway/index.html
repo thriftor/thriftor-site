@@ -234,27 +234,19 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8787        # Anthropic format
 </tr>
 <tr>
 <td><code>--easy-model MODEL</code></td>
-<td>OpenAI format: send requests marked easy to this model.</td>
+<td>OpenAI format: the cheaper model for requests marked easy. Each one records that it would have gone there.</td>
 </tr>
 <tr>
 <td><code>--route-subagents-to MODEL</code></td>
-<td>Anthropic format: send subagent calls to this Claude model.</td>
+<td>Anthropic format: the cheaper Claude model for subagent calls, recorded the same way.</td>
 </tr>
 <tr>
 <td><code>--map FROM=TO</code></td>
-<td>Rewrite one model name to another.</td>
-</tr>
-<tr>
-<td><code>--cache</code></td>
-<td>Serve exact repeats from cache.</td>
-</tr>
-<tr>
-<td><code>--budgets FILE</code></td>
-<td>Team budgets (Thriftor Pro). A team over its limit gets the cheaper model, or a 429 in the provider's own format.</td>
+<td>A cheaper model for one model, recorded the same way.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The routing and cache options do nothing while <code>--watch-only</code> is on. The ledger still records what they would have done.</p>
+<p>The free gateway always watches, so <code>--watch-only</code> is accepted but changes nothing. To have those routing options applied, and to add <code>--cache</code> (serve exact repeats) and <code>--budgets</code> (team budgets, with a 429 in the provider's own format at the limit), run Thriftor Pro's gateway instead: <code>python -m thriftor_pro.gateway</code>, with the same options.</p>
 <h2 id="reading-the-bill-while-it-runs">Reading the bill while it runs</h2>
 <div class="code"><div class="code-top"><span>Shell</span><button type="button">Copy</button></div><pre>curl http://127.0.0.1:8787/thriftor/bill
 curl &quot;http://127.0.0.1:8787/thriftor/bill?session=&lt;conversation id&gt;&quot;
@@ -262,7 +254,7 @@ curl &quot;http://127.0.0.1:8787/thriftor/bill?session=&lt;conversation id&gt;&q
 <p>If the gateway listens beyond the machine it runs on (<code>--host 0.0.0.0</code>), the bill page needs a token. Pass <code>--bill-token</code>, or set <code>THRIFTOR_BILL_TOKEN</code>; if you set neither, one is generated and printed at startup. Send it as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
 <h2 id="what-passes-through-untouched">What passes through untouched</h2>
 <ul>
-<li><strong>Your request</strong>, exactly as your app wrote it, unless you turned on routing (watch-only never does).</li>
+<li><strong>Your request</strong>, exactly as your app wrote it. (Thriftor Pro's gateway, with routing on, changes only the request's model field.)</li>
 <li><strong>Your provider's answers and errors</strong>, including streams, byte for byte. A streamed Chat Completions call only reports its token usage when asked, so the gateway asks and holds that one extra chunk back. Your app sees exactly the stream it requested.</li>
 <li><strong>Conversations kept on the provider's side</strong> (<code>previous_response_id</code>, <code>conversation</code>) are never served from cache.</li>
 </ul>

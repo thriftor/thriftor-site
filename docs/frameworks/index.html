@@ -295,9 +295,8 @@ with thriftor.attribute(team=&quot;support&quot;, user=request.user_id):
 <h2 id="what-isnt-the-same-everywhere">What isn't the same everywhere</h2>
 <p>We'd rather you hear it here than find it in week two:</p>
 <ul>
-<li><strong>Trimming long conversations</strong> (context policies), <strong>output caps</strong> and <strong>steps that wait for cheaper prices</strong> work only with LangChain so far. The other adapters refuse those settings when you build them, so nothing is silently ignored.</li>
-<li><strong>Streamed calls</strong> are billed everywhere, but they're only served from cache on LangChain and the gateway.</li>
-<li><strong>Watch-only is the same everywhere:</strong> no routing, no cache, nothing changed. The ledger records what Thriftor <em>would</em> have done.</li>
+<li><strong>Watch-only is the same everywhere:</strong> no routing, no cache, nothing changed. The ledger records what Thriftor <em>would</em> have done. The free classes only watch.</li>
+<li><strong>When you switch savings on with Thriftor Pro</strong> (import its <code>ThriftorChatModel</code> or <code>ThriftorEngine</code>, or run <code>python -m thriftor_pro.gateway</code>): trimming long conversations, output caps and steps that wait for cheaper prices work only with LangChain so far, and the other adapters refuse those settings when you build them, so nothing is silently ignored. Streamed calls are billed everywhere, but only served from cache on LangChain and the gateway.</li>
 </ul>
     <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20Framework guides">Tell us</a>, and we'll fix the page.</div>
     <nav class="pager" aria-label="Previous and next"><a href="../../docs/quickstart/"><span>Previous</span>Quickstart</a><a class="next" href="../../docs/gateway/"><span>Next</span>The gateway</a></nav>

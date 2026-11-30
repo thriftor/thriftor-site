@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070B16">
 <title>Data and security · Thriftor docs</title>
-<meta name="description" content="The short answer for your security team: during a watch-only trial, Thriftor runs inside your systems, sends nothing anywhere, and records costs, not conte…">
+<meta name="description" content="The short answer for your security team: Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content. The only thing that eve…">
 <meta property="og:title" content="Data and security">
-<meta property="og:description" content="The short answer for your security team: during a watch-only trial, Thriftor runs inside your systems, sends nothing anywhere, and records costs, not conte…">
+<meta property="og:description" content="The short answer for your security team: Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content. The only thing that eve…">
 <meta property="og:url" content="https://thriftor.ai/docs/data-and-security/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
@@ -147,7 +147,7 @@ footer nav a:hover { color: #fff; }
   <article>
     <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/" selected>Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option></select></div>
 <h1 id="data-and-security">Data and security</h1>
-<p>The short answer for your security team: <strong>during a watch-only trial, Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content.</strong> The ledger file holds token counts, prices and fingerprints. It never holds the text of a prompt or an answer. Below is exactly what's kept, where it goes, and what to check yourself.</p>
+<p>The short answer for your security team: <strong>Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content.</strong> The only thing that ever reaches us is the monthly savings statement: dollar totals per step. The ledger file holds token counts, prices and fingerprints. It never holds the text of a prompt or an answer. Below is exactly what's kept, where it goes, and what to check yourself.</p>
 <h2 id="what-thriftor-sends-over-the-network">What Thriftor sends over the network</h2>
 <div class="table"><table>
 <thead>
@@ -238,13 +238,9 @@ footer nav a:hover { color: #fff; }
 </table></div>
 <p>The gateway never logs request or response bodies.</p>
 <h2 id="what-you-send-us-and-when">What you send us, and when</h2>
-<p>Nothing, until day 14 of a trial, and only what you choose:</p>
-<ul>
-<li><strong>The ledger files</strong>, so we can build your spend audit. Look inside first; they're plain text, one call per line.</li>
-<li><strong>Your price sheet</strong>, if you made one.</li>
-<li>If even fingerprints shouldn't leave your network, we build the audit together on your machine instead.</li>
-</ul>
-<p>If your step names give away something sensitive, rename them or tell us, and we'll agree neutral labels before you send.</p>
+<p><strong>During the trial: nothing.</strong> On day 14 we build the spend audit together, on your machine, from the ledger files where they are. The files and the audit stay with you.</p>
+<p>If your team would rather send us the ledger files and get the audit back, you can. Look inside first: they're plain text, one call per line, with no prompt or answer text. That's your choice, never a requirement.</p>
+<p><strong>Once savings are switched on:</strong> the monthly savings statement, which holds dollar totals per step, no per-call records and no text. You review it, rename steps if you like, and send it.</p>
 <h2 id="features-that-do-use-your-content-and-only-if-you-turn-them-on">Features that do use your content, and only if you turn them on</h2>
 <p>Some Thriftor Pro features have to look at real requests to do their job. None of them run during a watch-only trial unless you set them up:</p>
 <ul>
