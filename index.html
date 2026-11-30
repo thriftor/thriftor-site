@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070B16">
-<meta property="og:title" content="Thriftor">
+<meta property="og:title" content="Thriftor · Lower the cost of running AI agents in production">
 <meta property="og:description" content="Pay less for every agent step. Prove it to finance.">
 <meta property="og:url" content="https://thriftor.ai/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Thriftor</title>
+<title>Thriftor · Lower the cost of running AI agents in production</title>
 <meta name="description" content="Thriftor lowers what companies pay to run AI agents in production. Simpler steps go to cheaper models, repeated requests are answered from cache, and every saving is proven at equal quality.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,6 +174,8 @@ a.pill .go { color: #5EEAB8; }
   .kpis .kpi:first-child { grid-column: 1 / -1; }
   .row { grid-template-columns: minmax(0, 1fr) 70px; }
   .row .chip { display: none; }
+  .kpi span { white-space: normal; }
+  .row.muted .chip { display: inline-block; grid-column: 1 / -1; grid-row: 2; justify-self: start; margin-top: -4px; }
 }
 
 /* ---------- frameworks ---------- */
@@ -182,6 +184,23 @@ a.pill .go { color: #5EEAB8; }
 .works .label { font-size: .85rem; }
 .works ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .works li { font-weight: 600; font-size: .95rem; color: #fff; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--night-line); background: rgba(255,255,255,.03); letter-spacing: -0.01em; }
+
+/* ---------- proof strip (industry research, not Thriftor results) ---------- */
+.proof { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+.proof .wrap { padding-block: 64px 56px; }
+.proof .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.proof h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.proof .label { font-family: var(--mono); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); background: var(--bg); padding: 4px 10px; border-radius: 999px; }
+.proof-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.proof-stat { padding: 22px 20px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); min-width: 0; }
+.proof-stat b { display: block; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.proof-stat span { display: block; margin-top: 10px; font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.proof blockquote { margin: 26px 0 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--green); font-size: 1.15rem; line-height: 1.45; color: var(--ink); font-weight: 550; letter-spacing: -0.01em; max-width: 70ch; }
+.proof blockquote span { display: block; margin-top: 8px; font-size: .95rem; font-weight: 400; color: var(--ink-2); letter-spacing: 0; }
+.proof .fine { margin-top: 18px; font-size: .85rem; color: var(--ink-2); max-width: 90ch; }
+.proof .fine a { color: var(--green-strong); }
+@media (max-width: 920px) { .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .proof-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- sections ---------- */
 .section .wrap { padding-block: 112px; }
@@ -392,7 +411,7 @@ footer nav a:hover { color: #fff; }
           <div class="kpis">
             <div class="kpi"><span>Model spend</span><strong>$18,420</strong></div>
             <div class="kpi win"><span>Verified savings</span><strong>$3,870</strong></div>
-            <div class="kpi"><span>Steps verified</span><strong>2 of 3</strong></div>
+            <div class="kpi"><span>Routing verified</span><strong>2 of 3</strong></div>
           </div>
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="legend" aria-hidden="true">
@@ -404,7 +423,7 @@ footer nav a:hover { color: #fff; }
             <div class="row"><span class="step">support.triage</span><span class="chip ok">Routed · verified</span><span class="amt">$1,640</span></div>
             <div class="row"><span class="step">support.answer</span><span class="chip cache">Cache</span><span class="amt">$1,310</span></div>
             <div class="row"><span class="step">code.review</span><span class="chip ok">Routed · verified</span><span class="amt">$920</span></div>
-            <div class="row muted"><span class="step">research.summary</span><span class="chip wait">Not billed yet</span><span class="amt">$410</span></div>
+            <div class="row muted"><span class="step">research.summary</span><span class="chip wait">Not verified · excluded</span><span class="amt">$410</span></div>
           </div>
           <div class="screen-foot">
             <span class="seal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l5.5 2v4.2c0 3.4-2.3 6.3-5.5 7.3-3.2-1-5.5-3.9-5.5-7.3V3L8 1z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 8.1l1.8 1.8 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Signed with your key</span>
@@ -426,6 +445,23 @@ footer nav a:hover { color: #fff; }
         <li>Claude Agent SDK</li>
         <li>Any OpenAI-compatible app</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="top">
+        <h2 id="proof-title">Why this problem is real, and measurable</h2>
+        <span class="label">Industry research, not Thriftor results</span>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-stat"><b>77%</b><span>of finance leaders have been hit by unexpected agent costs; 97% expect the spend to keep rising</span></div>
+        <div class="proof-stat"><b>6%</b><span>consistently measure cost per workflow, and only 8% are very confident they can see all agent usage</span></div>
+        <div class="proof-stat"><b>17%</b><span>can automatically slow or stop an agent when it reaches a spending limit</span></div>
+        <div class="proof-stat"><b>$1,339–$10,565</b><span>for the same coding task, depending on which models did which parts</span></div>
+      </div>
+      <blockquote>"A dashboard showing what an agent spent yesterday can explain an overrun; it cannot prevent one."<span>Bain &amp; Company. Thriftor works on the prevention side: budgets that hold, and cheaper models only where quality is proven to hold.</span></blockquote>
+      <p class="fine">Source: Bain &amp; Company, <a href="https://www.bain.com/insights/ai-agents-are-spending-are-cfos-in-control/" target="_blank" rel="noopener">"AI Agents Are Spending. Are CFOs in Control?"</a>, November 23, 2026: a survey of 150 CFOs and finance leaders at companies with more than $1 billion in revenue, October 2026. The coding-task range is from an experiment by Cursor, cited in the same brief. These companies are larger than most of the teams we work with. We'll replace this with our own measured results once design partners have them. More in <a href="blog/the-ai-bill-nobody-can-read/">our story</a>.</p>
     </div>
   </section>
 
