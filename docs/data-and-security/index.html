@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>Data and security · Thriftor docs</title>
+<meta name="description" content="The short answer for your security team: during a watch-only trial, Thriftor runs inside your systems, sends nothing anywhere, and records costs, not conte…">
+<meta property="og:title" content="Data and security">
+<meta property="og:description" content="The short answer for your security team: during a watch-only trial, Thriftor runs inside your systems, sends nothing anywhere, and records costs, not conte…">
+<meta property="og:url" content="https://thriftor.ai/docs/data-and-security/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
+<link rel="canonical" href="https://thriftor.ai/docs/data-and-security/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 .9rem/1 var(--sans); text-decoration: none; padding: 10px 16px; border-radius: 10px; }
+.btn-primary { background: var(--green); color: #04130D; }
+.btn-primary:hover { background: #1FCB97; }
+
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.88); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+.d-hero { background: var(--night); color: var(--night-fg); border-bottom: 1px solid var(--night-line); position: relative; overflow: hidden; isolation: isolate; }
+.d-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 90% at 0% 0%, rgba(18,184,134,.22), transparent 70%); }
+.d-hero .wrap { padding-block: 26px 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.d-hero .label { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; }
+.d-hero .sub { color: var(--night-dim); font-size: .92rem; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-block: 40px 88px; }
+.side { position: sticky; top: 88px; align-self: start; font-size: .92rem; }
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side > ol > li + li { margin-top: 2px; }
+.side a { display: block; padding: 7px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.side a:hover { color: var(--ink); background: var(--bg-soft); }
+.side a[aria-current] { color: var(--ink); background: var(--bg-soft); font-weight: 600; }
+.side .here { margin: 4px 0 8px 12px; border-left: 1px solid var(--line); }
+.side .here a { padding: 4px 0 4px 12px; border-radius: 0; font-size: .85rem; }
+.side .here a:hover { background: none; }
+.side-foot { margin-top: 22px; padding: 14px 12px 0; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); }
+.side-foot a { display: inline; padding: 0; color: var(--green-strong); }
+.side-foot a:hover { background: none; }
+.mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 20px 64px; }
+  .side { display: none; }
+  .mobile-nav { display: block; margin-bottom: 18px; }
+  .mobile-nav select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+}
+
+article { max-width: 760px; min-width: 0; }
+article > * + * { margin-top: 1.1em; }
+article h1 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.12; font-weight: 650; text-wrap: balance; }
+article h2 { margin-top: 2.2em; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.2; font-weight: 650; scroll-margin-top: 88px; }
+article h3 { margin-top: 1.8em; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 650; scroll-margin-top: 88px; }
+article h2 + *, article h3 + * { margin-top: .7em; }
+article h1 + p { font-size: 1.15rem; color: #2A334A; }
+article p, article li { color: #2A334A; }
+article ul, article ol { padding-left: 1.3em; }
+article li + li { margin-top: .4em; }
+article li::marker { color: var(--green-strong); }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; overflow-wrap: anywhere; }
+.code { border-radius: 14px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; }
+.code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .74rem; color: var(--night-dim); }
+.code-top button { font: 500 .74rem var(--mono); color: var(--night-dim); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.code-top button:hover { color: #fff; }
+.code pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; font-family: var(--mono); font-size: .84rem; line-height: 1.7; }
+.code pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg-soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 30px; }
+.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 1.5px solid var(--green-strong); border-radius: 4px; }
+.pager { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+.pager a { display: block; max-width: 48%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.pager a:hover { border-color: #CFD8E6; }
+.pager span { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pager .next { margin-left: auto; text-align: right; }
+.help { margin-top: 2.4em; padding: 20px 22px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); font-size: .95rem; color: var(--ink-2); }
+.help a { color: var(--green-strong); }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+<!-- Built by tools/build_docs.py from the thriftor repo's docs/ folder. Edit the Markdown there, not this file. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../#security">Security</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+<div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
+<main class="wrap layout">
+  <aside class="side" aria-label="Documentation">
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/" aria-current="page">Data and security</a><ol class="here"><li><a href="#what-thriftor-sends-over-the-network">What Thriftor sends over the network</a></li><li><a href="#what-the-ledger-keeps">What the ledger keeps</a></li><li><a href="#keeping-ids-private">Keeping ids private</a></li><li><a href="#where-things-live">Where things live</a></li><li><a href="#what-you-send-us-and-when">What you send us, and when</a></li><li><a href="#features-that-do-use-your-content-and-only-if-you-turn-them-on">Features that do use your content, and only if you turn them on</a></li><li><a href="#if-thriftor-itself-breaks">If Thriftor itself breaks</a></li></ol></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ol>
+    <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+  </aside>
+  <article>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/" selected>Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option></select></div>
+<h1 id="data-and-security">Data and security</h1>
+<p>The short answer for your security team: <strong>during a watch-only trial, Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content.</strong> The ledger file holds token counts, prices and fingerprints. It never holds the text of a prompt or an answer. Below is exactly what's kept, where it goes, and what to check yourself.</p>
+<h2 id="what-thriftor-sends-over-the-network">What Thriftor sends over the network</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Talks to</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The wrappers and adapters (Python)</td>
+<td>nothing</td>
+<td>never: your code still calls your provider itself</td>
+</tr>
+<tr>
+<td>The gateway</td>
+<td>your model provider, or the <code>--upstream</code> you set</td>
+<td>on every call your app sends through it, exactly as your app would have sent it</td>
+</tr>
+<tr>
+<td>Thriftor Pro team budgets</td>
+<td>the webhook URL you give it (Slack, say)</td>
+<td>when a team crosses 50%, 80% or 100% of its budget</td>
+</tr>
+</tbody>
+</table></div>
+<p>There's no telemetry, no licence check and no call home. You can confirm this by running the trial with outbound traffic blocked to everything except your provider.</p>
+<h2 id="what-the-ledger-keeps">What the ledger keeps</h2>
+<p>One line per call, in a file you choose, on your own storage. Here's a real line from a watch-only call. The prompt was "SECRET-QUESTION", the answer "SECRET-ANSWER-42", the user <code>jane@acme.com</code> and the conversation <code>jane@acme.com:ticket-881</code>, and none of them appear:</p>
+<div class="code"><div class="code-top"><span>JSON</span><button type="button">Copy</button></div><pre>{&quot;node&quot;: &quot;triage&quot;, &quot;model&quot;: &quot;gpt-4o-mini&quot;, &quot;prompt_tokens&quot;: 100, &quot;completion_tokens&quot;: 50,
+ &quot;cache&quot;: &quot;miss&quot;, &quot;cost_usd&quot;: 4.5e-05, &quot;price_source&quot;: &quot;list&quot;,
+ &quot;request_key&quot;: &quot;e0fee8a62ed5…&quot;, &quot;determinism&quot;: &quot;deterministic&quot;, &quot;difficulty&quot;: &quot;easy&quot;,
+ &quot;would_route_to&quot;: &quot;gpt-4o&quot;, &quot;output_key&quot;: &quot;o_5024ad4caadaa53f&quot;,
+ &quot;thread_id&quot;: &quot;t_ead2868a67429036&quot;, &quot;team&quot;: &quot;support&quot;, &quot;user&quot;: &quot;u_eaca50670edd4128&quot;,
+ &quot;prompt_layout&quot;: [[&quot;ef6540f9cc5e0aa1&quot;, &quot;ef6540f9cc5e0aa1&quot;, 21, &quot;system&quot;, …]],
+ &quot;timestamp&quot;: 1796053589.63, &quot;entry_id&quot;: &quot;cf815e9b2e2f46f7aac29e14dd97007a&quot;, …}
+</pre></div>
+<p>Every field, grouped by what it's for:</p>
+<ul>
+<li><strong>Cost:</strong> step name (<code>node</code>), model, token counts (prompt, completion, provider cache reads and writes), cost, where the price came from, and the savings each source would have made.</li>
+<li><strong>What Thriftor would have done:</strong> the step's difficulty, the model it would have routed to, whether the call could have waited for a cheaper tier, and whether it could have been served from cache.</li>
+<li><strong>Who it was for:</strong> team, user and conversation. User and conversation are stored as salted fingerprints when you set a salt (<code>u_…</code>, <code>t_…</code>); the team name is stored as you give it.</li>
+<li><strong>Fingerprints:</strong></li>
+<li><code>request_key</code>: a one-way hash of the exact request, so two identical calls can be matched.</li>
+<li><code>output_key</code>: a salted hash of the answer, so a step that always gives the same answer can be spotted.</li>
+<li><code>prompt_layout</code>: the size and hash of each part of the prompt, so a broken provider prompt cache can be diagnosed.</li>
+<li><strong>Housekeeping:</strong> timing, the stop reason, a unique call id (so files from several servers merge without counting a call twice).</li>
+</ul>
+<p><strong>One thing to know about fingerprints.</strong> A fingerprint can't be turned back into text. But <code>request_key</code> and <code>prompt_layout</code> aren't salted, so someone who already knows an exact prompt could check whether it was sent. If that matters for your data, treat the ledger file with the same care as your application logs.</p>
+<h2 id="keeping-ids-private">Keeping ids private</h2>
+<p>Set a salt and keep it like any other secret:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>Ledger(path=&quot;thriftor-ledger.jsonl&quot;, user_salt=SALT, thread_salt=SALT)
+</pre></div>
+<p>For the gateway, set <code>THRIFTOR_SALT</code> in its environment. From then on, user and conversation ids go into the file only as fingerprints, while your own code can still ask for one conversation's bill by its real id.</p>
+<p>Use one salt for the whole trial, on every server, and never send it to us. Without the salt, nobody (including us) can tell which person a fingerprint belongs to.</p>
+<h2 id="where-things-live">Where things live</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Where</th>
+<th>Who can read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The ledger file</td>
+<td>the path you set, on your storage</td>
+<td>whoever you give file access to</td>
+</tr>
+<tr>
+<td>Your API keys</td>
+<td>unchanged: your app, your secrets store</td>
+<td>the gateway passes them through and never stores them</td>
+</tr>
+<tr>
+<td>Answers served from cache</td>
+<td>your app's memory, only when caching is on (never in watch-only)</td>
+<td>your process</td>
+</tr>
+<tr>
+<td>The live bill (gateway)</td>
+<td><code>/thriftor/bill</code></td>
+<td>anyone on the machine; a token is required once the gateway listens beyond it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gateway never logs request or response bodies.</p>
+<h2 id="what-you-send-us-and-when">What you send us, and when</h2>
+<p>Nothing, until day 14 of a trial, and only what you choose:</p>
+<ul>
+<li><strong>The ledger files</strong>, so we can build your spend audit. Look inside first; they're plain text, one call per line.</li>
+<li><strong>Your price sheet</strong>, if you made one.</li>
+<li>If even fingerprints shouldn't leave your network, we build the audit together on your machine instead.</li>
+</ul>
+<p>If your step names give away something sensitive, rename them or tell us, and we'll agree neutral labels before you send.</p>
+<h2 id="features-that-do-use-your-content-and-only-if-you-turn-them-on">Features that do use your content, and only if you turn them on</h2>
+<p>Some Thriftor Pro features have to look at real requests to do their job. None of them run during a watch-only trial unless you set them up:</p>
+<ul>
+<li><strong>Model-switch trials and shadows</strong> send a small share of real requests to a second model in the background, to compare answers. That second model is a provider you choose, under your own key.</li>
+<li><strong>The near-duplicate cache</strong> turns questions into embeddings with the embedding service you give it. The evidence it saves holds similarity scores, never text.</li>
+<li><strong>The equal-quality test</strong> scores answers with a grader you provide: your tests, your reference answers, or a judge model you choose.</li>
+</ul>
+<h2 id="if-thriftor-itself-breaks">If Thriftor itself breaks</h2>
+<p>It fails open. A bug in Thriftor, a full disk or an unwritable ledger file never stops a call: the call goes to your main model as if Thriftor weren't there, and a warning goes to the <code>thriftor</code> logger. Your provider's errors and Thriftor Pro budget blocks still come through unchanged, and a call is never paid for twice. For the one case this can't cover, a stopped gateway process, see <a href="../../docs/gateway/#if-the-gateway-stops">The gateway</a>.</p>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20Data and security">Tell us</a>, and we'll fix the page.</div>
+    <nav class="pager" aria-label="Previous and next"><a href="../../docs/trial/"><span>Previous</span>Watch-only trial</a><a class="next" href="../../docs/troubleshooting/"><span>Next</span>Troubleshooting</a></nav>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  document.querySelectorAll(".code-top button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.closest(".code").querySelector("pre").innerText;
+      try { navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); } catch (e) {}
+    });
+  });
+  var s = document.getElementById("doc-jump");
+  if (s) s.addEventListener("change", function () { location.href = s.value; });
+})();
+
+(function () { var y = document.getElementById("year"); if (y) y.textContent = String(new Date().getFullYear()); })();
+</script>
+</body>
+</html>

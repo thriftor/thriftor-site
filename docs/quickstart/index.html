@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>Quickstart: your first Thriftor bill in ten minutes · Thriftor docs</title>
+<meta name="description" content="By the end of this page your agent will be running exactly as it does today, and you&#x27;ll be able to print a bill that shows what every step cost and what it…">
+<meta property="og:title" content="Quickstart: your first Thriftor bill in ten minutes">
+<meta property="og:description" content="By the end of this page your agent will be running exactly as it does today, and you&#x27;ll be able to print a bill that shows what every step cost and what it…">
+<meta property="og:url" content="https://thriftor.ai/docs/quickstart/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
+<link rel="canonical" href="https://thriftor.ai/docs/quickstart/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 .9rem/1 var(--sans); text-decoration: none; padding: 10px 16px; border-radius: 10px; }
+.btn-primary { background: var(--green); color: #04130D; }
+.btn-primary:hover { background: #1FCB97; }
+
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.88); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+.d-hero { background: var(--night); color: var(--night-fg); border-bottom: 1px solid var(--night-line); position: relative; overflow: hidden; isolation: isolate; }
+.d-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 90% at 0% 0%, rgba(18,184,134,.22), transparent 70%); }
+.d-hero .wrap { padding-block: 26px 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.d-hero .label { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; }
+.d-hero .sub { color: var(--night-dim); font-size: .92rem; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-block: 40px 88px; }
+.side { position: sticky; top: 88px; align-self: start; font-size: .92rem; }
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side > ol > li + li { margin-top: 2px; }
+.side a { display: block; padding: 7px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.side a:hover { color: var(--ink); background: var(--bg-soft); }
+.side a[aria-current] { color: var(--ink); background: var(--bg-soft); font-weight: 600; }
+.side .here { margin: 4px 0 8px 12px; border-left: 1px solid var(--line); }
+.side .here a { padding: 4px 0 4px 12px; border-radius: 0; font-size: .85rem; }
+.side .here a:hover { background: none; }
+.side-foot { margin-top: 22px; padding: 14px 12px 0; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); }
+.side-foot a { display: inline; padding: 0; color: var(--green-strong); }
+.side-foot a:hover { background: none; }
+.mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 20px 64px; }
+  .side { display: none; }
+  .mobile-nav { display: block; margin-bottom: 18px; }
+  .mobile-nav select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+}
+
+article { max-width: 760px; min-width: 0; }
+article > * + * { margin-top: 1.1em; }
+article h1 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.12; font-weight: 650; text-wrap: balance; }
+article h2 { margin-top: 2.2em; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.2; font-weight: 650; scroll-margin-top: 88px; }
+article h3 { margin-top: 1.8em; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 650; scroll-margin-top: 88px; }
+article h2 + *, article h3 + * { margin-top: .7em; }
+article h1 + p { font-size: 1.15rem; color: #2A334A; }
+article p, article li { color: #2A334A; }
+article ul, article ol { padding-left: 1.3em; }
+article li + li { margin-top: .4em; }
+article li::marker { color: var(--green-strong); }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; overflow-wrap: anywhere; }
+.code { border-radius: 14px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; }
+.code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .74rem; color: var(--night-dim); }
+.code-top button { font: 500 .74rem var(--mono); color: var(--night-dim); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.code-top button:hover { color: #fff; }
+.code pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; font-family: var(--mono); font-size: .84rem; line-height: 1.7; }
+.code pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg-soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 30px; }
+.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 1.5px solid var(--green-strong); border-radius: 4px; }
+.pager { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+.pager a { display: block; max-width: 48%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.pager a:hover { border-color: #CFD8E6; }
+.pager span { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pager .next { margin-left: auto; text-align: right; }
+.help { margin-top: 2.4em; padding: 20px 22px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); font-size: .95rem; color: var(--ink-2); }
+.help a { color: var(--green-strong); }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+<!-- Built by tools/build_docs.py from the thriftor repo's docs/ folder. Edit the Markdown there, not this file. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../#security">Security</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+<div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
+<main class="wrap layout">
+  <aside class="side" aria-label="Documentation">
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/" aria-current="page">Quickstart</a><ol class="here"><li><a href="#1-install">1. Install</a></li><li><a href="#2-wrap-the-model-you-already-use">2. Wrap the model you already use</a></li><li><a href="#3-name-your-steps">3. Name your steps</a></li><li><a href="#4-say-who-the-spend-is-for-optional">4. Say who the spend is for (optional)</a></li><li><a href="#5-print-the-bill">5. Print the bill</a></li><li><a href="#what-next">What next</a></li></ol></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ol>
+    <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+  </aside>
+  <article>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/" selected>Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/">Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option></select></div>
+<h1 id="quickstart-your-first-thriftor-bill-in-ten-minutes">Quickstart: your first Thriftor bill in ten minutes</h1>
+<p>By the end of this page your agent will be running exactly as it does today, and you'll be able to print a bill that shows what every step cost and what it would cost with Thriftor's savings switched on. Nothing about how your agent behaves changes.</p>
+<p>This page uses LangGraph / LangChain. For the OpenAI Agents SDK, CrewAI, Google ADK, the Claude Agent SDK or an app you can't change, see <a href="../../docs/frameworks/">Framework guides</a>. The ideas are the same.</p>
+<h2 id="1-install">1. Install</h2>
+<p>During the design-partner program we send you the package (or give your team read access to the repository):</p>
+<div class="code"><div class="code-top"><span>Shell</span><button type="button">Copy</button></div><pre>pip install thriftor-&lt;version&gt;-py3-none-any.whl
+# or, with repository access:
+pip install &quot;git+https://github.com/thriftor/thriftor.git&quot;
+</pre></div>
+<p>You need Python 3.10 or newer, plus the LangChain package for your provider (<code>langchain-openai</code>, <code>langchain-anthropic</code>, <code>langchain-google-genai</code> and so on), which you most likely have already.</p>
+<h2 id="2-wrap-the-model-you-already-use">2. Wrap the model you already use</h2>
+<p>Find where your agent creates its chat model and wrap it. Keep your own model objects; Thriftor holds onto them and calls them for you.</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor import Ledger, ThriftorChatModel
+
+main_model = ...    # the chat model your agent uses today, unchanged
+small_model = ...   # a cheaper model from the same or another provider
+
+ledger = Ledger(path=&quot;thriftor-ledger.jsonl&quot;)   # every call is saved as it happens
+
+llm = ThriftorChatModel(
+    underlying=main_model,
+    cheap=small_model,
+    ledger=ledger,
+    observe_only=True,   # watch-only: every call still goes to main_model, as today
+)
+</pre></div>
+<p>Use <code>llm</code> wherever your code used the old model. <code>bind_tools</code>, <code>with_structured_output</code>, streaming, <code>create_react_agent</code> and <code>ToolNode</code> all keep working.</p>
+<p>With <code>observe_only=True</code>, Thriftor never routes, caches or changes a call. It only records what each call cost and what it <em>would</em> have done.</p>
+<h2 id="3-name-your-steps">3. Name your steps</h2>
+<p>Savings are decided step by step, so every call should say which step it belongs to. In LangGraph you usually don't need to do anything: the graph's node name is picked up automatically. To name a step yourself, or outside a graph:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>llm.invoke(messages, config={&quot;metadata&quot;: {&quot;thriftor_node&quot;: &quot;ticket_triage&quot;}})
+</pre></div>
+<p>Or set it once for a step and leave the call sites alone:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>llm = ThriftorChatModel(
+    underlying=main_model, cheap=small_model, ledger=ledger, observe_only=True,
+    nodes={
+        &quot;ticket_triage&quot;: {&quot;difficulty&quot;: &quot;easy&quot;},   # a candidate for the cheaper model
+        &quot;answer_draft&quot;:  {&quot;difficulty&quot;: &quot;hard&quot;},   # always the main model
+    },
+)
+</pre></div>
+<p>Marking a step <code>"easy"</code> doesn't move it anywhere while you're watch-only. It tells Thriftor which steps to measure as candidates for the cheaper model.</p>
+<h2 id="4-say-who-the-spend-is-for-optional">4. Say who the spend is for (optional)</h2>
+<p>To see cost by team and user, tag calls:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>import thriftor
+
+with thriftor.attribute(team=&quot;support&quot;, user=request.user_id):
+    graph.invoke(state, config)
+</pre></div>
+<p>In LangGraph you can pass <code>thriftor_team</code> and <code>thriftor_user</code> in the config <code>metadata</code> instead. To keep user ids out of every report and file, give the ledger a salt you keep: <code>Ledger(path=..., user_salt="a-secret-you-keep")</code>. See <a href="../../docs/data-and-security/">Data and security</a>.</p>
+<h2 id="5-print-the-bill">5. Print the bill</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>print(ledger.to_bill().summary())
+</pre></div>
+<p>You'll see spend by step and model, how many calls could have been answered from cache, and what routing the easy steps would have saved. Routing figures are labelled as estimates until a step passes the equal-quality test.</p>
+<p>For one conversation instead of the whole process, pass its LangGraph <code>thread_id</code>: <code>ledger.to_bill(thread_id="...")</code>.</p>
+<h2 id="what-next">What next</h2>
+<ul>
+<li>Running this for two weeks on real traffic? Follow the <a href="../../docs/trial/">watch-only trial guide</a>.</li>
+<li>Several servers? Each one writes its own ledger file; they're combined at the end.</li>
+<li>Something looks off? Check <a href="../../docs/troubleshooting/">Troubleshooting</a>.</li>
+</ul>
+<p>If anything in Thriftor itself fails (the ledger file can't be written, a bug in our code), the call goes straight to your main model, exactly as it would without Thriftor, and a warning is logged under the <code>thriftor</code> logger. Your provider's own errors still reach you unchanged. A typo in the <code>nodes</code> settings is the one thing that stops you, and it does so when the model is built, so you see it at startup rather than on a live call.</p>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20Quickstart">Tell us</a>, and we'll fix the page.</div>
+    <nav class="pager" aria-label="Previous and next"><a href="../../docs/"><span>Previous</span>Overview</a><a class="next" href="../../docs/frameworks/"><span>Next</span>Framework guides</a></nav>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  document.querySelectorAll(".code-top button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.closest(".code").querySelector("pre").innerText;
+      try { navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); } catch (e) {}
+    });
+  });
+  var s = document.getElementById("doc-jump");
+  if (s) s.addEventListener("change", function () { location.href = s.value; });
+})();
+
+(function () { var y = document.getElementById("year"); if (y) y.textContent = String(new Date().getFullYear()); })();
+</script>
+</body>
+</html>
