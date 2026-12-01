@@ -27,6 +27,11 @@
  *       Property: AGENT_TOKEN   Value: a long random string (40+ characters)
  *     Put the same string in AWS Parameter Store as /thriftor-agents/LEADS_SHEET_TOKEN.
  *  6. Deploy a new version (as above). Without AGENT_TOKEN, the agents are refused.
+ *
+ * The agents' two AI employees (Evaluation Statistician, Routing Engineer)
+ * also use an "Approvals" tab: every certification, routing plan and drift
+ * event waits there. Pick approve or reject in the Decision column; the sheet
+ * records who decided and when, and the agents act on it within 15 minutes.
  */
 
 var NOTIFY_TO = 'sayed@thriftor.ai';
@@ -41,6 +46,10 @@ var DRAFTS_SHEET = 'Drafts';
 var DRAFT_HEADERS = ['Created', 'Agent', 'Kind', 'About', 'To', 'Subject', 'Body', 'Notes', 'Status'];
 var DRAFT_MAX_LEN = 20000;   // drafts carry research notes, so they may be longer
 var MAX_LEADS = 200;         // most leads returned in one call
+var APPROVALS_SHEET = 'Approvals';
+var APPROVAL_HEADERS = ['ID', 'Created', 'Kind', 'Step', 'Summary', 'Evidence', 'For', 'Status',
+                        'Decision', 'Decided by', 'Decided at', 'Note'];
+var DECISION_COL = 9;        // people own Decision, Decided by, Decided at, Note (columns 9-12)
 
 // Personal inboxes: fine for people, but we ask for a work email.
 var PERSONAL_DOMAINS = [
@@ -68,6 +77,10 @@ function doGet(e) {
     if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
     return reply_({ ok: true, leads: leadsSince_(Number(p.since || 0)) });
   }
+  if (p.action === 'approvals') {
+    if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
+    return reply_({ ok: true, approvals: listApprovals_() });
+  }
   return ContentService.createTextOutput('Thriftor lead form is running.');
 }
 
@@ -79,6 +92,12 @@ function doPost(e) {
     if (p.action === 'draft') {
       if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
       saveDraft_(p);
+      return reply_({ ok: true });
+    }
+    // The AI employees adding or updating an approval (never its decision).
+    if (p.action === 'approval') {
+      if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
+      saveApproval_(p);
       return reply_({ ok: true });
     }
 
@@ -183,6 +202,77 @@ function saveDraft_(p) {
                      cell_(clean_(p.to)), cell_(clean_(p.subject)), long(p.body), long(p.notes), 'to review']);
   } finally {
     lock.releaseLock();
+  }
+}
+
+function approvalsSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(APPROVALS_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(APPROVALS_SHEET);
+    sheet.appendRow(APPROVAL_HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, APPROVAL_HEADERS.length).setFontWeight('bold');
+    var rule = SpreadsheetApp.newDataValidation().requireValueInList(['approve', 'reject'], true)
+      .setAllowInvalid(false).build();
+    sheet.getRange(2, DECISION_COL, 999, 1).setDataValidation(rule);
+  }
+  return sheet;
+}
+
+function listApprovals_() {
+  var sheet = approvalsSheet_();
+  if (sheet.getLastRow() < 2) return [];
+  var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, APPROVAL_HEADERS.length).getValues();
+  return values.filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    var row = {};
+    for (var c = 0; c < APPROVAL_HEADERS.length; c++) {
+      row[APPROVAL_HEADERS[c]] = r[c] instanceof Date ? r[c].toISOString() : String(r[c]);
+    }
+    return row;
+  });
+}
+
+// Adds a row, or updates the agent-owned columns of an existing one. The
+// Decision columns belong to people and are never overwritten.
+function saveApproval_(p) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = approvalsSheet_();
+    var id = clean_(p.id);
+    if (!/^[0-9]+$/.test(id)) throw new Error('bad approval id');
+    var long = function (v) { return cell_(String(v == null ? '' : v).slice(0, DRAFT_MAX_LEN)); };
+    var agentCols = [id, new Date(), cell_(clean_(p.kind)), cell_(clean_(p.step)), long(p.summary),
+                     cell_(clean_(p.evidence)), cell_(clean_(p.for_whom)), cell_(clean_(p.status))];
+    var last = sheet.getLastRow();
+    if (last >= 2) {
+      var ids = sheet.getRange(2, 1, last - 1, 1).getValues();
+      for (var i = 0; i < ids.length; i++) {
+        if (String(ids[i][0]) === id) {
+          var created = sheet.getRange(i + 2, 2).getValue();
+          agentCols[1] = created || agentCols[1];
+          sheet.getRange(i + 2, 1, 1, agentCols.length).setValues([agentCols]);
+          return;
+        }
+      }
+    }
+    sheet.appendRow(agentCols.concat(['', '', '', '']));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// When someone picks a decision, record who and when.
+function onEdit(e) {
+  try {
+    var sheet = e.range.getSheet();
+    if (sheet.getName() !== APPROVALS_SHEET || e.range.getColumn() !== DECISION_COL || e.range.getRow() < 2) return;
+    var who = '';
+    try { who = Session.getActiveUser().getEmail(); } catch (err) {}
+    sheet.getRange(e.range.getRow(), DECISION_COL + 1, 1, 2).setValues([[who || 'sheet editor', new Date()]]);
+  } catch (err) {
+    console.warn('approval stamp skipped: ' + err);
   }
 }
 
