@@ -188,7 +188,7 @@ register_customer_price(&quot;our-finetune-v3&quot;, 2.00, 8.00)   # USD per 1M 
 <p>During a watch-only trial, nothing is served from cache. Look at what <em>would</em> have been saved instead; the bill and the audit both report it. If even that is zero:</p>
 <ul>
 <li><strong>Each call has a temperature above zero, or asks for several answers.</strong> Those are never treated as repeats, on purpose: a second sample is supposed to differ.</li>
-<li><strong>The temperature is unset and there's no conversation id.</strong> Thriftor can't tell a deliberate retry from a repeat, so it doesn't count those. Pass a LangGraph <code>thread_id</code> (or <code>thriftor_thread(...)</code> in other frameworks), or set <code>temperature=0</code>.</li>
+<li><strong>The temperature is unset and there's no conversation id.</strong> Thriftor can't tell a deliberate retry from a repeat, so it doesn't count those. Pass a LangGraph <code>thread_id</code> (or <code>thriftor_thread(...)</code> in other frameworks). Setting <code>temperature=0</code> used to work too, but the newest models from Anthropic and OpenAI refuse any temperature setting, so a conversation id is the way.</li>
 </ul>
 <h2 id="one-conversations-bill-includes-several-runs">One conversation's bill includes several runs</h2>
 <p>Bills are scoped by conversation (the LangGraph <code>thread_id</code>), not by run. Several invocations on the same thread bill together. Use a fresh <code>thread_id</code> per run if you want a bill per run.</p>
