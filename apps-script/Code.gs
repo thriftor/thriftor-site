@@ -49,7 +49,10 @@ var MAX_LEADS = 200;         // most leads returned in one call
 var APPROVALS_SHEET = 'Approvals';
 var APPROVAL_HEADERS = ['ID', 'Created', 'Kind', 'Step', 'Summary', 'Evidence', 'For', 'Status',
                         'Decision', 'Decided by', 'Decided at', 'Note'];
-var DECISION_COL = 9;        // people own Decision, Decided by, Decided at, Note (columns 9-12)
+var DECISION_COL = 9;
+var PROSPECTS_SHEET = 'Prospects';
+var PROSPECT_HEADERS = ['Order', 'Group', 'Company', 'Contact', 'Title', 'Channel', 'Address', 'Angle',
+                        'Status', 'Note', 'Updated'];        // people own Decision, Decided by, Decided at, Note (columns 9-12)
 
 // Personal inboxes: fine for people, but we ask for a work email.
 var PERSONAL_DOMAINS = [
@@ -92,6 +95,12 @@ function doPost(e) {
     if (p.action === 'draft') {
       if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
       saveDraft_(p);
+      return reply_({ ok: true });
+    }
+    // The researcher keeping the Prospects tab up to date (one row per queued lead).
+    if (p.action === 'prospect') {
+      if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
+      saveProspect_(p);
       return reply_({ ok: true });
     }
     // The AI employees adding or updating an approval (never its decision).
@@ -199,7 +208,8 @@ function saveDraft_(p) {
     }
     var long = function (v) { return cell_(String(v == null ? '' : v).slice(0, DRAFT_MAX_LEN)); };
     sheet.appendRow([new Date(), cell_(clean_(p.agent)), cell_(clean_(p.kind)), cell_(clean_(p.ref)),
-                     cell_(clean_(p.to)), cell_(clean_(p.subject)), long(p.body), long(p.notes), 'to review']);
+                     cell_(clean_(p.to)), cell_(clean_(p.subject)), long(p.body), long(p.notes),
+                     cell_(clean_(p.status)) || 'to review']);
   } finally {
     lock.releaseLock();
   }
@@ -258,6 +268,39 @@ function saveApproval_(p) {
       }
     }
     sheet.appendRow(agentCols.concat(['', '', '', '']));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function saveProspect_(p) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(PROSPECTS_SHEET);
+    if (!sheet) {
+      sheet = ss.insertSheet(PROSPECTS_SHEET);
+      sheet.appendRow(PROSPECT_HEADERS);
+      sheet.setFrozenRows(1);
+      sheet.getRange(1, 1, 1, PROSPECT_HEADERS.length).setFontWeight('bold');
+    }
+    var order = clean_(p.order);
+    if (!/^[0-9]+$/.test(order)) throw new Error('bad order');
+    var row = [Number(order), cell_(clean_(p.group)), cell_(clean_(p.company)), cell_(clean_(p.contact)),
+               cell_(clean_(p.title)), cell_(clean_(p.channel)), cell_(clean_(p.address)), cell_(clean_(p.angle)),
+               cell_(clean_(p.status)), cell_(clean_(p.note)), new Date()];
+    var last = sheet.getLastRow();
+    if (last >= 2) {
+      var orders = sheet.getRange(2, 1, last - 1, 1).getValues();
+      for (var i = 0; i < orders.length; i++) {
+        if (String(orders[i][0]) === order) {
+          sheet.getRange(i + 2, 1, 1, row.length).setValues([row]);
+          return;
+        }
+      }
+    }
+    sheet.appendRow(row);
   } finally {
     lock.releaseLock();
   }
