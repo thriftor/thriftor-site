@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Thriftor · Lower the cost of running AI agents in production</title>
-<meta name="description" content="Thriftor lowers what companies pay to run AI agents in production. Simpler steps go to cheaper models, repeated requests are answered from cache, and every saving is proven at equal quality.">
+<meta name="description" content="Thriftor lowers what companies pay to run AI agents in production. Simpler steps go to cheaper models, repeated requests are answered from cache, and every saving is proven not to make answers worse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
@@ -390,7 +390,7 @@ footer nav a:hover { color: #fff; }
       <div>
         <a class="pill" href="blog/the-ai-bill-nobody-can-read/"><b>Story</b>Why agent bills are so hard to read <span class="go" aria-hidden="true">→</span></a>
         <h1>Pay less for every agent step. <span class="grad">Prove it to finance.</span></h1>
-        <p class="lede">Thriftor shows what every agent step costs, keeps each team inside its budget, sends easy steps to cheaper models and answers repeats from cache. Every month you get a statement showing what each step saved, checked for equal quality.</p>
+        <p class="lede">Thriftor shows what every agent step costs, keeps each team inside its budget, sends easy steps to cheaper models and answers repeats from cache. Every month you get a statement showing what each step saved, checked that quality held.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#contact">Apply as a design partner <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-ghost-dark" href="#trial">See how it works</a>
@@ -525,7 +525,7 @@ footer nav a:hover { color: #fff; }
         <div>
           <span class="kicker">Developer experience</span>
           <h3 style="margin-top:12px">It fits into the code you already have.</h3>
-          <p>No new framework, no proxy to run, no prompts leaving your environment. Thriftor wraps the models your agent already uses and keeps its own ledger.</p>
+          <p>No new framework, no proxy needed for most setups, no prompts leaving your environment. Thriftor wraps the models your agent already uses and keeps its own ledger.</p>
         </div>
         <div class="code" role="region" aria-label="Example code">
           <div class="code-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="file">agent.py</span></div>
@@ -608,13 +608,13 @@ llm = <span class="f">ThriftorChatModel</span>(
           <p>Only the monthly statement: dollar totals per step. You review it, rename steps if you like, and send it. Prompts, responses and per-call records stay with you, because Thriftor runs as a library inside your own code.</p>
         </details>
         <details>
-          <summary>How do you prove quality is equal?</summary>
+          <summary>How do you prove quality holds?</summary>
           <p>For each step, we compare answers from the cheaper model with answers from your main model on the same requests, scored the way that step should be scored: tests for code, known answers for data and SQL, reference answers for Q&amp;A, and a calibrated AI judge for writing.</p>
-          <p>A step's savings count only when a paired statistical test shows its quality is within the margin you agree with us before the trial starts (3 points by default: no more than 3 answers in 100 worse), checked per task and per dollar, with a correction for testing many steps at once. Steps that don't pass stay on your main model.</p>
+          <p>A step's savings count only when a paired statistical test shows its quality is within the margin you agree with us before the trial starts (3 points by default: no more than 3 answers in 100 worse), checked per task and per dollar, with a correction for testing many steps at once. The test tasks are drawn at random from your own traffic, never hand-picked, and a cheaper model that's clearly worse is stopped early. Steps that don't pass stay on your main model.</p>
         </details>
         <details>
           <summary>You measure the savings you're paid on. Who checks that?</summary>
-          <p>You do. The baseline is agreed and locked before we start, the statement is produced inside your environment and signed with your key, and your team can rerun the quality test on its own data. Provider price cuts never count as our savings.</p>
+          <p>You do. The baseline is agreed and locked before we start, the statement is produced inside your environment and signed with your key, and your team can rerun the quality test on its own data. The method itself is public: <a href="docs/open-savings-method/">the Open Savings Method</a> sets out every rule, so your team, or anyone you trust, can check our numbers against it. Provider price cuts never count as our savings.</p>
         </details>
         <details>
           <summary>Where does it run, and does it add latency?</summary>
@@ -751,6 +751,7 @@ llm = <span class="f">ThriftorChatModel</span>(
       <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
       <a href="docs/">Docs</a>
+      <a href="docs/open-savings-method/">Our method</a>
       <a href="blog/">Blog</a>
       <a href="privacy.html">Privacy</a>
       <a href="mailto:sayed@thriftor.ai">Contact</a>
