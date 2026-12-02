@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>The Open Savings Method · Thriftor docs</title>
+<meta name="description" content="Version 1.0, December 1, 2026. Reviewed and signed off for publication by Waheeda Hakim, the statistician who co-founded Thriftor; an outside review is wel…">
+<meta property="og:title" content="The Open Savings Method">
+<meta property="og:description" content="Version 1.0, December 1, 2026. Reviewed and signed off for publication by Waheeda Hakim, the statistician who co-founded Thriftor; an outside review is wel…">
+<meta property="og:url" content="https://thriftor.ai/docs/open-savings-method/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
+<link rel="canonical" href="https://thriftor.ai/docs/open-savings-method/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 .9rem/1 var(--sans); text-decoration: none; padding: 10px 16px; border-radius: 10px; }
+.btn-primary { background: var(--green); color: #04130D; }
+.btn-primary:hover { background: #1FCB97; }
+
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.88); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+.d-hero { background: var(--night); color: var(--night-fg); border-bottom: 1px solid var(--night-line); position: relative; overflow: hidden; isolation: isolate; }
+.d-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 90% at 0% 0%, rgba(18,184,134,.22), transparent 70%); }
+.d-hero .wrap { padding-block: 26px 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.d-hero .label { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; }
+.d-hero .sub { color: var(--night-dim); font-size: .92rem; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-block: 40px 88px; }
+.side { position: sticky; top: 88px; align-self: start; font-size: .92rem; }
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side > ol > li + li { margin-top: 2px; }
+.side a { display: block; padding: 7px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.side a:hover { color: var(--ink); background: var(--bg-soft); }
+.side a[aria-current] { color: var(--ink); background: var(--bg-soft); font-weight: 600; }
+.side .here { margin: 4px 0 8px 12px; border-left: 1px solid var(--line); }
+.side .here a { padding: 4px 0 4px 12px; border-radius: 0; font-size: .85rem; }
+.side .here a:hover { background: none; }
+.side-foot { margin-top: 22px; padding: 14px 12px 0; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); }
+.side-foot a { display: inline; padding: 0; color: var(--green-strong); }
+.side-foot a:hover { background: none; }
+.mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 20px 64px; }
+  .side { display: none; }
+  .mobile-nav { display: block; margin-bottom: 18px; }
+  .mobile-nav select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+}
+
+article { max-width: 760px; min-width: 0; }
+article > * + * { margin-top: 1.1em; }
+article h1 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.12; font-weight: 650; text-wrap: balance; }
+article h2 { margin-top: 2.2em; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.2; font-weight: 650; scroll-margin-top: 88px; }
+article h3 { margin-top: 1.8em; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 650; scroll-margin-top: 88px; }
+article h2 + *, article h3 + * { margin-top: .7em; }
+article h1 + p { font-size: 1.15rem; color: #2A334A; }
+article p, article li { color: #2A334A; }
+article ul, article ol { padding-left: 1.3em; }
+article li + li { margin-top: .4em; }
+article li::marker { color: var(--green-strong); }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; overflow-wrap: anywhere; }
+.code { border-radius: 14px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; }
+.code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .74rem; color: var(--night-dim); }
+.code-top button { font: 500 .74rem var(--mono); color: var(--night-dim); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.code-top button:hover { color: #fff; }
+.code pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; font-family: var(--mono); font-size: .84rem; line-height: 1.7; }
+.code pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg-soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 30px; }
+.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 1.5px solid var(--green-strong); border-radius: 4px; }
+.pager { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+.pager a { display: block; max-width: 48%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.pager a:hover { border-color: #CFD8E6; }
+.pager span { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pager .next { margin-left: auto; text-align: right; }
+.help { margin-top: 2.4em; padding: 20px 22px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); font-size: .95rem; color: var(--ink-2); }
+.help a { color: var(--green-strong); }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+<!-- Built by tools/build_docs.py from the thriftor repo's docs/ folder. Edit the Markdown there, not this file. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../#security">Security</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+<div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
+<main class="wrap layout">
+  <aside class="side" aria-label="Documentation">
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/" aria-current="page">The Open Savings Method</a><ol class="here"><li><a href="#why-this-exists">Why this exists</a></li><li><a href="#what-counts-as-evidence">What counts as evidence</a></li><li><a href="#the-eight-questions">The eight questions</a></li><li><a href="#the-verdicts">The verdicts</a></li><li><a href="#the-statistics-briefly">The statistics, briefly</a></li><li><a href="#a-worked-example-synthetic-data">A worked example (synthetic data)</a></li><li><a href="#what-this-method-doesnt-do">What this method doesn&#x27;t do</a></li><li><a href="#certification">Certification</a></li><li><a href="#versions">Versions</a></li></ol></li></ol>
+    <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+  </aside>
+  <article>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/">Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option><option value="../../docs/open-savings-method/" selected>The Open Savings Method</option></select></div>
+<h1 id="the-open-savings-method">The Open Savings Method</h1>
+<p><em>Version 1.0, December 1, 2026. Reviewed and signed off for publication by Waheeda Hakim, the statistician who co-founded Thriftor; an outside review is welcome, and the method is open so that anyone can check it. Reference checker: <code>python -m thriftor.claims</code> in the open-source <code>thriftor</code> package.</em></p>
+<h2 id="why-this-exists">Why this exists</h2>
+<p>Every company selling AI cost tooling says the same thing: "we cut your bill by X% without hurting quality." Thriftor says it too. The trouble is that nobody can check it. The vendor picks the tasks, picks the scoring, picks the period and picks the number, and the buyer is left taking it on trust.</p>
+<p>This method gives buyers a way to check, and gives honest vendors a way to stand out. It's public, it uses only standard statistics, and anyone can run the checker on a claim's evidence and get the same answer. It doesn't matter whose product made the saving: ours, LangChain's, a gateway, a prompt rewrite, a model switch someone made by hand.</p>
+<p>What a buyer gets out of it:</p>
+<ul>
+<li><strong>A plain verdict on any savings claim</strong>: supported, overstated (with the figure the evidence does support), not supported, or incomplete.</li>
+<li><strong>The reason for every verdict</strong>, as eight yes/no questions anyone can read.</li>
+<li><strong>A number they can take to finance</strong>: the saving the evidence supports at worst, not the vendor's best day.</li>
+</ul>
+<h2 id="what-counts-as-evidence">What counts as evidence</h2>
+<p>A claim comes with a <strong>paired trial</strong>: a set of real tasks, each answered twice, once by the setup before the change (the <em>baseline</em>) and once by the setup after it (the <em>candidate</em>), each answer scored the same way, with what each one cost.</p>
+<p>For each task:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline_score</code>, <code>candidate_score</code></td>
+<td>Quality from 0 to 1 (pass/fail is 1/0).</td>
+</tr>
+<tr>
+<td><code>baseline_cost</code>, <code>candidate_cost</code></td>
+<td>What each answer cost, in dollars.</td>
+</tr>
+<tr>
+<td><code>cluster</code> (optional)</td>
+<td>A label shared by tasks that aren't independent: the same prompt template, session or user.</td>
+</tr>
+</tbody>
+</table></div>
+<p>And about the claim as a whole: who makes it, the saving claimed, the quality margin and the date it was set, the trial dates, how the tasks were drawn, how they were scored, and where the costs came from. The example in <code>examples/savings_claim.json</code> shows the full format. A CSV of tasks (with a <code>step</code> column) plus a small <code>.claim.json</code> file works too.</p>
+<h2 id="the-eight-questions">The eight questions</h2>
+<p><strong>1. Were the tasks drawn at random from real traffic?</strong> If the tasks were hand-picked, nothing else matters: they show what the candidate does on the tasks someone chose, not on the work it'll actually get. The claim has to say how the tasks were drawn and from where. <em>(Attested. The checker can't see the traffic, so a certifier should check it.)</em></p>
+<p><strong>2. Was the quality margin set before the trial started?</strong> "Equal quality" always means "no worse than some small margin", because no trial can prove two things exactly equal. The margin has to be written down before any data comes in, or it can be quietly chosen to fit the result. The method allows at most 10 points; 3 points (no more than 3 answers in 100 worse) is the usual choice.</p>
+<p><strong>3. Were both sides scored the same way, blind, and reliably?</strong> The same scorer for both, without knowing which answer came from which setup. If an AI judge did the scoring, all of these must hold:</p>
+<ul>
+<li>It was checked against human labels <strong>on each model's answers separately</strong> (the baseline's and the candidate's): at least 50 good and 50 bad examples each, with a conservative accuracy score (the 95% lower bound of Youden's J) of at least 0.6 on both.</li>
+<li>It spots good answers, and bad ones, at <strong>the same rate on both sides</strong>: a two-sample test of the two rates mustn't reject at 5% (|z| above 1.96). A judge that's easier on the cheaper model's style can make a real quality drop disappear. Thriftor's own testing found exactly this.</li>
+<li>The labelled examples came from <strong>the same task mix as the trial</strong>, not from a convenient benchmark.</li>
+<li>The judge that scored the trial is <strong>the same model and version</strong> that was checked. A new judge version has to be checked again.</li>
+</ul>
+<p>If no judge clears this bar, the trial has to be scored by human labels, or by tests or reference answers, or the claim can't be supported.</p>
+<p><strong>4. Did the costs come from the provider's bill or reported usage?</strong> List prices and token estimates can be off by enough to matter, especially with caching and discounts.</p>
+<p><strong>5. Are there enough tasks to prove the margin at all?</strong> Even if every answer agreed, a handful of tasks can't rule out a drop larger than the margin. That floor assumes no disagreement at all, at the step's testing level: 125 tasks at a 3-point margin and 95% two-sided confidence, more when several steps share the error budget. It's a necessary minimum, not a sample size: real trials need several hundred tasks, because answers do sometimes differ, and the confidence intervals in questions 6 to 8 are what decide. When tasks carry group labels (question 6), they must fall into at least 20 independent groups, or the interval that allows for grouping can't be trusted and the claim fails here.</p>
+<p><strong>6. Did quality hold per task?</strong> The checker puts a confidence interval on the change in quality. The claim passes only if the <strong>low end</strong> of that interval is above minus the margin. "The average looks fine" isn't enough; the worst the evidence allows has to be fine.</p>
+<p><strong>7. Did quality hold per dollar?</strong> The same test, with each task weighted by what it cost before the change. Savings come mostly from long, expensive tasks. A candidate that does well on cheap tasks and badly on expensive ones can pass question 6 and still fail where the money is.</p>
+<p><strong>8. Is the claimed saving no more than the evidence supports?</strong> The checker puts an interval on the saving too, and the supportable saving is its <strong>low end</strong>. With several steps, each step's low end is weighted by what that step cost before. A claim at or below that figure passes. A claim above it is <em>overstated</em>, and the checker says what the evidence does support.</p>
+<h2 id="the-verdicts">The verdicts</h2>
+<p>Every verdict states the margin it was judged at.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supported</strong></td>
+<td>All eight questions pass. The claimed saving holds, with quality no more than the agreed margin worse.</td>
+</tr>
+<tr>
+<td><strong>Overstated</strong></td>
+<td>Quality held, but the saving claimed is more than the evidence supports. The report gives the supportable figure.</td>
+</tr>
+<tr>
+<td><strong>Not supported</strong></td>
+<td>Quality fell, or wasn't shown to hold; or the tasks, margin, scoring or costs fail the rules; or there's no saving.</td>
+</tr>
+<tr>
+<td><strong>Incomplete</strong></td>
+<td>The evidence doesn't answer one or more questions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-statistics-briefly">The statistics, briefly</h2>
+<p><strong>The level.</strong> The method tests non-inferiority at <strong>0.025 one-sided overall</strong>, which is the same as a two-sided 95% interval, standard practice for "no worse than". With several steps, that 0.025 is split evenly across them (Bonferroni): each step is tested one-sided at 0.025 divided by the number of steps, using a two-sided interval at 1 − 0.05/steps. Every step in a claim must pass, so a failed step fails the claim; its saving never counts toward the figure.</p>
+<p>The checker uses no random numbers, so the same evidence always gives the same verdict:</p>
+<ul>
+<li><strong>Pass/fail quality:</strong> Newcombe's hybrid-score interval for paired proportions (method 10, <em>Statistics in Medicine</em>, 1998), checked against all 18 published cases in the paper's Table III plus the CAMIS worked example.</li>
+<li><strong>Graded quality (0 to 1):</strong> a paired Student's t interval.</li>
+<li><strong>Tasks that move together:</strong> when tasks carry group labels, the variance is replaced by the cluster-robust one (the sum of each group's squared total deviation, times k/(k−1), over the simple variance). That ratio, the design effect, widens the interval. No intraclass correlation is estimated, the ratio is never taken below 1, and it isn't capped: a large design effect only makes the interval wider. With fewer than 20 groups the claim fails question 5 instead. Graded scores, and the saving's interval below, use t with groups minus 1 degrees of freedom (tasks minus 1 when there are no groups).</li>
+<li><strong>Quality per dollar:</strong> a cost-weighted mean difference with a cluster-robust t interval.</li>
+<li><strong>The saving:</strong> one minus the ratio of total candidate cost to total baseline cost, with a cluster-robust delta-method t interval.</li>
+<li><strong>Several steps:</strong> as above, the chance of wrongly supporting <em>any</em> step stays at 0.025 one-sided overall.</li>
+<li><strong>Costs in a few tasks:</strong> when the costliest 5% of a step's tasks carry more than half its cost, the report says so: the saving's interval then leans on those few tasks, and a larger sample or a bootstrap check is advised. It doesn't change the verdict.</li>
+</ul>
+<p>Thriftor bills its own customers with these intervals <strong>and the same rule</strong>: the same level, split the same way. A test in Thriftor Pro checks that the open checker and the billing code give identical numbers on the same evidence. Thriftor's Evaluation Statistician designs its tests at this level too, and when it re-tests a step (after a change of model, a quality hold or the 90-day re-test), each new test gets half of what's left of that step's share, so re-testing can never buy a fresh chance.</p>
+<h2 id="a-worked-example-synthetic-data">A worked example (synthetic data)</h2>
+<p><code>examples/savings_claim.json</code> holds an invented vendor's claim of <strong>50% savings</strong> on two steps of a support assistant: 1,500 triage tasks and 1,200 answer drafts, drawn every 20th request over two weeks, scored by unit tests and reference answers, costs from provider usage. Running</p>
+<div class="code"><div class="code-top"><span>Code</span><button type="button">Copy</button></div><pre>python -m thriftor.claims examples/savings_claim.json
+</pre></div>
+<p>gives <strong>Overstated</strong>. Quality held on both steps (worst case −2.4 points against a 3-point margin, per task and per dollar). The triage step saved 62% and the drafting step 35%, but drafting is where most of the money goes ($84 of the $110 spent before), so the overall saving is about 41%, and the evidence supports at least <strong>41.1%</strong>.</p>
+<p>The vendor's 50% looks like the two steps' percentages averaged (62 and 35 make 48.5, rounded up), ignoring that one step costs three times the other. It's the most common way an honest trial turns into an inflated claim, and exactly what question 8 is there to catch.</p>
+<h2 id="what-this-method-doesnt-do">What this method doesn't do</h2>
+<ul>
+<li><strong>It can't see the traffic.</strong> Question 1 rests on what the claimant says about how tasks were drawn. Certification (below) adds someone who checks.</li>
+<li><strong>It judges one trial, not the months after.</strong> A saving that held in October can fade if a provider changes a model. Thriftor handles that for its own customers with ongoing checks; this method checks the claim as made.</li>
+<li><strong>Version 0.1 doesn't correct a biased judge; it rejects it.</strong> A judge that treats the two sides differently fails question 3. A later version may allow corrected scores.</li>
+<li><strong>It doesn't prove the two setups are the same.</strong> A supported claim shows the candidate is no worse than the margin, not that it's identical, or better.</li>
+<li><strong>It doesn't price the margin.</strong> A supported claim at a 3-point margin still allows up to 3 points of quality loss. Whether that's worth the saving is the buyer's call.</li>
+</ul>
+<h2 id="certification">Certification</h2>
+<p>Anyone can run the checker. <em>Certification</em> means someone independent also checks what the checker can't. The claimant sends the ids of every request in the trial window first; the certifier names a seed; and the tasks must be exactly the ones that seed picks (a SHA-256 ranking anyone can repeat), so they can't be hand-picked. The costs must reconcile with the provider's invoice. The certifier then signs the report together with the digest of the evidence it covers, so the certified verdict can't be quietly attached to different data. A claim resting on the claimant's word alone is never certified.</p>
+<p>Thriftor offers this, and the method is open precisely so that we're not the only ones who can. Our own claims go through the same checker.</p>
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>Dec 1, 2026</td>
+<td>Version 0.2 reviewed and signed off for publication by Waheeda Hakim (statistician, Thriftor co-founder), with no changes to the rules.</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Dec 1, 2026</td>
+<td>After a statistical review: the testing level stated (0.025 one-sided overall, split evenly across steps) and shared with billing; the judge rules made exact (each model's answers, a same-rate test, the trial's task mix, the same judge version, a fallback); at least 20 groups for clustered tasks, and the cluster and degrees-of-freedom rules written out; the 125-task floor's assumptions; the margin on every verdict; a cost-concentration note; "no worse than", not "equal".</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>Nov 30, 2026</td>
+<td>First draft: eight questions, four verdicts, analytic intervals, judge rules.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changes will be versioned, and every report states the version it was checked under.</p>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20The Open Savings Method">Tell us</a>, and we'll fix the page.</div>
+    <nav class="pager" aria-label="Previous and next"><a href="../../docs/troubleshooting/"><span>Previous</span>Troubleshooting</a></nav>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  document.querySelectorAll(".code-top button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.closest(".code").querySelector("pre").innerText;
+      try { navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); } catch (e) {}
+    });
+  });
+  var s = document.getElementById("doc-jump");
+  if (s) s.addEventListener("change", function () { location.href = s.value; });
+})();
+
+(function () { var y = document.getElementById("year"); if (y) y.textContent = String(new Date().getFullYear()); })();
+</script>
+</body>
+</html>

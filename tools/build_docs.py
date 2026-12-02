@@ -28,6 +28,7 @@ PAGES = [
     ("trial.md", "trial", "Watch-only trial"),
     ("data-and-security.md", "data-and-security", "Data and security"),
     ("troubleshooting.md", "troubleshooting", "Troubleshooting"),
+    ("OPEN_SAVINGS_METHOD.md", "open-savings-method", "The Open Savings Method"),
 ]
 SLUGS = {src: slug for src, slug, _ in PAGES}
 SITE = "https://thriftor.ai"

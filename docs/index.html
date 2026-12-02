@@ -141,11 +141,11 @@ footer nav a:hover { color: #fff; }
 <div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
 <main class="wrap layout">
   <aside class="side" aria-label="Documentation">
-    <ol><li><a href="../docs/" aria-current="page">Overview</a><ol class="here"><li><a href="#start-here">Start here</a></li><li><a href="#three-things-worth-knowing-up-front">Three things worth knowing up front</a></li><li><a href="#free-and-paid">Free and paid</a></li></ol></li><li><a href="../docs/quickstart/">Quickstart</a></li><li><a href="../docs/frameworks/">Framework guides</a></li><li><a href="../docs/gateway/">The gateway</a></li><li><a href="../docs/trial/">Watch-only trial</a></li><li><a href="../docs/data-and-security/">Data and security</a></li><li><a href="../docs/troubleshooting/">Troubleshooting</a></li></ol>
+    <ol><li><a href="../docs/" aria-current="page">Overview</a><ol class="here"><li><a href="#start-here">Start here</a></li><li><a href="#three-things-worth-knowing-up-front">Three things worth knowing up front</a></li><li><a href="#free-and-paid">Free and paid</a></li></ol></li><li><a href="../docs/quickstart/">Quickstart</a></li><li><a href="../docs/frameworks/">Framework guides</a></li><li><a href="../docs/gateway/">The gateway</a></li><li><a href="../docs/trial/">Watch-only trial</a></li><li><a href="../docs/data-and-security/">Data and security</a></li><li><a href="../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../docs/open-savings-method/">The Open Savings Method</a></li></ol>
     <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
   </aside>
   <article>
-    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../docs/" selected>Overview</option><option value="../docs/quickstart/">Quickstart</option><option value="../docs/frameworks/">Framework guides</option><option value="../docs/gateway/">The gateway</option><option value="../docs/trial/">Watch-only trial</option><option value="../docs/data-and-security/">Data and security</option><option value="../docs/troubleshooting/">Troubleshooting</option></select></div>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../docs/" selected>Overview</option><option value="../docs/quickstart/">Quickstart</option><option value="../docs/frameworks/">Framework guides</option><option value="../docs/gateway/">The gateway</option><option value="../docs/trial/">Watch-only trial</option><option value="../docs/data-and-security/">Data and security</option><option value="../docs/troubleshooting/">Troubleshooting</option><option value="../docs/open-savings-method/">The Open Savings Method</option></select></div>
 <h1 id="thriftor-documentation">Thriftor documentation</h1>
 <p>Thriftor sits between your agents and the models they call. It shows you, step by step, what your AI work costs and where that money could come back. Then, once a saving has proved it holds at equal quality, it takes it.</p>
 <p>Most teams start the same way: two weeks of <strong>watch-only</strong>. Your agents run exactly as they do today, every call goes to the model it always went to, and at the end you get a one-page map of where the money goes. Nothing changes until you decide it should.</p>
@@ -182,12 +182,16 @@ footer nav a:hover { color: #fff; }
 <td>Fix something that looks off</td>
 <td><a href="../docs/troubleshooting/">Troubleshooting</a></td>
 </tr>
+<tr>
+<td>Check anyone's savings claim, including ours</td>
+<td><a href="../docs/open-savings-method/">The Open Savings Method</a></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="three-things-worth-knowing-up-front">Three things worth knowing up front</h2>
 <p><strong>It fails open.</strong> If anything in Thriftor itself breaks, the call goes to your main model as if Thriftor weren't there, and the problem is logged. Your provider's own errors (a rate limit, a bad request) still reach you unchanged, and a call is never paid for twice. The one exception is the gateway, because it's a separate process your app talks to: see <a href="../docs/gateway/#if-the-gateway-stops">what happens if it stops</a>.</p>
 <p><strong>Your prompts stay with you.</strong> Thriftor's ledger holds token counts, prices and fingerprints, never the text of a prompt or an answer. See <a href="../docs/data-and-security/">Data and security</a>.</p>
-<p><strong>Savings are proven before they're billed.</strong> Repeats served from cache are billed because the answer is a real earlier answer. Routing to a cheaper model is shown as an estimate until it passes the equal-quality test. See the Open Savings Method.</p>
+<p><strong>Savings are proven before they're billed.</strong> Repeats served from cache are billed because the answer is a real earlier answer. Routing to a cheaper model is shown as an estimate until it passes the equal-quality test. See <a href="../docs/open-savings-method/">the Open Savings Method</a>.</p>
 <h2 id="free-and-paid">Free and paid</h2>
 <p><strong>Free measures; Pro acts.</strong> Everything on these pages is the open-source core (Apache-2.0): the wrappers, adapters, gateway, ledger, bill and watch-only mode. It shows you the savings without taking any of them.</p>
 <p>Thriftor Pro takes them: routing easy steps to the cheaper model, serving exact repeats from cache, discounted tiers for steps that can wait, output caps, prompt-cache fixes, team budgets and the drift guard. It also adds the spend audit, the equal-quality test, model-switch certificates and the signed savings statement. Its classes are drop-in replacements for the free ones, so switching savings on is a one-line import change. Pro customers get their own guides with their license.</p>
