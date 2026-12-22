@@ -160,6 +160,11 @@ footer nav a:hover { color: #fff; }
 <li><strong>CrewAI:</strong> steps are named after the agent's <code>role</code>.</li>
 <li><strong>Gateway:</strong> send an <code>x-thriftor-step</code> header (otherwise every call is <code>main</code>). For Claude Code, the split is main agent vs. subagent.</li>
 </ul>
+<p><strong>Too many agents to name by hand?</strong> You don't have to. Thriftor can group the unnamed calls by their prompt template (the tools and system instructions that stay the same from call to call; a date or an ID inside them doesn't split a group) and rank everything by spend:</p>
+<div class="code"><div class="code-top"><span>Code</span><button type="button">Copy</button></div><pre>python -m thriftor.discover &quot;ledgers/*.jsonl&quot;
+python -m thriftor.discover &quot;ledgers/*.jsonl&quot; --write-names steps.json
+</pre></div>
+<p>The first shows your costliest steps and how much of the bill they hold ("your top 15 steps are 84% of the bill"), so you name only the ones that matter. The second writes those to a file: change each right-hand side to a name of your own, and that's your confirmation. Reports read it with <code>--names steps.json</code>. Edit a step's instructions and its calls show up as a new group rather than carrying the old name over. Calls with no tools or system instructions can't be grouped this way and still need a name in the code.</p>
 <h2 id="a-model-is-listed-as-unpriced">A model is listed as unpriced</h2>
 <p>Thriftor never guesses a price. Calls to a model it doesn't know are counted, but left out of the dollar totals until you give it a price. Add the model to your price sheet (see <a href="../../docs/trial/#5-load-your-own-prices-recommended">the trial guide</a>), or in code:</p>
 <div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor import register_customer_price

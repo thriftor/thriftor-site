@@ -171,7 +171,7 @@ footer nav a:hover { color: #fff; }
 <tr>
 <td>Thriftor Pro team budgets</td>
 <td>the webhook URL you give it (Slack, say)</td>
-<td>when a team crosses 50%, 80% or 100% of its budget</td>
+<td>when a team crosses 50%, 80% or 100% of its budget, or a limit you set is reached</td>
 </tr>
 </tbody>
 </table></div>
@@ -195,7 +195,7 @@ footer nav a:hover { color: #fff; }
 <li><code>request_key</code>: a one-way hash of the exact request, so two identical calls can be matched.</li>
 <li><code>output_key</code>: a salted hash of the answer, so a step that always gives the same answer can be spotted.</li>
 <li><code>prompt_layout</code>: the size and hash of each part of the prompt, so a broken provider prompt cache can be diagnosed.</li>
-<li><strong>Housekeeping:</strong> timing, the stop reason, a unique call id (so files from several servers merge without counting a call twice).</li>
+<li><strong>Housekeeping:</strong> timing, the stop reason, the output limit the call carried, a unique call id (so files from several servers merge without counting a call twice).</li>
 </ul>
 <p><strong>One thing to know about fingerprints.</strong> A fingerprint can't be turned back into text. But <code>request_key</code> and <code>prompt_layout</code> aren't salted, so someone who already knows an exact prompt could check whether it was sent. If that matters for your data, treat the ledger file with the same care as your application logs.</p>
 <h2 id="keeping-ids-private">Keeping ids private</h2>

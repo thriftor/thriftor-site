@@ -492,7 +492,7 @@ footer nav a:hover { color: #fff; }
         <div class="feature">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
           <h3>Budgets that hold the line</h3>
-          <p>A monthly budget per team, alerts before it runs out, a warning when it's on pace to overrun, and your choice at the limit: alert, switch to a cheaper model, or stop.</p>
+          <p>A monthly budget per team, plus limits on any one session, customer or hour, so one runaway conversation can't eat the month. You choose what happens at the limit: alert, switch to a cheaper model, or stop.</p>
         </div>
         <div class="feature">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v4M17 4v4M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z"/></svg></span>
@@ -517,7 +517,7 @@ footer nav a:hover { color: #fff; }
       <ol class="steps">
         <li><span class="day">Day 1</span><h3>Add a few lines</h3><p>Wrap your models with Thriftor in watch-only mode. Your agent keeps calling the same models it does today.</p></li>
         <li><span class="day">Days 1–14</span><h3>We measure</h3><p>Thriftor records what each step costs and what it would cost with routing and caching on.</p></li>
-        <li><span class="day">Day 15</span><h3>You get the spend audit</h3><p>A one-page map of where the money goes and what could come back, step by step. It's yours to keep, whether or not you go further.</p></li>
+        <li><span class="day">Day 15</span><h3>You get the spend audit</h3><p>A one-page map of where the money goes, what could come back, and what your worst single session cost. It's yours to keep, whether or not you go further.</p></li>
         <li><span class="day">Day 16+</span><h3>Turn it on, step by step</h3><p>Only steps that passed the quality test get routed. Everything else stays on your main model.</p></li>
       </ol>
 
@@ -634,7 +634,7 @@ llm = <span class="f">ThriftorChatModel</span>(
         </details>
         <details>
           <summary>Can we stop a team from overspending?</summary>
-          <p>Yes. Give each team a monthly budget and choose what happens as it fills up: alerts at the thresholds you pick, a warning when the month's pace means it will overrun, and at the limit either an alert only, a switch to a cheaper model, or a hard stop until the month turns.</p>
+          <p>Yes. Give each team a monthly budget and choose what happens as it fills up: alerts at the thresholds you pick, a warning when the month's pace means it will overrun, and at the limit either an alert only, a switch to a cheaper model, or a hard stop until the month turns. You can also cap what any one session, customer or hour can spend, so a runaway conversation stops long before it uses up the monthly budget.</p>
         </details>
         <details>
           <summary>Do you have SOC 2?</summary>

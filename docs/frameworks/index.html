@@ -293,6 +293,10 @@ with thriftor.attribute(team=&quot;support&quot;, user=request.user_id):
     ...  # run the agent
 </pre></div>
 <p>Give the ledger a salt you keep, <code>Ledger(path=..., user_salt="…", thread_salt="…")</code>, and user and conversation ids are stored only as fingerprints. See <a href="../../docs/data-and-security/">Data and security</a>.</p>
+<p>For chargeback, the same block takes the product feature and your own customer (a tenant or account id, stored as given, so use ids rather than people's names): <code>thriftor.attribute(team="support", feature="refunds", customer=account_id)</code>. In LangGraph you can put <code>thriftor_feature</code> and <code>thriftor_customer</code> in the config's <code>metadata</code> instead; through the gateway, send <code>x-thriftor-feature</code> and <code>x-thriftor-customer</code>. Then finance gets a file it can use as it is:</p>
+<div class="code"><div class="code-top"><span>Code</span><button type="button">Copy</button></div><pre>python -m thriftor.chargeback &quot;ledgers/*.jsonl&quot; --month 2026-12 --by team,feature --csv chargeback.csv --invoice 18234.50
+</pre></div>
+<p>Every row adds up to the month's total to the cent (untagged spend gets its own "(unattributed)" row), and <code>--invoice</code> checks the total against the providers' invoice within 2%. Dimensions: team, feature, customer, step, model, and user only if you ask for it.</p>
 <h2 id="what-isnt-the-same-everywhere">What isn't the same everywhere</h2>
 <p>We'd rather you hear it here than find it in week two:</p>
 <ul>
