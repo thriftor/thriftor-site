@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>We cut a model bill by 32%. One step failed the test. · Thriftor</title>
+<meta name="description" content="On a public customer-service benchmark, Thriftor Pro cut the model bill by 31.7% and quality held. How we tested it, what failed, and what we'd be careful about.">
+<meta property="og:title" content="We cut a model bill by 32%. One step failed the test.">
+<meta property="og:description" content="On a public customer-service benchmark, Thriftor Pro cut the model bill by 31.7% and quality held. How we tested it, what failed, and what we'd be careful about.">
+<meta property="og:url" content="https://thriftor.ai/blog/we-cut-a-model-bill-by-32-percent/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
+<meta property="article:published_time" content="2026-12-22">
+<link rel="canonical" href="https://thriftor.ai/blog/we-cut-a-model-bill-by-32-percent/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #070B16; --night-2: #0D1426; --night-line: rgba(255,255,255,.09);
+  --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; font-weight: 650; }
+p { margin: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.grad { background: linear-gradient(90deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--green-strong); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 .98rem/1 var(--sans); text-decoration: none; letter-spacing: -0.01em; padding: 14px 22px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background-color .2s ease, border-color .2s ease; }
+.btn svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.btn:hover svg { transform: translateX(3px); }
+.btn-primary { background: var(--green); color: #04130D; box-shadow: 0 8px 30px -8px rgba(18,184,134,.6); }
+.btn-primary:hover { background: #1FCB97; transform: translateY(-1px); }
+.btn-ghost-dark { color: var(--night-fg); border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+.btn-ghost-dark:hover { border-color: rgba(255,255,255,.3); }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.82); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; padding: 10px 16px; font-size: .9rem; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+/* article hero */
+.a-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--night); color: var(--night-fg); }
+.a-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 70% at 10% 0%, rgba(18,184,134,.30), transparent 70%), radial-gradient(45% 60% at 90% 10%, rgba(56,189,248,.20), transparent 70%); }
+.a-hero .wrap { max-width: 880px; padding-block: 72px 64px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .88rem; color: var(--night-dim); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: #fff; }
+.cat { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; background: rgba(18,184,134,.16); padding: 4px 10px; border-radius: 999px; }
+.a-hero h1 { margin-top: 22px; color: #fff; font-size: clamp(2.3rem, 1.4rem + 3.6vw, 3.9rem); }
+.dek { margin-top: 20px; font-size: 1.22rem; line-height: 1.55; color: #C4CEE0; max-width: 62ch; }
+.byline { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.author { display: flex; align-items: center; gap: 12px; }
+.author img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; }
+.author b { display: block; color: #fff; font-weight: 600; }
+.author span { display: block; font-size: .85rem; color: var(--night-dim); }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--night-dim); }
+
+/* layout */
+.a-body .wrap { max-width: 1120px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding-block: 64px 96px; }
+.toc { position: sticky; top: 96px; align-self: start; font-size: .9rem; }
+.toc strong { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.toc a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.toc a:hover { color: var(--ink); border-left-color: var(--green); }
+.share { margin-top: 28px; display: flex; gap: 8px; }
+.share a, .share button { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); cursor: pointer; text-decoration: none; font: inherit; }
+.share a:hover, .share button:hover { color: var(--ink); border-color: #CFD8E6; }
+.share svg { width: 16px; height: 16px; }
+@media (max-width: 960px) { .a-body .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 40px 72px; } .toc { display: none; } }
+
+article { max-width: 720px; min-width: 0; }
+article > * + * { margin-top: 1.25em; }
+article h2 { margin-top: 2.4em; font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.1rem); scroll-margin-top: 90px; }
+article h2 + p { margin-top: .9em; }
+article p, article li { color: #2A334A; font-size: 1.1rem; line-height: 1.72; }
+sup { line-height: 0; font-size: .7em; }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article ul.points { padding-left: 1.2em; }
+article ul.points li + li { margin-top: .6em; }
+article ul.points li::marker { color: var(--green); }
+
+.brief { margin-top: 0; padding: 26px 28px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--line); }
+.brief h2 { margin: 0; font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--green-strong); }
+.brief ul { margin: 14px 0 0; padding-left: 1.1em; }
+.brief li { font-size: 1.02rem; line-height: 1.6; }
+.brief li + li { margin-top: .5em; }
+.brief li::marker { color: var(--green); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-block: 2em; }
+.stat { padding: 22px 20px; border-radius: 16px; background: var(--night); color: var(--night-fg); position: relative; overflow: hidden; isolation: isolate; }
+.stat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 90% at 100% 0%, rgba(18,184,134,.32), transparent 70%); }
+.stat b { display: block; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 10px; font-size: .9rem; line-height: 1.45; color: #C4CEE0; }
+.stat cite { display: block; margin-top: 10px; font-style: normal; font-family: var(--mono); font-size: .7rem; color: var(--night-dim); }
+@media (max-width: 640px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+
+blockquote { margin: 2em 0; padding: 4px 0 4px 26px; border-left: 3px solid var(--green); }
+blockquote p { font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem) !important; line-height: 1.35 !important; letter-spacing: -0.02em; color: var(--ink) !important; font-weight: 550; }
+
+.outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 1.8em; }
+.outcome { padding: 22px 22px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
+.outcome h3 { font-size: 1.15rem; }
+.outcome p { margin-top: 8px; font-size: 1rem !important; line-height: 1.6 !important; color: var(--ink-2) !important; }
+@media (max-width: 640px) { .outcomes { grid-template-columns: minmax(0, 1fr); } }
+
+.code { border-radius: 16px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; margin-block: 1.8em; }
+.code-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .78rem; color: var(--night-dim); }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.16); }
+.code pre { margin: 0; padding: 20px 22px 22px; overflow-x: auto; font-family: var(--mono); font-size: .86rem; line-height: 1.75; }
+.code .c { color: #64708A; } .code .k { color: #C4B5FD; } .code .s { color: #5EEAB8; } .code .f { color: #7DD3FC; }
+.code .del { color: #F2A3A3; } .code .add { color: #5EEAB8; }
+
+.cta { margin-top: 2.6em; position: relative; overflow: hidden; isolation: isolate; border-radius: 20px; padding: 36px 32px; background: var(--night); color: #fff; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 100% at 0% 0%, rgba(18,184,134,.45), transparent 65%), radial-gradient(60% 100% at 100% 100%, rgba(56,189,248,.3), transparent 65%); }
+.cta h2 { margin: 0 !important; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); color: #fff; }
+.cta p { margin-top: 10px !important; color: #C4CEE0 !important; font-size: 1.02rem !important; }
+.cta .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.sources { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); }
+.sources h2 { margin: 0; font-size: 1rem; font-family: var(--mono); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.sources ol { margin: 12px 0 0; padding-left: 1.2em; }
+.sources li { font-size: .92rem !important; line-height: 1.55 !important; color: var(--ink-2) !important; }
+.sources li + li { margin-top: .4em; }
+
+.more { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.more .wrap { max-width: 1120px; padding-block: 56px 72px; }
+.more h2 { font-size: 1.4rem; }
+.more-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.more-card { display: block; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.more-card:hover { transform: translateY(-2px); border-color: #CFD8E6; }
+.more-card h3 { margin-top: 10px; font-size: 1.15rem; }
+.more-card p { margin-top: 8px; color: var(--ink-2); font-size: .97rem; }
+@media (max-width: 720px) { .more-grid { grid-template-columns: minmax(0, 1fr); } }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+
+.tbl { overflow-x: auto; margin-block: 1.8em; border: 1px solid var(--line); border-radius: 16px; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; color: #2A334A; }
+.tbl thead th { border-top: 0; background: var(--bg-soft); font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.tbl td b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>
+      thriftor
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../#security">Security</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+
+<main>
+  <section class="a-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Blog</a><span aria-hidden="true">/</span><span class="cat">Benchmark</span></div>
+      <h1>We cut a model bill by 32%. <span class="grad">One step failed the test.</span></h1>
+      <p class="dek">Our first measured result: same agent, same 500 customer conversations, once without savings and once with Thriftor Pro. The bill fell by almost a third and quality held. We also refused one of the two savings on offer, because we couldn't prove it was safe.</p>
+      <div class="byline">
+        <div class="author">
+          <img src="../../team/sayed.jpg" alt="" width="46" height="46">
+          <div><b>Sayed Sabir</b><span>Co-founder, Thriftor</span></div>
+        </div>
+        <span class="meta">December 22, 2026 · 5 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-body">
+    <div class="wrap">
+      <aside class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#result">The result</a></li>
+          <li><a href="#setup">What we tested</a></li>
+          <li><a href="#failed">The step we refused</a></li>
+          <li><a href="#careful">What to be careful about</a></li>
+          <li><a href="#means">What it means for your bill</a></li>
+          <li><a href="#check">Check us</a></li>
+        </ol>
+        <div class="share" aria-label="Share">
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fwe-cut-a-model-bill-by-32-percent%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a>
+          <a href="https://x.com/intent/post?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fwe-cut-a-model-bill-by-32-percent%2F&amp;text=We%20cut%20a%20model%20bill%20by%2032%25.%20One%20step%20failed%20the%20test." target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg></a>
+          <button type="button" id="copy-link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1-1"/></svg></button>
+        </div>
+      </aside>
+
+      <article>
+        <div class="brief">
+          <h2>In brief</h2>
+          <ul>
+            <li>Thriftor Pro cut the model bill by <strong>31.7%</strong> on 500 public customer-service conversations: $8.04 down to $5.49.</li>
+            <li>Overall quality moved by <strong>-0.1 points</strong>, with a range of -1.0 to +0.9. Our limit was 3 points worse.</li>
+            <li>We tested two steps for a cheaper model. One passed. The other missed our bar, so it stayed on the expensive model.</li>
+            <li>This is a benchmark on public data with an agent we built. It isn't a customer's result.</li>
+          </ul>
+        </div>
+
+        <h2 id="result">The result</h2>
+        <div class="stats">
+          <div class="stat"><b>31.7%</b><span>lower model bill (range 31.0% to 32.5%)</span><cite>500 conversations</cite></div>
+          <div class="stat"><b>-0.1</b><span>points of quality (range -1.0 to +0.9)</span><cite>Limit: 3 points worse</cite></div>
+          <div class="stat"><b>1 of 2</b><span>steps passed the quality test and moved to the cheaper model</span><cite>1,000 other conversations</cite></div>
+        </div>
+        <p>We wrote the plan down before the paid tests: which conversations, how answers would be graded, how sure we had to be, and what we'd publish. Waheeda, who owns our statistics, reviewed the plan before the quality test and the result before this post. After running the agent without savings, and before switching them on, we forecast a saving of about 32%.</p>
+
+        <h2 id="setup">What we tested</h2>
+        <p>We used ABCD, a public set of more than 10,000 customer-service conversations for an online clothing store.<sup><a href="#s1">1</a></sup> Each one is labelled with what the customer wanted and what the human agent did about it, so an answer can be marked right or wrong without asking another AI for its opinion.</p>
+        <p>Our agent handles each conversation in three steps:</p>
+        <ul class="points">
+          <li><strong>Classify:</strong> work out what the customer wants, from 55 possibilities.</li>
+          <li><strong>Plan:</strong> choose the actions to take, following the store's guidelines.</li>
+          <li><strong>Reply:</strong> write back to the customer.</li>
+        </ul>
+        <p>Without savings, every step runs on OpenAI's gpt-6.2-astra. The cheaper option was gpt-6.1-terra, at an eighth of the price per token.</p>
+        <p>Before moving anything, we tested the first two steps on 1,000 separate conversations, running both models on each one. We never tested the reply step, because the data has no objective way to grade a reply. So it stayed where it was.</p>
+
+        <h2 id="failed">The step we refused</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>Step</th><th>Saving on that step</th><th>Quality change</th><th>Decision</th></tr></thead>
+          <tbody>
+            <tr><td><b>Plan</b></td><td>81%</td><td>-0.6 points (-1.4 to +0.1)</td><td><b>Moved</b> to the cheaper model</td></tr>
+            <tr><td><b>Classify</b></td><td>86%</td><td>-1.8 points (-3.7 to +0.1)</td><td><b>Stayed</b> on the main model</td></tr>
+          </tbody>
+        </table></div>
+        <p>Classify would have saved the most. On average the cheaper model was only 1.8 points worse, which sounds fine against a limit of 3. But the honest range ran to 3.7 points worse, and our rule is that even the bad end has to be inside the limit.</p>
+        <p>It may well be good enough. We couldn't show that it was, so we didn't take the money.</p>
+
+        <blockquote><p>A quality test that never says no isn't a test.</p></blockquote>
+
+        <h2 id="careful">What to be careful about</h2>
+        <ul class="points">
+          <li><strong>It's our agent and our product.</strong> The conversations are public, but they aren't live traffic. Your saving depends on your steps, your models and your prices.</li>
+          <li><strong>The -0.1 flatters us a little.</strong> It averages two things. Choosing the right actions, the part our change can affect, slipped from 0.828 to 0.816 on a 0-to-1 scale. Picking the customer's intent rose from 76% to 77%, but the same model did that in both runs, so that's luck, not us.</li>
+          <li><strong>Proving it cost money.</strong> The quality test cost $14.66, and it isn't in the 31.7%. At this rate it pays for itself after about 2,900 conversations. When we bill a customer, we take the cost of testing off the savings first.</li>
+          <li><strong>We changed one prompt along the way.</strong> In a small check on 10 conversations, the cheaper model answered "no actions" on three tickets where the customer had ended by saying the problem was solved. We told both models to list every action from the start. It may have helped the cheaper model more. We did it before the quality test and before seeing any scores.</li>
+          <li><strong>That small check ran before the plan was signed off.</strong> The quality test and both full runs came after.</li>
+        </ul>
+
+        <h2 id="means">What it means for your bill</h2>
+        <p>The lesson isn't "expect 32%". It's that the saving was in one step out of three, and nobody could have told you which one by looking. Move everything to the cheap model and you save more and take a risk you can't size. Move nothing and you keep overpaying.</p>
+        <p>The useful question is step by step: which ones can move, and how do you know? Our two-week trial shows you where to look on your own traffic, with nothing changed in production. After that, each step has to pass its test before it moves.</p>
+
+        <h2 id="check">Check us</h2>
+        <p>The rules we used are public in <a href="/docs/open-savings-method/">the Open Savings Method</a>. The benchmark's code isn't public yet. If you want to look harder at these numbers, <a href="mailto:sayed@thriftor.ai">write to me</a> and we'll go through the plan and the results with you.</p>
+        <p>We still don't have a customer number to show you. When we do, we'll publish it the same way, including the parts that didn't work.</p>
+
+        <div class="cta">
+          <h2>See what your agents would save.</h2>
+          <p>Two weeks, watch-only, nothing changes in production. You keep the spend audit either way.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="../../#contact">Apply as a design partner <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost-dark" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0EEudXhh9zRsvJUQvMCM1BmVrmD2r7MmNulGXYbj7IF0W-wflWM-vt7tQzWmVFpy5JWW6TQo_z" target="_blank" rel="noopener">Book a call</a>
+          </div>
+        </div>
+
+        <div class="sources">
+          <h2>Sources</h2>
+          <ol>
+            <li id="s1">Chen et al., <a href="https://github.com/asappresearch/abcd" target="_blank" rel="noopener">Action-Based Conversations Dataset (ABCD) v1.1</a>, ASAPP, NAACL 2021. MIT licence.</li>
+            <li>Model prices per million tokens at the time of the test: gpt-6.2-astra $8 input and $40 output; gpt-6.1-terra $1 and $5.</li>
+            <li>Ranges are 95% ranges for the full runs. The two step tests use a stricter level, because two steps were tested together.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="more" aria-label="More from Thriftor">
+    <div class="wrap">
+      <h2>Keep reading</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../../#trial"><span class="kicker">Product</span><h3>How the two-week trial works</h3><p>Watch-only first, a spend audit at the end, and nothing switched on until a step proves itself.</p></a>
+        <a class="more-card" href="../the-ai-bill-nobody-can-read/"><span class="kicker">Why we exist</span><h3>The AI bill nobody can read</h3><p>Why most companies can't say where their agent spend goes, or prove a fix worked.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>
+      thriftor
+    </a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
+  var b = document.getElementById("copy-link");
+  if (b) b.addEventListener("click", function () {
+    try { navigator.clipboard.writeText(location.href.split("#")[0]); b.setAttribute("aria-label", "Link copied"); b.style.color = "#0B9A6F"; } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
