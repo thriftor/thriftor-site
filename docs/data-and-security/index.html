@@ -195,14 +195,14 @@ footer nav a:hover { color: #fff; }
 <li><code>request_key</code>: a one-way hash of the exact request, so two identical calls can be matched.</li>
 <li><code>output_key</code>: a salted hash of the answer, so a step that always gives the same answer can be spotted.</li>
 <li><code>prompt_layout</code>: the size and hash of each part of the prompt, so a broken provider prompt cache can be diagnosed.</li>
-<li><strong>Housekeeping:</strong> timing, the stop reason, the output limit the call carried, a unique call id (so files from several servers merge without counting a call twice).</li>
+<li><strong>Housekeeping:</strong> timing, the stop reason, the output limit the call carried, a random id for each run of your app, a unique call id (so files from several servers merge without counting a call twice).</li>
 </ul>
-<p><strong>One thing to know about fingerprints.</strong> A fingerprint can't be turned back into text. But <code>request_key</code> and <code>prompt_layout</code> aren't salted, so someone who already knows an exact prompt could check whether it was sent. If that matters for your data, treat the ledger file with the same care as your application logs.</p>
+<p><strong>One thing to know about fingerprints.</strong> A fingerprint can't be turned back into text. Without a salt, though, someone who already knows an exact prompt (or guesses a short one) could check whether it was sent. Set a salt (next section) and that stops: <code>request_key</code>, <code>output_key</code> and the conversation's parts of <code>prompt_layout</code> can't be checked without it. The hashes of your tools and system instructions stay unsalted, because step names are built from them, so treat the ledger file with the same care as your application logs. A new ledger file is readable only by the account that runs your app.</p>
 <h2 id="keeping-ids-private">Keeping ids private</h2>
 <p>Set a salt and keep it like any other secret:</p>
 <div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>Ledger(path=&quot;thriftor-ledger.jsonl&quot;, user_salt=SALT, thread_salt=SALT)
 </pre></div>
-<p>For the gateway, set <code>THRIFTOR_SALT</code> in its environment. From then on, user and conversation ids go into the file only as fingerprints, while your own code can still ask for one conversation's bill by its real id.</p>
+<p>For the gateway, set <code>THRIFTOR_SALT</code> in its environment. From then on, user and conversation ids go into the file only as salted fingerprints, request fingerprints are salted too, while your own code can still ask for one conversation's bill by its real id.</p>
 <p>Use one salt for the whole trial, on every server, and never send it to us. Without the salt, nobody (including us) can tell which person a fingerprint belongs to.</p>
 <h2 id="where-things-live">Where things live</h2>
 <div class="table"><table>
@@ -227,7 +227,7 @@ footer nav a:hover { color: #fff; }
 <tr>
 <td>Answers served from cache</td>
 <td>your app's memory, only when caching is on (never in watch-only)</td>
-<td>your process</td>
+<td>your process; the gateway gives a cached answer only to calls made with the same provider credential</td>
 </tr>
 <tr>
 <td>The live bill (gateway)</td>

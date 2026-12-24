@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070B16">
-<title>We cut a model bill by 32%. One step failed the test. · Thriftor</title>
+<title>We cut a benchmark's model bill by 32%. One step failed the test. · Thriftor</title>
 <meta name="description" content="On a public customer-service benchmark, Thriftor Pro cut the model bill by 31.7% and quality held. How we tested it, what failed, and what we'd be careful about.">
-<meta property="og:title" content="We cut a model bill by 32%. One step failed the test.">
+<meta property="og:title" content="We cut a benchmark's model bill by 32%. One step failed the test.">
 <meta property="og:description" content="On a public customer-service benchmark, Thriftor Pro cut the model bill by 31.7% and quality held. How we tested it, what failed, and what we'd be careful about.">
 <meta property="og:url" content="https://thriftor.ai/blog/we-cut-a-model-bill-by-32-percent/">
 <meta property="og:type" content="article">
@@ -197,7 +197,7 @@ footer nav a:hover { color: #fff; }
   <section class="a-hero">
     <div class="wrap">
       <div class="crumbs"><a href="../">Blog</a><span aria-hidden="true">/</span><span class="cat">Benchmark</span></div>
-      <h1>We cut a model bill by 32%. <span class="grad">One step failed the test.</span></h1>
+      <h1>We cut a benchmark's model bill by 32%. <span class="grad">One step failed the test.</span></h1>
       <p class="dek">Our first measured result: same agent, same 500 customer conversations, once without savings and once with Thriftor Pro. The bill fell by almost a third and quality held. We also refused one of the two savings on offer, because we couldn't prove it was safe.</p>
       <div class="byline">
         <div class="author">
@@ -223,7 +223,7 @@ footer nav a:hover { color: #fff; }
         </ol>
         <div class="share" aria-label="Share">
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fwe-cut-a-model-bill-by-32-percent%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a>
-          <a href="https://x.com/intent/post?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fwe-cut-a-model-bill-by-32-percent%2F&amp;text=We%20cut%20a%20model%20bill%20by%2032%25.%20One%20step%20failed%20the%20test." target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg></a>
+          <a href="https://x.com/intent/post?url=https%3A%2F%2Fthriftor.ai%2Fblog%2Fwe-cut-a-model-bill-by-32-percent%2F&amp;text=We%20cut%20a%20benchmark%27s%20model%20bill%20by%2032%25.%20One%20step%20failed%20the%20test." target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.73H5.58z"/></svg></a>
           <button type="button" id="copy-link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1-1"/></svg></button>
         </div>
       </aside>
@@ -274,6 +274,7 @@ footer nav a:hover { color: #fff; }
         <h2 id="careful">What to be careful about</h2>
         <ul class="points">
           <li><strong>It's our agent and our product.</strong> The conversations are public, but they aren't live traffic. Your saving depends on your steps, your models and your prices.</li>
+          <li><strong>We started from a top-price model.</strong> Everything ran on gpt-6.2-astra ($8 in, $40 out per million tokens), and the step we moved went to a model that costs an eighth as much. If you're already on a mid-price model, expect less.</li>
           <li><strong>The -0.1 flatters us a little.</strong> It averages two things. Choosing the right actions, the part our change can affect, slipped from 0.828 to 0.816 on a 0-to-1 scale. Picking the customer's intent rose from 76% to 77%, but the same model did that in both runs, so that's luck, not us.</li>
           <li><strong>Proving it cost money.</strong> The quality test cost $14.66, and it isn't in the 31.7%. At this rate it pays for itself after about 2,900 conversations. When we bill a customer, we take the cost of testing off the savings first.</li>
           <li><strong>We changed one prompt along the way.</strong> In a small check on 10 conversations, the cheaper model answered "no actions" on three tickets where the customer had ended by saying the problem was solved. We told both models to list every action from the start. It may have helped the cheaper model more. We did it before the quality test and before seeing any scores.</li>

@@ -32,6 +32,11 @@
  * also use an "Approvals" tab: every certification, routing plan and drift
  * event waits there. Pick approve or reject in the Decision column; the sheet
  * records who decided and when, and the agents act on it within 15 minutes.
+ *  7. In this editor, choose installApprovals in the function list and click
+ *     Run, once, signed in as sayed@thriftor.ai. It records approvers by their
+ *     real sign-in and locks the "Decided by" and "Decided at" columns, so
+ *     nobody can type a name there. Run it again if the tab is ever recreated.
+ *     A decision without a name at thriftor.ai is never acted on.
  */
 
 var NOTIFY_TO = 'sayed@thriftor.ai';
@@ -40,6 +45,8 @@ var HEADERS = ['Received', 'Name', 'Work email', 'Company', 'Framework',
                'Monthly model spend', 'Message', 'Page'];
 var MAX_LEN = 2000;          // longest value kept from any field
 var PER_EMAIL_PER_HOUR = 3;  // more than this from one address is ignored
+var EMAILS_PER_HOUR = 20;    // requests that also send you an email; the rest are only in the Sheet
+var ROWS_PER_HOUR = 100;     // beyond this it's a flood: the website asks people to email instead
 var MIN_FILL_MS = 3000;      // faster than this after page load = a bot
 var BLOCK_PERSONAL = false;  // true = turn away Gmail, Outlook.com and similar
 var DRAFTS_SHEET = 'Drafts';
@@ -75,15 +82,7 @@ var DISPOSABLE_DOMAINS = [
 ];
 
 function doGet(e) {
-  var p = (e && e.parameter) || {};
-  if (p.action === 'leads') {
-    if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
-    return reply_({ ok: true, leads: leadsSince_(Number(p.since || 0)) });
-  }
-  if (p.action === 'approvals') {
-    if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
-    return reply_({ ok: true, approvals: listApprovals_() });
-  }
+  // Nothing is read here: a token in a web address ends up in logs. Agents use POST.
   return ContentService.createTextOutput('Thriftor lead form is running.');
 }
 
@@ -91,6 +90,15 @@ function doPost(e) {
   try {
     var p = (e && e.parameter) || {};
 
+    // Thriftor's own agents reading new requests and decisions.
+    if (p.action === 'leads') {
+      if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
+      return reply_({ ok: true, leads: leadsSince_(Number(p.since || 0), Number(p.after || 0)) });
+    }
+    if (p.action === 'approvals') {
+      if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
+      return reply_({ ok: true, approvals: listApprovals_() });
+    }
     // Thriftor's own agents leaving a draft for review (never a send).
     if (p.action === 'draft') {
       if (!agentAllowed_(p.token)) return reply_({ ok: false, error: 'unauthorized' });
@@ -114,16 +122,18 @@ function doPost(e) {
     if (p.website) return reply_({ ok: true });
     // So do forms sent faster than a person can type.
     var elapsed = Number(p.t || 0);
-    if (elapsed && elapsed < MIN_FILL_MS) return reply_({ ok: true });
+    if (elapsed > 0 && elapsed < MIN_FILL_MS) return reply_({ ok: true });
+    // The website always says how long the form was open. No time = not the website.
+    if (!(elapsed > 0)) return reply_({ ok: false, error: 'try_email' });
 
     var lead = {
-      name: clean_(p.name),
-      email: clean_(p.email).toLowerCase(),
-      company: clean_(p.company),
-      framework: clean_(p.framework),
-      spend: clean_(p.monthly_spend),
+      name: line_(p.name),
+      email: line_(p.email).toLowerCase(),
+      company: line_(p.company),
+      framework: line_(p.framework),
+      spend: line_(p.monthly_spend),
       message: clean_(p.message),
-      page: clean_(p.page)
+      page: line_(p.page)
     };
 
     if (!lead.name || !lead.company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
@@ -139,9 +149,14 @@ function doPost(e) {
     var count = Number(cache.get(key) || 0);
     if (count >= PER_EMAIL_PER_HOUR) return reply_({ ok: true });
     cache.put(key, String(count + 1), 3600);
+    // And overall, for floods that change the address every time.
+    var hour = 'all:' + Math.floor(Date.now() / 3600000);
+    var total = Number(cache.get(hour) || 0) + 1;
+    cache.put(hour, String(total), 3600);
+    if (total > ROWS_PER_HOUR) return reply_({ ok: false, error: 'try_email' });
 
     saveRow_(lead);
-    notify_(lead);
+    if (total <= EMAILS_PER_HOUR) notify_(lead, total === EMAILS_PER_HOUR);
     return reply_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -177,13 +192,23 @@ function agentAllowed_(given) {
   return diff === 0;
 }
 
-// Requests in rows after `since` (row 1 is the header), oldest first.
-function leadsSince_(since) {
+// Requests in rows after `since` (row 1 is the header) received at or after
+// `after` (seconds since 1970; 0 = all), oldest first.
+function leadsSince_(since, after) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
   if (!sheet || sheet.getLastRow() < 2) return [];
   var first = Math.max(2, Math.floor(since) + 1);
-  var last = Math.min(sheet.getLastRow(), first + MAX_LEADS - 1);
-  if (first > last) return [];
+  var end = sheet.getLastRow();
+  if (first > end) return [];
+  if (after > 0) {
+    // Skip what the agent has seen. New requests are always added at the end.
+    var times = sheet.getRange(first, 1, end - first + 1, 1).getValues();
+    var i = 0;
+    while (i < times.length && times[i][0] instanceof Date && times[i][0].getTime() < after * 1000 - 1) i++;
+    first += i;
+    if (first > end) return [];
+  }
+  var last = Math.min(end, first + MAX_LEADS - 1);
   var values = sheet.getRange(first, 1, last - first + 1, HEADERS.length).getValues();
   return values.map(function (r, i) {
     var lead = { row: first + i };
@@ -306,20 +331,45 @@ function saveProspect_(p) {
   }
 }
 
-// When someone picks a decision, record who and when.
-function onEdit(e) {
-  try {
-    var sheet = e.range.getSheet();
-    if (sheet.getName() !== APPROVALS_SHEET || e.range.getColumn() !== DECISION_COL || e.range.getRow() < 2) return;
-    var who = '';
-    try { who = Session.getActiveUser().getEmail(); } catch (err) {}
-    sheet.getRange(e.range.getRow(), DECISION_COL + 1, 1, 2).setValues([[who || 'sheet editor', new Date()]]);
-  } catch (err) {
-    console.warn('approval stamp skipped: ' + err);
-  }
+// Run once by hand (step 7): records approvers by their real sign-in, and
+// locks the columns that say who decided and when.
+function installApprovals() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'approvalEdited') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('approvalEdited').forSpreadsheet(ss).onEdit().create();
+  var sheet = approvalsSheet_();
+  var label = 'Filled in by the script: who decided, and when';
+  sheet.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(function (p) {
+    if (p.getDescription() === label) p.remove();
+  });
+  var lock = sheet.getRange(1, DECISION_COL + 1, sheet.getMaxRows(), 2).protect().setDescription(label);
+  lock.removeEditors(lock.getEditors()); // the owner always keeps access
+  if (lock.canDomainEdit()) lock.setDomainEdit(false);
+  console.log('Approvals are set up. Pick a decision in the Approvals tab to check that your address appears.');
 }
 
-function notify_(lead) {
+// When someone picks a decision, record who and when. Runs as an installed
+// trigger (see installApprovals): a simple onEdit often can't see who edited.
+function approvalEdited(e) {
+  var range = e.range;
+  var sheet = range.getSheet();
+  if (sheet.getName() !== APPROVALS_SHEET) return;
+  if (range.getColumn() > DECISION_COL || range.getLastColumn() < DECISION_COL) return;
+  var top = Math.max(2, range.getRow());
+  var rows = range.getLastRow() - top + 1; // a paste or a fill can change several
+  if (rows < 1) return;
+  var who = '';
+  try { who = (e.user && e.user.getEmail()) || ''; } catch (err) {}
+  var decisions = sheet.getRange(top, DECISION_COL, rows, 1).getValues();
+  var now = new Date();
+  sheet.getRange(top, DECISION_COL + 1, rows, 2).setValues(decisions.map(function (d) {
+    return d[0] === '' ? ['', ''] : [who, now]; // no name = the agents won't act on it
+  }));
+}
+
+function notify_(lead, lastThisHour) {
   var lines = [
     'Name: ' + lead.name,
     'Work email: ' + lead.email,
@@ -331,6 +381,7 @@ function notify_(lead) {
     '',
     'Reply to this email to answer them directly.'
   ];
+  if (lastThisHour) lines.push('', 'This is the ' + EMAILS_PER_HOUR + 'th request this hour. Any more go to the Sheet without an email.');
   MailApp.sendEmail({
     to: NOTIFY_TO,
     replyTo: lead.email,
@@ -387,9 +438,14 @@ function clean_(v) {
   return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, MAX_LEN);
 }
 
+// One line only: these end up in an email's subject and reply address.
+function line_(v) {
+  return clean_(v).replace(/\s+/g, ' ');
+}
+
 // Stops a value like =HYPERLINK(...) from running as a formula in the Sheet.
 function cell_(v) {
-  return /^[=+\-@]/.test(v) ? "'" + v : v;
+  return /^[=+\-@\t\r\n]/.test(v) ? "'" + v : v;
 }
 
 function reply_(obj) {

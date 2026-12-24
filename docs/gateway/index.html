@@ -141,7 +141,7 @@ footer nav a:hover { color: #fff; }
 <div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
 <main class="wrap layout">
   <aside class="side" aria-label="Documentation">
-    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/" aria-current="page">The gateway</a><ol class="here"><li><a href="#start-it">Start it</a></li><li><a href="#name-your-steps-optional-but-worth-it">Name your steps (optional, but worth it)</a></li><li><a href="#options">Options</a></li><li><a href="#reading-the-bill-while-it-runs">Reading the bill while it runs</a></li><li><a href="#what-passes-through-untouched">What passes through untouched</a></li><li><a href="#if-the-gateway-has-a-problem">If the gateway has a problem</a></li><li><a href="#if-the-gateway-stops">If the gateway stops</a></li></ol></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/">The Open Savings Method</a></li></ol>
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/" aria-current="page">The gateway</a><ol class="here"><li><a href="#start-it">Start it</a></li><li><a href="#name-your-steps-optional-but-worth-it">Name your steps (optional, but worth it)</a></li><li><a href="#options">Options</a></li><li><a href="#reading-the-bill-while-it-runs">Reading the bill while it runs</a></li><li><a href="#sharing-one-gateway">Sharing one gateway</a></li><li><a href="#what-passes-through-untouched">What passes through untouched</a></li><li><a href="#if-the-gateway-has-a-problem">If the gateway has a problem</a></li><li><a href="#if-the-gateway-stops">If the gateway stops</a></li></ol></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/">The Open Savings Method</a></li></ol>
     <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
   </aside>
   <article>
@@ -237,6 +237,10 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8787        # Anthropic format
 <td>Require this token to read the live bill at <code>/thriftor/bill</code>.</td>
 </tr>
 <tr>
+<td><code>--clients FILE</code></td>
+<td>Who may use the gateway: each caller sends its own key, and its team comes from this file. See below.</td>
+</tr>
+<tr>
 <td><code>--salt-env NAME</code></td>
 <td>The environment variable holding your salt (default <code>THRIFTOR_SALT</code>). With it set, user and conversation ids are stored only as fingerprints.</td>
 </tr>
@@ -260,14 +264,26 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8787        # Anthropic format
 curl &quot;http://127.0.0.1:8787/thriftor/bill?session=&lt;conversation id&gt;&quot;
 </pre></div>
 <p>If the gateway listens beyond the machine it runs on (<code>--host 0.0.0.0</code>), the bill page needs a token. Pass <code>--bill-token</code>, or set <code>THRIFTOR_BILL_TOKEN</code>; if you set neither, one is generated and printed at startup. Send it as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<h2 id="sharing-one-gateway">Sharing one gateway</h2>
+<p>On its own machine, the gateway trusts what it's told: any caller can name any team. That's fine for one app next to its gateway. If the gateway listens beyond the machine, give each caller its own key.</p>
+<div class="code"><div class="code-top"><span>Shell</span><button type="button">Copy</button></div><pre>python -m thriftor.gateway --new-client-key support     # prints a key once, and its entry for the file
+</pre></div>
+<div class="code"><div class="code-top"><span>JSON</span><button type="button">Copy</button></div><pre>{&quot;clients&quot;: [
+  {&quot;name&quot;: &quot;support&quot;, &quot;key_sha256&quot;: &quot;9f2c…&quot;, &quot;team&quot;: &quot;support&quot;},
+  {&quot;name&quot;: &quot;web-backend&quot;, &quot;key_sha256&quot;: &quot;41ab…&quot;, &quot;team&quot;: &quot;web&quot;, &quot;trusted&quot;: true}
+]}
+</pre></div>
+<p>Start the gateway with <code>--clients clients.json</code>, and have each caller send its key in <code>x-thriftor-key</code>. A call without a known key gets a 401. The team, user and customer in the file replace whatever the headers say, and headers the file doesn't fix are ignored. Mark a client <code>"trusted": true</code> when it's your own server naming the user each call is for. The gateway keeps only a hash of each key, and the key never reaches the provider.</p>
+<p>Traffic to the gateway itself is plain HTTP, so beyond one machine put it behind your usual TLS proxy or private network.</p>
 <h2 id="what-passes-through-untouched">What passes through untouched</h2>
 <ul>
 <li><strong>Your request</strong>, exactly as your app wrote it. (Thriftor Pro's gateway, with routing on, changes only the request's model field.)</li>
 <li><strong>Your provider's answers and errors</strong>, including streams, byte for byte. A streamed Chat Completions call only reports its token usage when asked, so the gateway asks and holds that one extra chunk back. Your app sees exactly the stream it requested.</li>
+<li><strong>Everything else the API offers</strong> (files, models, deletes), streamed through as it arrives. Model requests over 64 MB are refused with a 413.</li>
 <li><strong>Conversations kept on the provider's side</strong> (<code>previous_response_id</code>, <code>conversation</code>) are never served from cache.</li>
 </ul>
 <h2 id="if-the-gateway-has-a-problem">If the gateway has a problem</h2>
-<p><strong>A bug in Thriftor's own handling</strong> (routing, cache, the ledger file): the gateway forwards your original request upstream untouched, and logs a warning. If the answer has already started coming back, it finishes, and only the bookkeeping is lost. A call is never sent twice.</p>
+<p><strong>A bug in Thriftor's own handling</strong> (routing, cache, the ledger file): the gateway forwards your original request upstream untouched, and logs a warning. If the answer has already started coming back, it finishes, and only the bookkeeping is lost. A call the provider may already have run is never sent again: your app gets a 502 and decides.</p>
 <h2 id="if-the-gateway-stops">If the gateway stops</h2>
 <p>The gateway is a separate process your app talks to, so if that process isn't running, your app can't reach it. A wrapper inside your code can't have that problem. Three habits make this a non-issue:</p>
 <ol>
