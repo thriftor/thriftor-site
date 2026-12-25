@@ -1,0 +1,23 @@
+name: Check the site
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Pages carry their fonts, share cards, structured data and a Content-Security-Policy
+      # that names the hash of every inline script. This fails if one was edited without a rebuild.
+      - name: Pages are up to date
+        run: python tools/build_site.py --check
+      - name: Links, tags, policy, images and sitemap
+        run: python tools/check_site.py

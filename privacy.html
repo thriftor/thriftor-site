@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- site:csp -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-blcYBVbyj5Rpks6M3qmjvFJCaV3E2rUn0nRY3LLKtAs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<!-- /site:csp -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy · Thriftor</title>
 <meta name="description" content="How Thriftor handles the information you send us through thriftor.ai.">
@@ -10,11 +13,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
-:root { --night: #070B16; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1; --green-strong: #0B9A6F; color-scheme: light; }
+:root { --night: #070B16; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1; --green-strong: #087F5B; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #FFFFFF; color: var(--ink); font-family: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--night); }
@@ -36,6 +36,25 @@ li + li { margin-top: 6px; }
 footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-block: 28px 40px; color: var(--ink-2); font-size: .9rem; }
 </style>
+<!-- site:head (written by tools/build_site.py; edit the page, not this block) -->
+<link rel="preload" href="/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-mono-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<meta property="og:url" content="https://thriftor.ai/privacy.html">
+<meta property="og:site_name" content="Thriftor">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy · Thriftor">
+<meta property="og:description" content="How Thriftor handles the information you send us through thriftor.ai.">
+<meta property="og:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy · Thriftor">
+<meta name="twitter:description" content="How Thriftor handles the information you send us through thriftor.ai.">
+<meta name="twitter:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta name="twitter:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<!-- /site:head -->
 </head>
 <body>
 <header>
@@ -50,7 +69,7 @@ footer .wrap { padding-block: 28px 40px; color: var(--ink-2); font-size: .9rem; 
 <main>
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated December 24, 2026</p>
+    <p class="updated">Last updated December 25, 2026</p>
 
     <p>This page explains what Thriftor, Inc. ("Thriftor", "we") does with the information you send us through this website, and with business contact details we find while looking for companies to write to. It does not cover the Thriftor software itself, which runs in your own environment and is covered by the agreement we sign with you.</p>
 
@@ -63,7 +82,7 @@ footer .wrap { padding-block: 28px 40px; color: var(--ink-2); font-size: .9rem; 
       <li>the address of the page you sent it from, and the time</li>
     </ul>
     <p>If you email us directly, we receive whatever is in your email.</p>
-    <p>This website doesn't use cookies, analytics or advertising trackers. Like any website, our host (GitHub Pages) and our font provider (Google Fonts) may log basic technical details such as your IP address when your browser loads the page.</p>
+    <p>This website doesn't use cookies, analytics or advertising trackers. Like any website, our host (GitHub Pages) may log basic technical details such as your IP address when your browser loads the page. The fonts and images on this site are served from the site itself, so no other company receives your address when you read it. Sending the form, or opening our booking calendar, sends your request to Google, which hosts both.</p>
 
     <p>When you send the form, we ask Google's public DNS service whether your email's domain (the part after the @) can receive mail. Your full address isn't sent.</p>
 

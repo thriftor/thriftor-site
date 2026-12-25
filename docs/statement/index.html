@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- site:csp -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4fIZ/W8JbYyPfw8en4oaEGGWtkof3oLt2+0Fx2L4q3Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<!-- /site:csp -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>The monthly savings statement · Thriftor docs</title>
+<meta name="description" content="Once a month, Thriftor turns the ledger into one statement: what your agents spent, what Thriftor saved, how each saving was proven, and the fee that follo…">
+<meta property="og:title" content="The monthly savings statement">
+<meta property="og:description" content="Once a month, Thriftor turns the ledger into one statement: what your agents spent, what Thriftor saved, how each saving was proven, and the fee that follo…">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://thriftor.ai/docs/statement/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+:root {
+  --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #087F5B; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 .9rem/1 var(--sans); text-decoration: none; padding: 10px 16px; border-radius: 10px; }
+.btn-primary { background: var(--green); color: #04130D; }
+.btn-primary:hover { background: #1FCB97; }
+
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.88); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+.d-hero { background: var(--night); color: var(--night-fg); border-bottom: 1px solid var(--night-line); position: relative; overflow: hidden; isolation: isolate; }
+.d-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 90% at 0% 0%, rgba(18,184,134,.22), transparent 70%); }
+.d-hero .wrap { padding-block: 26px 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.d-hero .label { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; }
+.d-hero .sub { color: var(--night-dim); font-size: .92rem; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-block: 40px 88px; }
+.side { position: sticky; top: 88px; align-self: start; font-size: .92rem; }
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side > ol > li + li { margin-top: 2px; }
+.side a { display: block; padding: 7px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.side a:hover { color: var(--ink); background: var(--bg-soft); }
+.side a[aria-current] { color: var(--ink); background: var(--bg-soft); font-weight: 600; }
+.side .here { margin: 4px 0 8px 12px; border-left: 1px solid var(--line); }
+.side .here a { padding: 4px 0 4px 12px; border-radius: 0; font-size: .85rem; }
+.side .here a:hover { background: none; }
+.side-foot { margin-top: 22px; padding: 14px 12px 0; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); }
+.side-foot a { display: inline; padding: 0; color: var(--green-strong); }
+.side-foot a:hover { background: none; }
+.mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 20px 64px; }
+  .side { display: none; }
+  .mobile-nav { display: block; margin-bottom: 18px; }
+  .mobile-nav select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+}
+
+article { max-width: 760px; min-width: 0; }
+article > * + * { margin-top: 1.1em; }
+article h1 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.12; font-weight: 650; text-wrap: balance; }
+article h2 { margin-top: 2.2em; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.2; font-weight: 650; scroll-margin-top: 88px; }
+article h3 { margin-top: 1.8em; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 650; scroll-margin-top: 88px; }
+article h2 + *, article h3 + * { margin-top: .7em; }
+article h1 + p { font-size: 1.15rem; color: #2A334A; }
+article p, article li { color: #2A334A; }
+article ul, article ol { padding-left: 1.3em; }
+article li + li { margin-top: .4em; }
+article li::marker { color: var(--green-strong); }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; overflow-wrap: anywhere; }
+.code { border-radius: 14px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; }
+.code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .74rem; color: var(--night-dim); }
+.code-top button { font: 500 .74rem var(--mono); color: var(--night-dim); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.code-top button:hover { color: #fff; }
+.code pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; font-family: var(--mono); font-size: .84rem; line-height: 1.7; }
+.code pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg-soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 30px; }
+.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 1.5px solid var(--green-strong); border-radius: 4px; }
+.pager { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+.pager a { display: block; max-width: 48%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.pager a:hover { border-color: #CFD8E6; }
+.pager span { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pager .next { margin-left: auto; text-align: right; }
+.help { margin-top: 2.4em; padding: 20px 22px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); font-size: .95rem; color: var(--ink-2); }
+.help a { color: var(--green-strong); }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+.side .group { margin: 20px 12px 6px; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.side .group:first-child { margin-top: 0; }
+</style>
+<!-- site:head (written by tools/build_site.py; edit the page, not this block) -->
+<link rel="preload" href="/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-mono-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<meta property="og:url" content="https://thriftor.ai/docs/statement/">
+<meta property="og:site_name" content="Thriftor">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The monthly savings statement">
+<meta name="twitter:description" content="Once a month, Thriftor turns the ledger into one statement: what your agents spent, what Thriftor saved, how each saving was proven, and the fee that follo…">
+<meta name="twitter:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta name="twitter:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<!-- /site:head -->
+</head>
+<body>
+<!-- Built by tools/build_docs.py from the docs/ folders of the thriftor and thriftor-pro repos. Edit the Markdown there, not this file. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../security/">Security</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+<div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">Thriftor Pro · the paid features</span></div></div>
+<main class="wrap layout">
+  <aside class="side" aria-label="Documentation">
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/">The Open Savings Method</a></li><li class="group" aria-hidden="true">Thriftor Pro</li><li><a href="../../docs/spend-audit/">The 14-day spend audit</a></li><li><a href="../../docs/spend-page/">The spend page and digest</a></li><li><a href="../../docs/budgets/">Budgets and runaway agents</a></li><li><a href="../../docs/allow-list/">The allow-list</a></li><li><a href="../../docs/equal-quality-test/">The equal-quality test</a></li><li><a href="../../docs/model-switch/">Model switch certificates</a></li><li><a href="../../docs/redaction-check/">The redaction check</a></li><li><a href="../../docs/statement/" aria-current="page">The monthly statement</a><ol class="here"><li><a href="#what-counts-as-a-saving">What counts as a saving</a></li><li><a href="#make-it">Make it</a></li><li><a href="#if-your-contract-has-the-savings-warranty">If your contract has the savings warranty</a></li><li><a href="#check-it">Check it</a></li><li><a href="#rename-before-it-leaves">Rename before it leaves</a></li></ol></li></ol>
+    <div class="side-foot">Questions? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+  </aside>
+  <article>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/">Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option><option value="../../docs/open-savings-method/">The Open Savings Method</option><optgroup label="Thriftor Pro"><option value="../../docs/spend-audit/">The 14-day spend audit</option><option value="../../docs/spend-page/">The spend page and digest</option><option value="../../docs/budgets/">Budgets and runaway agents</option><option value="../../docs/allow-list/">The allow-list</option><option value="../../docs/equal-quality-test/">The equal-quality test</option><option value="../../docs/model-switch/">Model switch certificates</option><option value="../../docs/redaction-check/">The redaction check</option><option value="../../docs/statement/" selected>The monthly statement</option></optgroup></select></div>
+<h1 id="the-monthly-savings-statement">The monthly savings statement</h1>
+<p>Once a month, Thriftor turns the ledger into one statement: what your agents spent, what Thriftor saved, how each saving was proven, and the fee that follows from your contract. It's made on your systems, you can read every line of it before it goes anywhere, and you can check the arithmetic yourself. It's also the only thing that ever leaves your environment: dollar totals per step, no per-call records and no text.</p>
+<h2 id="what-counts-as-a-saving">What counts as a saving</h2>
+<p>The question for every saving is the same: compared with what? The answer is your <strong>locked baseline</strong>: the same tokens, on your main model, at your rates on the day of each call. A provider's price cut lowers both sides equally, so it never shows up as a Thriftor saving.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Saving</th>
+<th>Billed?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact repeats served from cache</td>
+<td>Yes</td>
+<td>The answer is a real earlier answer to the same request</td>
+</tr>
+<tr>
+<td>Steps that waited for a cheaper tier</td>
+<td>Yes</td>
+<td>Same model, same request, provider's discounted price</td>
+</tr>
+<tr>
+<td>A cheaper model at a step that <strong>passed</strong> the equal-quality test on tasks drawn at random from its real traffic</td>
+<td>Yes, at the cautious end of the step's measured range</td>
+<td>It could change an answer, so it has to be proven; the method was reviewed and signed off by our statistician, Waheeda Hakim, on Dec 1, 2026</td>
+</tr>
+<tr>
+<td>A cheaper model at a step that <strong>hasn't</strong> passed</td>
+<td>Never</td>
+<td>Listed so you can see it, charged at zero</td>
+</tr>
+<tr>
+<td>Near-duplicate answers</td>
+<td>Yes, only at steps whose wrong-answer rate is proven under the limit</td>
+<td>Same sign-off as routing</td>
+</tr>
+<tr>
+<td>A change you made yourself on our advice</td>
+<td>Yes, at a value agreed once, for the months your contract sets</td>
+<td>Only when measured against a random holdout; a before/after comparison is shown, never billed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Proving a saving costs something too: shadow tests, model-switch trials and the drift guard's re-checks are real calls on your own provider bill. So everything is billed <strong>net of what proving it cost</strong>. Those calls are shown on their own line and subtracted from your savings before the fee is worked out, so our fee is a share of what you actually kept. If the testing in a month came to more than the savings, nothing is billed for it.</p>
+<p>Two more rules work in your favour. If the drift guard finds that a step's proof lapsed (quality fell, or the provider changed the cheaper model), routing savings at that step are withheld from that moment until it's proven again. And if routing was billed in an earlier month for a window found to have lapsed later, it's credited back.</p>
+<h2 id="make-it">Make it</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import lock_baseline, savings_statement
+
+baseline = lock_baseline([&quot;gpt-6.2-sol&quot;], locked_on=&quot;2026-12-01&quot;)   # agreed once, at the start
+statement = savings_statement(
+    ledger,
+    customer=&quot;Acme&quot;,
+    period=&quot;2026-12&quot;,
+    baseline=baseline,
+    verified_steps={&quot;ticket_triage&quot;: result},   # each step's equal-quality test result
+    rename={&quot;ticket_triage&quot;: &quot;Step A&quot;},          # optional: your own labels before it leaves
+    signing_key=b&quot;a-secret-your-team-keeps&quot;,     # optional: your signature (see &quot;Check it&quot;)
+)
+print(statement.summary())
+</pre></div>
+<p><code>ledger</code> is every server's ledger for the month, merged (<code>Ledger.merge(...)</code>, as for the audit). Pass <code>drift_guard=guard</code> if you use one, and <code>prior_entries=</code> with earlier months' entries so lapsed windows can be credited back.</p>
+<p>The summary reads top to bottom: spend, each kind of saving, what's billable, what isn't and why, the fee with its rule, a split by team if calls were tagged, the baseline, and any notes, such as a rate card that changed since the baseline was locked.</p>
+<h2 id="if-your-contract-has-the-savings-warranty">If your contract has the savings warranty</h2>
+<p>The warranty means you never pay more than Thriftor proved it saved. If a month's billable savings come in under the fee, the difference comes back as a credit on that same statement:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>statement = savings_statement(
+    ledger, customer=&quot;Acme&quot;, period=&quot;2026-12&quot;, baseline=baseline,
+    verified_steps={&quot;ticket_triage&quot;: result}, rename={&quot;ticket_triage&quot;: &quot;Step A&quot;},
+    signing_key=b&quot;a-secret-your-team-keeps&quot;,
+    warranty=True,
+)
+print(statement.amount_due_usd)   # the fee, less any warranty credit
+</pre></div>
+<p>Only billable savings count toward it. Routing at unproven steps doesn't, nor anything your contract shows without billing it. The credit is part of the signed statement, so it can't be changed after you approve it.</p>
+<h2 id="check-it">Check it</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import statement_to_dict, verify_statement
+
+record = statement_to_dict(statement)
+assert verify_statement(record, signing_key=b&quot;a-secret-your-team-keeps&quot;)
+</pre></div>
+<p>Every statement carries a digest of its contents, and with your key, a signature. <code>verify_statement</code> recomputes both, so anyone holding the key can confirm the copy in front of them is the one you approved. A shared secret like this one can also make a signature, so it only suits checks inside your team. If someone outside will check it, sign with a <code>SigningKey</code> and give them the public key, as in <a href="../../docs/model-switch/">model switch certificates</a>. Keep <code>record</code> with your month-end papers; it's plain JSON.</p>
+<p>To check the numbers themselves, re-run <code>savings_statement</code> on the same ledger files: the same files always give the same statement, to the cent.</p>
+<h2 id="rename-before-it-leaves">Rename before it leaves</h2>
+<p>Step names can say more than you'd like ("acquisition_target_research"). <code>rename=</code> replaces them in the statement only; the ledger on your systems keeps the real names, and the digest covers the renamed version you actually send.</p>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Site:%20The monthly statement">Tell us</a>, and we'll fix the page.</div>
+    <nav class="pager" aria-label="Previous and next"><a href="../../docs/redaction-check/"><span>Previous</span>The redaction check</a></nav>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../security/">Security</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  document.querySelectorAll(".code-top button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.closest(".code").querySelector("pre").innerText;
+      try { navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); } catch (e) {}
+    });
+  });
+  var s = document.getElementById("doc-jump");
+  if (s) s.addEventListener("change", function () { location.href = s.value; });
+})();
+
+(function () { var y = document.getElementById("year"); if (y) y.textContent = String(new Date().getFullYear()); })();
+</script>
+</body>
+</html>

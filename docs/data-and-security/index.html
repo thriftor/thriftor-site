@@ -2,27 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- site:csp -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4fIZ/W8JbYyPfw8en4oaEGGWtkof3oLt2+0Fx2L4q3Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<!-- /site:csp -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070B16">
 <title>Data and security · Thriftor docs</title>
 <meta name="description" content="The short answer for your security team: Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content. The only thing that eve…">
 <meta property="og:title" content="Data and security">
 <meta property="og:description" content="The short answer for your security team: Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content. The only thing that eve…">
-<meta property="og:url" content="https://thriftor.ai/docs/data-and-security/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
 <link rel="canonical" href="https://thriftor.ai/docs/data-and-security/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 :root {
   --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
   --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
-  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --green: #12B886; --green-strong: #087F5B; --cyan: #38BDF8;
   --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   color-scheme: light;
@@ -119,10 +117,28 @@ footer .brand svg { width: 22px; height: 22px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 footer a { text-decoration: none; }
 footer nav a:hover { color: #fff; }
+.side .group { margin: 20px 12px 6px; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.side .group:first-child { margin-top: 0; }
 </style>
+<!-- site:head (written by tools/build_site.py; edit the page, not this block) -->
+<link rel="preload" href="/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-mono-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<meta property="og:url" content="https://thriftor.ai/docs/data-and-security/">
+<meta property="og:site_name" content="Thriftor">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data and security">
+<meta name="twitter:description" content="The short answer for your security team: Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content. The only thing that eve…">
+<meta name="twitter:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta name="twitter:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<!-- /site:head -->
 </head>
 <body>
-<!-- Built by tools/build_docs.py from the thriftor repo's docs/ folder. Edit the Markdown there, not this file. -->
+<!-- Built by tools/build_docs.py from the docs/ folders of the thriftor and thriftor-pro repos. Edit the Markdown there, not this file. -->
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../../" aria-label="Thriftor home"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
@@ -130,7 +146,7 @@ footer nav a:hover { color: #fff; }
       <a href="../../#outcomes">Product</a>
       <a href="../../#trial">How it works</a>
       <a href="../../#pricing">Pricing</a>
-      <a href="../../#security">Security</a>
+      <a href="../../security/">Security</a>
       <a href="../../docs/" aria-current="page">Docs</a>
       <a href="../../blog/">Blog</a>
       <a href="../../#team">Company</a>
@@ -141,11 +157,11 @@ footer nav a:hover { color: #fff; }
 <div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
 <main class="wrap layout">
   <aside class="side" aria-label="Documentation">
-    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/" aria-current="page">Data and security</a><ol class="here"><li><a href="#what-thriftor-sends-over-the-network">What Thriftor sends over the network</a></li><li><a href="#what-the-ledger-keeps">What the ledger keeps</a></li><li><a href="#keeping-ids-private">Keeping ids private</a></li><li><a href="#where-things-live">Where things live</a></li><li><a href="#what-you-send-us-and-when">What you send us, and when</a></li><li><a href="#features-that-do-use-your-content-and-only-if-you-turn-them-on">Features that do use your content, and only if you turn them on</a></li><li><a href="#if-thriftor-itself-breaks">If Thriftor itself breaks</a></li></ol></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/">The Open Savings Method</a></li></ol>
-    <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/" aria-current="page">Data and security</a><ol class="here"><li><a href="#what-thriftor-sends-over-the-network">What Thriftor sends over the network</a></li><li><a href="#what-the-ledger-keeps">What the ledger keeps</a></li><li><a href="#keeping-ids-private">Keeping ids private</a></li><li><a href="#where-things-live">Where things live</a></li><li><a href="#what-you-send-us-and-when">What you send us, and when</a></li><li><a href="#features-that-do-use-your-content-and-only-if-you-turn-them-on">Features that do use your content, and only if you turn them on</a></li><li><a href="#if-thriftor-itself-breaks">If Thriftor itself breaks</a></li></ol></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/">The Open Savings Method</a></li><li class="group" aria-hidden="true">Thriftor Pro</li><li><a href="../../docs/spend-audit/">The 14-day spend audit</a></li><li><a href="../../docs/spend-page/">The spend page and digest</a></li><li><a href="../../docs/budgets/">Budgets and runaway agents</a></li><li><a href="../../docs/allow-list/">The allow-list</a></li><li><a href="../../docs/equal-quality-test/">The equal-quality test</a></li><li><a href="../../docs/model-switch/">Model switch certificates</a></li><li><a href="../../docs/redaction-check/">The redaction check</a></li><li><a href="../../docs/statement/">The monthly statement</a></li></ol>
+    <div class="side-foot">Questions? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
   </aside>
   <article>
-    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/" selected>Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option><option value="../../docs/open-savings-method/">The Open Savings Method</option></select></div>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/" selected>Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option><option value="../../docs/open-savings-method/">The Open Savings Method</option><optgroup label="Thriftor Pro"><option value="../../docs/spend-audit/">The 14-day spend audit</option><option value="../../docs/spend-page/">The spend page and digest</option><option value="../../docs/budgets/">Budgets and runaway agents</option><option value="../../docs/allow-list/">The allow-list</option><option value="../../docs/equal-quality-test/">The equal-quality test</option><option value="../../docs/model-switch/">Model switch certificates</option><option value="../../docs/redaction-check/">The redaction check</option><option value="../../docs/statement/">The monthly statement</option></optgroup></select></div>
 <h1 id="data-and-security">Data and security</h1>
 <p>The short answer for your security team: <strong>Thriftor runs inside your systems, sends nothing anywhere, and records costs, not content.</strong> The only thing that ever reaches us is the monthly savings statement: dollar totals per step. The ledger file holds token counts, prices and fingerprints. It never holds the text of a prompt or an answer. Below is exactly what's kept, where it goes, and what to check yourself.</p>
 <h2 id="what-thriftor-sends-over-the-network">What Thriftor sends over the network</h2>
@@ -251,7 +267,7 @@ footer nav a:hover { color: #fff; }
 </ul>
 <h2 id="if-thriftor-itself-breaks">If Thriftor itself breaks</h2>
 <p>It fails open. A bug in Thriftor, a full disk or an unwritable ledger file never stops a call: the call goes to your main model as if Thriftor weren't there, and a warning goes to the <code>thriftor</code> logger. Your provider's errors and Thriftor Pro budget blocks still come through unchanged, and a call is never paid for twice. For the one case this can't cover, a stopped gateway process, see <a href="../../docs/gateway/#if-the-gateway-stops">The gateway</a>.</p>
-    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20Data and security">Tell us</a>, and we'll fix the page.</div>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Site:%20Data and security">Tell us</a>, and we'll fix the page.</div>
     <nav class="pager" aria-label="Previous and next"><a href="../../docs/trial/"><span>Previous</span>Watch-only trial</a><a class="next" href="../../docs/troubleshooting/"><span>Next</span>Troubleshooting</a></nav>
   </article>
 </main>
@@ -262,6 +278,7 @@ footer nav a:hover { color: #fff; }
     <nav aria-label="Footer">
       <a href="../../#trial">How it works</a>
       <a href="../../#pricing">Pricing</a>
+      <a href="../../security/">Security</a>
       <a href="../../docs/">Docs</a>
       <a href="../../blog/">Blog</a>
       <a href="../../privacy.html">Privacy</a>

@@ -1,0 +1,9 @@
+# Pages are served as stored, and the Content-Security-Policy in each one holds
+# the hash of its inline scripts, so line endings must be the same everywhere.
+* text=auto eol=lf
+*.html text eol=lf
+*.xml text eol=lf
+*.txt text eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

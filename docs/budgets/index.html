@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- site:csp -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4fIZ/W8JbYyPfw8en4oaEGGWtkof3oLt2+0Fx2L4q3Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<!-- /site:csp -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>Team budgets · Thriftor docs</title>
+<meta name="description" content="By the end of this page each team running agents will have a monthly AI budget. People hear about overspend while there&#x27;s still time to act, and at the lim…">
+<meta property="og:title" content="Team budgets">
+<meta property="og:description" content="By the end of this page each team running agents will have a monthly AI budget. People hear about overspend while there&#x27;s still time to act, and at the lim…">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://thriftor.ai/docs/budgets/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+:root {
+  --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
+  --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
+  --green: #12B886; --green-strong: #087F5B; --cyan: #38BDF8;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 .9rem/1 var(--sans); text-decoration: none; padding: 10px 16px; border-radius: 10px; }
+.btn-primary { background: var(--green); color: #04130D; }
+.btn-primary:hover { background: #1FCB97; }
+
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,22,.88); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--night-line); color: var(--night-fg); }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: 12px; }
+.nav a { text-decoration: none; color: var(--night-dim); font-size: .93rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current] { color: #fff; }
+.header-cta { margin-left: auto; }
+@media (max-width: 880px) { .nav { display: none; } }
+
+.d-hero { background: var(--night); color: var(--night-fg); border-bottom: 1px solid var(--night-line); position: relative; overflow: hidden; isolation: isolate; }
+.d-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 90% at 0% 0%, rgba(18,184,134,.22), transparent 70%); }
+.d-hero .wrap { padding-block: 26px 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.d-hero .label { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #5EEAB8; }
+.d-hero .sub { color: var(--night-dim); font-size: .92rem; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-block: 40px 88px; }
+.side { position: sticky; top: 88px; align-self: start; font-size: .92rem; }
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side > ol > li + li { margin-top: 2px; }
+.side a { display: block; padding: 7px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.side a:hover { color: var(--ink); background: var(--bg-soft); }
+.side a[aria-current] { color: var(--ink); background: var(--bg-soft); font-weight: 600; }
+.side .here { margin: 4px 0 8px 12px; border-left: 1px solid var(--line); }
+.side .here a { padding: 4px 0 4px 12px; border-radius: 0; font-size: .85rem; }
+.side .here a:hover { background: none; }
+.side-foot { margin-top: 22px; padding: 14px 12px 0; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); }
+.side-foot a { display: inline; padding: 0; color: var(--green-strong); }
+.side-foot a:hover { background: none; }
+.mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 20px 64px; }
+  .side { display: none; }
+  .mobile-nav { display: block; margin-bottom: 18px; }
+  .mobile-nav select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+}
+
+article { max-width: 760px; min-width: 0; }
+article > * + * { margin-top: 1.1em; }
+article h1 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.12; font-weight: 650; text-wrap: balance; }
+article h2 { margin-top: 2.2em; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.2; font-weight: 650; scroll-margin-top: 88px; }
+article h3 { margin-top: 1.8em; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 650; scroll-margin-top: 88px; }
+article h2 + *, article h3 + * { margin-top: .7em; }
+article h1 + p { font-size: 1.15rem; color: #2A334A; }
+article p, article li { color: #2A334A; }
+article ul, article ol { padding-left: 1.3em; }
+article li + li { margin-top: .4em; }
+article li::marker { color: var(--green-strong); }
+article a { color: var(--green-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article strong { color: var(--ink); font-weight: 600; }
+article code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; overflow-wrap: anywhere; }
+.code { border-radius: 14px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; overflow: hidden; }
+.code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--night-line); font-family: var(--mono); font-size: .74rem; color: var(--night-dim); }
+.code-top button { font: 500 .74rem var(--mono); color: var(--night-dim); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.code-top button:hover { color: #fff; }
+.code pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; font-family: var(--mono); font-size: .84rem; line-height: 1.7; }
+.code pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg-soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 30px; }
+.check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border: 1.5px solid var(--green-strong); border-radius: 4px; }
+.pager { margin-top: 3em; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+.pager a { display: block; max-width: 48%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.pager a:hover { border-color: #CFD8E6; }
+.pager span { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pager .next { margin-left: auto; text-align: right; }
+.help { margin-top: 2.4em; padding: 20px 22px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); font-size: .95rem; color: var(--ink-2); }
+.help a { color: var(--green-strong); }
+
+footer { background: var(--night); color: var(--night-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 34px 40px; font-size: .9rem; }
+footer .brand { font-size: 1rem; }
+footer .brand svg { width: 22px; height: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+.side .group { margin: 20px 12px 6px; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.side .group:first-child { margin-top: 0; }
+</style>
+<!-- site:head (written by tools/build_site.py; edit the page, not this block) -->
+<link rel="preload" href="/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-mono-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<meta property="og:url" content="https://thriftor.ai/docs/budgets/">
+<meta property="og:site_name" content="Thriftor">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team budgets">
+<meta name="twitter:description" content="By the end of this page each team running agents will have a monthly AI budget. People hear about overspend while there&#x27;s still time to act, and at the lim…">
+<meta name="twitter:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta name="twitter:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<!-- /site:head -->
+</head>
+<body>
+<!-- Built by tools/build_docs.py from the docs/ folders of the thriftor and thriftor-pro repos. Edit the Markdown there, not this file. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Thriftor home"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#outcomes">Product</a>
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../security/">Security</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../#team">Company</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="../../#contact">Talk to us</a>
+  </div>
+</header>
+<div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">Thriftor Pro · the paid features</span></div></div>
+<main class="wrap layout">
+  <aside class="side" aria-label="Documentation">
+    <ol><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quickstart/">Quickstart</a></li><li><a href="../../docs/frameworks/">Framework guides</a></li><li><a href="../../docs/gateway/">The gateway</a></li><li><a href="../../docs/trial/">Watch-only trial</a></li><li><a href="../../docs/data-and-security/">Data and security</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/open-savings-method/">The Open Savings Method</a></li><li class="group" aria-hidden="true">Thriftor Pro</li><li><a href="../../docs/spend-audit/">The 14-day spend audit</a></li><li><a href="../../docs/spend-page/">The spend page and digest</a></li><li><a href="../../docs/budgets/" aria-current="page">Budgets and runaway agents</a><ol class="here"><li><a href="#1-tag-the-spend">1. Tag the spend</a></li><li><a href="#2-set-the-budgets">2. Set the budgets</a></li><li><a href="#3-limit-one-session-one-tenant-or-one-hour">3. Limit one session, one tenant or one hour</a></li><li><a href="#4-say-where-alerts-go">4. Say where alerts go</a></li><li><a href="#5-plug-them-in">5. Plug them in</a></li><li><a href="#6-catch-runaway-agents">6. Catch runaway agents</a></li><li><a href="#7-keep-a-record-security-can-check">7. Keep a record security can check</a></li><li><a href="#8-see-where-everyone-stands">8. See where everyone stands</a></li><li><a href="#what-to-expect">What to expect</a></li></ol></li><li><a href="../../docs/allow-list/">The allow-list</a></li><li><a href="../../docs/equal-quality-test/">The equal-quality test</a></li><li><a href="../../docs/model-switch/">Model switch certificates</a></li><li><a href="../../docs/redaction-check/">The redaction check</a></li><li><a href="../../docs/statement/">The monthly statement</a></li></ol>
+    <div class="side-foot">Questions? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+  </aside>
+  <article>
+    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump"><option value="../../docs/">Overview</option><option value="../../docs/quickstart/">Quickstart</option><option value="../../docs/frameworks/">Framework guides</option><option value="../../docs/gateway/">The gateway</option><option value="../../docs/trial/">Watch-only trial</option><option value="../../docs/data-and-security/">Data and security</option><option value="../../docs/troubleshooting/">Troubleshooting</option><option value="../../docs/open-savings-method/">The Open Savings Method</option><optgroup label="Thriftor Pro"><option value="../../docs/spend-audit/">The 14-day spend audit</option><option value="../../docs/spend-page/">The spend page and digest</option><option value="../../docs/budgets/" selected>Budgets and runaway agents</option><option value="../../docs/allow-list/">The allow-list</option><option value="../../docs/equal-quality-test/">The equal-quality test</option><option value="../../docs/model-switch/">Model switch certificates</option><option value="../../docs/redaction-check/">The redaction check</option><option value="../../docs/statement/">The monthly statement</option></optgroup></select></div>
+<h1 id="team-budgets">Team budgets</h1>
+<p>By the end of this page each team running agents will have a monthly AI budget. People hear about overspend while there's still time to act, and at the limit something you chose happens: an alert, a switch to the cheaper model, or a stop. Bain found only 17% of finance leaders can slow or stop an agent at its limit today; this is that control.</p>
+<p>Budgets work everywhere Thriftor Pro is plugged in: the Python wrapper, the engine behind the other frameworks, and the gateway.</p>
+<h2 id="1-tag-the-spend">1. Tag the spend</h2>
+<p>Budgets count spend by team, so calls need a team. You may have done this for the trial already:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>import thriftor
+
+with thriftor.attribute(team=&quot;support&quot;, user=&quot;jane@acme.com&quot;):
+    answer = llm.invoke(&quot;Where is my order?&quot;)
+</pre></div>
+<p>Through the gateway, send <code>x-thriftor-team</code> (and optionally <code>x-thriftor-user</code>) headers instead. User ids are stored as salted fingerprints, as in the trial.</p>
+<h2 id="2-set-the-budgets">2. Set the budgets</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import Budget, TeamBudgets
+
+budgets = TeamBudgets(
+    [Budget(&quot;support&quot;, 2_000, action=&quot;downgrade&quot;),
+     Budget(&quot;research&quot;, 5_000, action=&quot;block&quot;, alerts_at=(0.8, 1.0))],
+    default=Budget(&quot;*&quot;, 500),      # any team without its own
+    state_path=&quot;budgets.db&quot;,       # survives restarts, and shared by every worker on the machine
+)
+</pre></div>
+<p>Amounts are US dollars per calendar month (UTC). For each budget you choose what happens at the limit:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>At the limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alert</code> (the default)</td>
+<td>People are told; nothing else changes</td>
+</tr>
+<tr>
+<td><code>downgrade</code></td>
+<td>The team's calls go to the cheaper model until the 1st</td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td>Calls that could go past the limit are refused until the 1st, with a sentence saying why</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The limit holds under load.</strong> Before a call goes, Thriftor sets aside the most it could cost. When the call ends, the real cost is counted and the rest is freed. So fifty calls arriving together can't all spend the same last dollar. Two things make it tight:</p>
+<ul>
+<li><strong>Set an output limit</strong> (<code>max_tokens</code>) on your calls. It's what makes "the most it could cost" a real ceiling. Without one, Thriftor goes by the most the step has written so far, or 4,096 tokens if that's more, and an unusually long answer can go slightly over.</li>
+<li><strong>Give workers the same <code>state_path</code></strong> if you run several processes, or each one keeps its own count. Servers don't share a count yet: with several, split the budget between them.</li>
+</ul>
+<p>A user can have a budget too (<code>user_budget=Budget("*", 100)</code>); someone over their own budget gets the stricter of the two actions.</p>
+<h2 id="3-limit-one-session-one-tenant-or-one-hour">3. Limit one session, one tenant or one hour</h2>
+<p>A monthly budget won't notice one conversation that loops all night. Add limits for that, with or without monthly budgets:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import Budget, Limit, TeamBudgets
+
+budgets = TeamBudgets(
+    [Budget(&quot;support&quot;, 2_000, action=&quot;downgrade&quot;)],
+    limits=[Limit(2.00),                                          # any one session
+            Limit(50, per=&quot;customer&quot;, every=&quot;month&quot;),             # each of your customers (tenants)
+            Limit(500, per=&quot;customer&quot;, every=&quot;month&quot;, only=&quot;acme&quot;),  # one of them has more room
+            Limit(20, per=&quot;team&quot;, every=&quot;hour&quot;)],                 # each team, in any 60 minutes
+    state_path=&quot;budgets.db&quot;,
+)
+</pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Limit per</th>
+<th>Over</th>
+<th>What it goes by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session</code></td>
+<td>the whole session</td>
+<td>the conversation id: LangGraph's <code>thread_id</code>, the Agents SDK's <code>group_id</code>, <code>thriftor_thread(...)</code>, or the gateway's <code>x-thriftor-thread</code> header</td>
+</tr>
+<tr>
+<td><code>customer</code> (or <code>tenant</code>)</td>
+<td>any 60 minutes, or the month</td>
+<td><code>thriftor.attribute(customer="acme")</code>, or the <code>x-thriftor-customer</code> header</td>
+</tr>
+<tr>
+<td><code>team</code>, <code>user</code></td>
+<td>any 60 minutes (for a month, use a <code>Budget</code>)</td>
+<td>the same tags as budgets</td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td>any 60 minutes, or the month</td>
+<td>every call that goes through these budgets</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>They hold under load</strong> the same way budgets do, and the tightest one wins.</li>
+<li><strong>They block unless you say otherwise.</strong> Give <code>action="downgrade"</code> or <code>action="alert"</code> for something softer. Start with <code>alert</code> if you don't yet know what a normal session costs; the <a href="../../docs/spend-audit/">spend audit</a> shows you.</li>
+<li><strong>An hour is any 60 minutes,</strong> not a clock hour, so a burst can't use up two hours' money across the turn of one.</li>
+<li><strong>Calls with no id can't be held.</strong> You get one alert saying so, and the report counts them. This is the first thing to check after switching a session limit on.</li>
+<li><strong>A limit starts counting when you switch it on.</strong> A session that's been quiet for 30 days is forgotten.</li>
+</ul>
+<p>A limit can stop a good customer mid-task. Thriftor doesn't yet measure how often that happens, so look at what each limit stopped before you tighten it.</p>
+<h2 id="4-say-where-alerts-go">4. Say where alerts go</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import webhook
+
+budgets.on_alert.append(webhook(&quot;https://hooks.slack.com/services/your/webhook/url&quot;))
+</pre></div>
+<p>Alerts go out at 50%, 80% and 100% of each budget by default (<code>alerts_at</code> changes that), each once a month, and again if you raise the budget. A limit sends one alert per session or month when it's reached, or one an hour for an hourly limit. A jump past several sends only the highest. From day 3 of the month there's also an <strong>on pace to overrun</strong> warning: spend so far, divided by days gone, times the days in the month. Before day 3 a month's pace is mostly noise, so it stays quiet.</p>
+<p><code>webhook</code> posts Slack-style JSON in the background and never raises. Any function that takes an alert works as a channel too, if you'd rather send email or open a ticket. Alerts are the only thing Thriftor sends over the network, and only to the address you give it. The gateway also writes every alert to its log, whether or not you give it a webhook.</p>
+<h2 id="5-plug-them-in">5. Plug them in</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import ThriftorChatModel
+
+budgets.watch(ledger)   # counts this month so far, then every new call
+llm = ThriftorChatModel(underlying=main_model, cheap=small_model, ledger=ledger, budget=budgets)
+</pre></div>
+<p>For the OpenAI Agents SDK, CrewAI and Google ADK, set <code>engine.budget = budgets</code> on the Pro engine. For the gateway, put the same settings in a file:</p>
+<div class="code"><div class="code-top"><span>JSON</span><button type="button">Copy</button></div><pre>{&quot;budgets&quot;: [{&quot;team&quot;: &quot;support&quot;, &quot;monthly_usd&quot;: 2000, &quot;action&quot;: &quot;downgrade&quot;},
+             {&quot;team&quot;: &quot;research&quot;, &quot;monthly_usd&quot;: 5000, &quot;action&quot;: &quot;block&quot;}],
+ &quot;default&quot;: {&quot;monthly_usd&quot;: 500},
+ &quot;limits&quot;: [{&quot;per&quot;: &quot;session&quot;, &quot;usd&quot;: 2}, {&quot;per&quot;: &quot;customer&quot;, &quot;every&quot;: &quot;hour&quot;, &quot;usd&quot;: 20}],
+ &quot;webhook&quot;: &quot;https://hooks.slack.com/services/your/webhook/url&quot;,
+ &quot;state_path&quot;: &quot;budgets-state.db&quot;}
+</pre></div>
+<p>and start it with <code>python -m thriftor_pro.gateway --budgets budgets.json --budget-model claude-haiku-5-5</code>. A blocked call through the gateway gets HTTP 429 in the provider's own error format, so your app handles it like any rate limit.</p>
+<h2 id="6-catch-runaway-agents">6. Catch runaway agents</h2>
+<p>A limit stops a run when it's spent too much. A runaway rule can catch it earlier, by how it behaves:</p>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>from thriftor_pro import EventLog, Runaway, TeamBudgets, Unusual
+
+budgets = TeamBudgets(
+    [Budget(&quot;support&quot;, 2000, action=&quot;downgrade&quot;)],
+    runaway=Runaway(same_call=10, calls_per_minute=60),       # alerts; action=&quot;block&quot; stops the run
+    unusual=Unusual(times=5, at_least_usd=1.00),              # a user, customer or team unlike its own past
+    events=EventLog(&quot;thriftor-events.db&quot;),                    # a record of every block, switch and alert
+    state_path=&quot;budgets.db&quot;,
+)
+</pre></div>
+<p><code>Runaway</code> looks at one conversation at a time. Use any of three signs:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>same_call=10</code></td>
+<td>the identical request 10 times in one conversation</td>
+</tr>
+<tr>
+<td><code>calls_per_minute=60</code></td>
+<td>a fan-out or retry storm</td>
+</tr>
+<tr>
+<td><code>growing_calls=40, growing_tokens=150_000</code></td>
+<td>a prompt that's got longer 40 calls in a row and is now past 150,000 tokens. Ordinary chats grow every turn too, so set both well above your longest good ones.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Try it before it stops anything.</strong> Run the rule on a ledger you already have:</p>
+<div class="code"><div class="code-top"><span>Shell</span><button type="button">Copy</button></div><pre>python -m thriftor_pro.runaway trial.jsonl --same-call 10
+</pre></div>
+<p>It lists the conversations it would have caught and what they went on to spend. Look at a few in your own logs. Only then set <code>action="block"</code>: from there, a caught conversation's next call is refused, and stays refused until someone lets it go on:</p>
+<div class="code"><div class="code-top"><span>Shell</span><button type="button">Copy</button></div><pre>python -m thriftor_pro.budgets runaways budgets.json
+python -m thriftor_pro.budgets resume budgets.json t_4c1d... --by &quot;Ana Ruiz&quot; --note &quot;long import, not a loop&quot;
+</pre></div>
+<p><code>Unusual</code> only ever alerts. It speaks up when a user, customer or team spends over 5 times its usual active hour (new ones are compared with everyone's), when half or more of an hour's answers run to the output limit, and when a team uses a model for the first time. It needs five active hours of history first.</p>
+<p><strong>Against someone doing it on purpose,</strong> a conversation id isn't enough: a hostile caller can start a new conversation every time. Pair these with an hourly limit per user, customer or team, and behind a shared gateway give each caller its own key (<code>--clients</code>), so the team can't be made up either.</p>
+<p>In the gateway's file:</p>
+<div class="code"><div class="code-top"><span>JSON</span><button type="button">Copy</button></div><pre>{&quot;runaway&quot;: {&quot;same_call&quot;: 10, &quot;calls_per_minute&quot;: 60, &quot;action&quot;: &quot;alert&quot;},
+ &quot;unusual&quot;: {&quot;times&quot;: 5, &quot;at_least_usd&quot;: 1},
+ &quot;events&quot;: &quot;thriftor-events.db&quot;,
+ &quot;state_path&quot;: &quot;budgets-state.db&quot;}
+</pre></div>
+<h2 id="7-keep-a-record-security-can-check">7. Keep a record security can check</h2>
+<p>The event log holds every call Thriftor blocked or switched, every alert, and every time a person let a stopped conversation go on, with their name. Each is tagged with the risk it answers, Unbounded Consumption (LLM06 in OWASP's 2026 list for LLM applications). There's no prompt or answer in it.</p>
+<div class="code"><div class="code-top"><span>Shell</span><button type="button">Copy</button></div><pre>python -m thriftor_pro.signing keygen --private-key security.key
+python -m thriftor_pro.events export thriftor-events.db --out december.jsonl --signing-key security.key
+python -m thriftor_pro.events verify december.jsonl --public-key ed25519:... --earlier november.jsonl
+python -m thriftor_pro.events follow thriftor-events.db       # one JSON line per event, for your log shipper
+</pre></div>
+<p>Each event carries the hash of the one before, so a changed, removed or reordered event shows. What a chain can't show is events cut off the end since the last export, so export regularly and keep the files somewhere the app can't write.</p>
+<h2 id="8-see-where-everyone-stands">8. See where everyone stands</h2>
+<div class="code"><div class="code-top"><span>Python</span><button type="button">Copy</button></div><pre>print(budgets.report().summary())
+</pre></div>
+<p>Each team's spend this month, its share of budget, the month-end forecast and its status, plus any spend from teams with no budget of their own. For limits, it shows how often each was reached this month.</p>
+<h2 id="what-to-expect">What to expect</h2>
+<ul>
+<li><strong>Spend means what the provider charges.</strong> A call served from Thriftor's cache costs nothing, so it doesn't count.</li>
+<li><strong>A blocked call is stopped before it's sent,</strong> so it costs nothing either. In Python it raises <code>thriftor.budget.BudgetExceeded</code>; catch it where you'd handle any provider error.</li>
+<li><strong>Close to the limit, a refusal can be temporary.</strong> If the rest of the budget is set aside for calls still running, the message says to try again when they finish. A team usually ends the month a few cents under its limit, not exactly on it.</li>
+<li><strong>A downgrade budget goes by the likely cost,</strong> not the most a call could cost. It switches models rather than stopping, so spend carries on past the limit at the cheaper rate.</li>
+<li><strong>An answer dropped halfway still counts.</strong> The provider bills what it wrote, so Thriftor counts what arrived.</li>
+<li><strong>A model with no known price can't be held to a limit.</strong> You get one alert naming it, and the report shows how many calls weren't counted. Add it to your price sheet.</li>
+<li><strong>Shadow tests can add a little.</strong> They stop once the budget is used up, but one already running finishes.</li>
+<li><strong>A downgraded call is marked in the ledger</strong> (<code>variant="budget_downgrade"</code>), so the month's bill shows which answers came from the cheaper model and why. With no cheaper model set, downgrade does nothing.</li>
+<li><strong>Watch-only never blocks or downgrades.</strong> And a budget that fails for any reason is skipped: budgets never break a call by accident.</li>
+<li><strong>A model with no known price can't be held to a budget.</strong> By default its calls go ahead and you get an alert. Set <code>block_unpriced=True</code> (or <code>"block_unpriced": true</code> in the gateway's file) and a "block" budget refuses them instead.</li>
+<li><strong>If the budget file stops working</strong> (disk full, permissions), calls keep going and you get an alert. Each process then holds the limits on its own count, starting from the last figures it saw, until you fix the file and restart. If a limit has to hold whatever happens, set <code>if_file_breaks="block"</code>: calls under a "block" budget are then refused until the file is back.</li>
+<li><strong>Behind a shared gateway, budgets need to know who's calling.</strong> Beyond one machine, <code>--budgets</code> needs <code>--clients FILE</code> (a key per caller, see the gateway guide), or <code>--trust-headers</code> if only your own servers can reach it.</li>
+<li><strong>Budgets keep their rules after a restart</strong> with <code>state_path</code> set. Without it, a restart starts counting from the ledger again, and could repeat an alert. A state file from an older version is carried over, and the original kept as <code>&lt;name&gt;.old</code>.</li>
+</ul>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Site:%20Budgets and runaway agents">Tell us</a>, and we'll fix the page.</div>
+    <nav class="pager" aria-label="Previous and next"><a href="../../docs/spend-page/"><span>Previous</span>The spend page and digest</a><a class="next" href="../../docs/allow-list/"><span>Next</span>The allow-list</a></nav>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" stroke="#12B886" stroke-width="8" stroke-linecap="round"/><path d="M14 15H50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M32 15V51" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>thriftor</a>
+    <span>© <span id="year">2026</span> Thriftor, Inc. · Seattle area</span>
+    <nav aria-label="Footer">
+      <a href="../../#trial">How it works</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../../security/">Security</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:sayed@thriftor.ai">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  document.querySelectorAll(".code-top button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.closest(".code").querySelector("pre").innerText;
+      try { navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); } catch (e) {}
+    });
+  });
+  var s = document.getElementById("doc-jump");
+  if (s) s.addEventListener("change", function () { location.href = s.value; });
+})();
+
+(function () { var y = document.getElementById("year"); if (y) y.textContent = String(new Date().getFullYear()); })();
+</script>
+</body>
+</html>

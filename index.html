@@ -2,23 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- site:csp -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+yBrlz3xpFN2qJT7gmN4QbuGGScw7LLsS8Mgg4mPrg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<!-- /site:csp -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070B16">
 <meta property="og:title" content="Thriftor · Lower the cost of running AI agents in production">
 <meta property="og:description" content="Pay less for every agent step. Prove it to finance.">
-<meta property="og:url" content="https://thriftor.ai/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://thriftor.ai/brand/thriftor-icon-512.png">
 <link rel="canonical" href="https://thriftor.ai/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Thriftor · Lower the cost of running AI agents in production</title>
-<meta name="description" content="Thriftor lowers what companies pay to run AI agents in production. Simpler steps go to cheaper models, repeated requests are answered from cache, and every saving is proven not to make answers worse.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<meta name="description" content="Lower what you pay to run AI agents in production. Easy steps go to cheaper models, repeats come from cache, and every saving is proven not to hurt answers.">
 <style>
 /* Layout: a modern product site. Dark hero with the product (a savings
    statement) shown as a live-looking screen, then light content sections,
@@ -36,7 +34,7 @@
   --ink-2: #4B5670;
   --line: #E3E8F1;
   --green: #12B886;
-  --green-strong: #0B9A6F;
+  --green-strong: #087F5B;
   --cyan: #38BDF8;
   --gold: #F5C451;
 
@@ -121,7 +119,8 @@ a.pill { text-decoration: none; transition: border-color .15s ease, background-c
 a.pill:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); }
 a.pill .go { color: #5EEAB8; }
 .pill b { font-weight: 600; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; background: rgba(18,184,134,.18); color: #5EEAB8; padding: 3px 8px; border-radius: 999px; }
-.hero h1 { margin-top: 22px; font-size: clamp(2.6rem, 1.5rem + 4.2vw, 4.6rem); font-weight: 650; color: #fff; }
+.hero h1 { margin-top: 22px; font-size: clamp(2.6rem, 1.5rem + 3.4vw, 4rem); font-weight: 650; color: #fff; }
+.hero h1 .grad { display: block; width: fit-content; max-width: 100%; }  /* the second sentence starts its own line */
 .hero .lede { margin-top: 22px; max-width: 54ch; font-size: 1.2rem; line-height: 1.55; color: var(--night-dim); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .hero-points { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; padding: 0; list-style: none; color: var(--night-dim); font-size: .92rem; }
@@ -146,7 +145,7 @@ a.pill .go { color: #5EEAB8; }
 .screen-body { padding: 18px 18px 16px; }
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .kpi { padding: 12px 12px 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--night-line); min-width: 0; }
-.kpi span { display: block; font-family: var(--sans); font-size: .72rem; color: var(--night-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi span { display: block; font-family: var(--sans); font-size: .72rem; color: var(--night-dim); overflow-wrap: break-word; }
 .kpi strong { display: block; margin-top: 4px; font-size: 1.2rem; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .kpi.win strong { color: #5EEAB8; }
 .bar { margin-top: 14px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.07); display: flex; overflow: hidden; }
@@ -158,7 +157,7 @@ a.pill .go { color: #5EEAB8; }
 .legend i { width: 8px; height: 8px; border-radius: 2px; }
 .rows { margin-top: 14px; border-top: 1px solid var(--night-line); }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto 78px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--night-line); }
-.row .step { color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .step { color: #fff; overflow-wrap: anywhere; min-width: 0; }
 .chip { font-family: var(--sans); font-size: .68rem; font-weight: 600; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
 .chip.ok { background: rgba(18,184,134,.16); color: #5EEAB8; }
 .chip.cache { background: rgba(56,189,248,.16); color: #7DD3FC; }
@@ -248,7 +247,7 @@ a.pill .go { color: #5EEAB8; }
 .code-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--night-line); }
 .code-top .file { font-family: var(--mono); font-size: .78rem; color: var(--night-dim); }
 .code pre { margin: 0; padding: 20px 22px 22px; overflow-x: auto; font-family: var(--mono); font-size: .86rem; line-height: 1.7; }
-.code .c { color: #64708A; }
+.code .c { color: #7A87A3; }
 .code .k { color: #C4B5FD; }
 .code .s { color: #5EEAB8; }
 .code .f { color: #7DD3FC; }
@@ -285,6 +284,8 @@ a.pill .go { color: #5EEAB8; }
 .sec-card .icon { background: rgba(18,184,134,.14); color: #5EEAB8; }
 .sec-card h3 { margin-top: 20px; font-size: 1.2rem; color: #fff; }
 .sec-card p { margin-top: 10px; color: var(--night-dim); font-size: .98rem; }
+.sec-more { margin-top: 36px; text-align: center; color: var(--night-dim); font-size: .98rem; }
+.sec-more a { color: #5EEAB8; text-underline-offset: 3px; }
 @media (max-width: 920px) { .sec-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* faq */
@@ -367,6 +368,54 @@ footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 footer a { text-decoration: none; }
 footer nav a:hover { color: #fff; }
 </style>
+<!-- site:head (written by tools/build_site.py; edit the page, not this block) -->
+<link rel="preload" href="/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght.woff2) format("woff2-variations"),url(/fonts/geist-mono-latin-wght.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<meta property="og:url" content="https://thriftor.ai/">
+<meta property="og:site_name" content="Thriftor">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thriftor · Lower the cost of running AI agents in production">
+<meta name="twitter:description" content="Pay less for every agent step. Prove it to finance.">
+<meta name="twitter:image" content="https://thriftor.ai/social/thriftor-card.png">
+<meta name="twitter:image:alt" content="Thriftor: pay less for every agent step, and prove it to finance.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://thriftor.ai/#org",
+   "name": "Thriftor",
+   "legalName": "Thriftor, Inc.",
+   "url": "https://thriftor.ai/",
+   "logo": "https://thriftor.ai/brand/thriftor-icon-512.png",
+   "email": "sayed@thriftor.ai",
+   "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "WA",
+    "addressCountry": "US"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://thriftor.ai/#site",
+   "url": "https://thriftor.ai/",
+   "name": "Thriftor",
+   "description": "Pay less for every agent step. Prove it to finance.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://thriftor.ai/#org"
+   }
+  }
+ ]
+}
+</script>
+<!-- /site:head -->
 </head>
 <body>
 
@@ -645,6 +694,7 @@ llm = <span class="f">ThriftorChatModel</span>(
           <p>Hiding personal data can make answers worse. Bring the redaction tool you already use, and Thriftor tells you, step by step, where answers hold up and where they don't.</p>
         </div>
       </div>
+<p class="sec-more">What we hold, who else touches it, and what we haven't done yet: <a href="/security/">read the full security overview</a>.</p>
     </div>
   </section>
 
@@ -695,7 +745,7 @@ llm = <span class="f">ThriftorChatModel</span>(
         </details>
         <details>
           <summary>Do you have SOC 2?</summary>
-          <p>Not yet. Because Thriftor runs in your environment and we only receive monthly dollar totals, we hold very little of your data. We're glad to walk through our security setup and answer your questionnaire.</p>
+          <p>Not yet. Because Thriftor runs in your environment and we only receive monthly dollar totals, we hold very little of your data. We haven't had an independent penetration test yet either. We're glad to walk through our security setup and answer your questionnaire, and the <a href="/security/">security overview</a> lists what we hold and who else touches it.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>

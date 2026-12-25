@@ -16,11 +16,12 @@ import html
 import os
 import re
 import sys
+from typing import Optional
 
 import markdown
 
 # (source file, URL slug, title in the sidebar). Order = sidebar order.
-PAGES = [
+_CORE = [
     ("README.md", "", "Overview"),
     ("quickstart.md", "quickstart", "Quickstart"),
     ("frameworks.md", "frameworks", "Framework guides"),
@@ -30,7 +31,19 @@ PAGES = [
     ("troubleshooting.md", "troubleshooting", "Troubleshooting"),
     ("OPEN_SAVINGS_METHOD.md", "open-savings-method", "The Open Savings Method"),
 ]
-SLUGS = {src: slug for src, slug, _ in PAGES}
+# Thriftor Pro's guides, from the thriftor-pro repo's docs/ folder.
+_PRO = [
+    ("spend-audit.md", "spend-audit", "The 14-day spend audit"),
+    ("spend-page.md", "spend-page", "The spend page and digest"),
+    ("budgets.md", "budgets", "Budgets and runaway agents"),
+    ("allow-list.md", "allow-list", "The allow-list"),
+    ("equal-quality-test.md", "equal-quality-test", "The equal-quality test"),
+    ("model-switch.md", "model-switch", "Model switch certificates"),
+    ("redaction-check.md", "redaction-check", "The redaction check"),
+    ("statement.md", "statement", "The monthly statement"),
+]
+PAGES = [(*p, "core") for p in _CORE] + [(*p, "pro") for p in _PRO]
+SLUGS = {src: slug for src, slug, _, _ in PAGES}
 SITE = "https://thriftor.ai"
 
 LOGO = ('<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 29c0 11 16 9 16 22" '
@@ -42,7 +55,7 @@ CSS = """
 :root {
   --night: #070B16; --night-line: rgba(255,255,255,.09); --night-fg: #E8EDF7; --night-dim: #94A0B8;
   --bg: #FFFFFF; --bg-soft: #F5F7FB; --ink: #0A1022; --ink-2: #4B5670; --line: #E3E8F1;
-  --green: #12B886; --green-strong: #0B9A6F; --cyan: #38BDF8;
+  --green: #12B886; --green-strong: #087F5B; --cyan: #38BDF8;
   --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   color-scheme: light;
@@ -139,6 +152,8 @@ footer .brand svg { width: 22px; height: 22px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 footer a { text-decoration: none; }
 footer nav a:hover { color: #fff; }
+.side .group { margin: 20px 12px 6px; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.side .group:first-child { margin-top: 0; }
 """
 
 SCRIPT = """
@@ -213,43 +228,29 @@ def _dress(body: str) -> str:
     return body
 
 
-def build(src_dir: str, out_dir: str) -> list:
-    written = []
-    for i, (src, slug, nav_title) in enumerate(PAGES):
-        depth = 2 if slug else 1  # /docs/ or /docs/<slug>/
-        root = "../" * depth
-        raw = open(os.path.join(src_dir, src), encoding="utf-8").read()
-        text = _checklists(_rewrite_links(raw, root, ""))
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
-                               extension_configs={"toc": {"toc_depth": "2-2"}})
-        body = _dress(md.convert(text))
-        title = re.search(r"^# (.+)$", raw, re.M).group(1).strip()
-        intro = re.search(r"^# .+\n\n(.+?)\n", raw, re.M)
-        desc = re.sub(r"[*`\[\]]|\(([^)]*)\)", "", intro.group(1)).strip() if intro else title
-        desc = (desc[:155] + "…") if len(desc) > 156 else desc
-        here = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["name"])}</a></li>' for t in md.toc_tokens
-                       for t in ([t] + t.get("children", [])) if t["level"] == 2)
+def _convert(raw: str, root: str):
+    """Markdown -> (body html, page title, description, this page's own h2 links)."""
+    text = _checklists(_rewrite_links(raw, root, ""))
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
+                           extension_configs={"toc": {"toc_depth": "2-2"}})
+    body = _dress(md.convert(text))
+    title = re.search(r"^# (.+)$", raw, re.M).group(1).strip()
+    intro = re.search(r"^# .+\n\n(.+?)\n", raw, re.M)
+    desc = re.sub(r"[*`\[\]]|\(([^)]*)\)", "", intro.group(1)).strip() if intro else title
+    desc = (desc[:155] + "…") if len(desc) > 156 else desc
+    here = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["name"])}</a></li>' for t in md.toc_tokens
+                   for t in ([t] + t.get("children", [])) if t["level"] == 2)
+    return body, title, desc, here
 
-        side, options = [], []
-        for s_src, s_slug, s_title in PAGES:
-            href = _href(root, s_slug)
-            cur = ' aria-current="page"' if s_slug == slug else ""
-            side.append(f'<li><a href="{href}"{cur}>{s_title}</a>'
-                        + (f'<ol class="here">{here}</ol>' if s_slug == slug and here else "") + "</li>")
-            options.append(f'<option value="{href}"{" selected" if s_slug == slug else ""}>{s_title}</option>')
 
-        prev_p = PAGES[i - 1] if i > 0 else None
-        next_p = PAGES[i + 1] if i + 1 < len(PAGES) else None
-        pager = '<nav class="pager" aria-label="Previous and next">'
-        if prev_p:
-            pager += f'<a href="{_href(root, prev_p[1])}"><span>Previous</span>{prev_p[2]}</a>'
-        if next_p:
-            pager += f'<a class="next" href="{_href(root, next_p[1])}"><span>Next</span>{next_p[2]}</a>'
-        pager += "</nav>"
+def _shell(*, page_title: str, desc: str, title: str, url: str, root: str, label: str, sub: str, side: str,
+           options: str, body: str, pager: str, nav_title: str, current: str, built_by: str) -> str:
+    def cur(name: str) -> str:
+        return ' aria-current="page"' if current == name else ""
 
-        url = f"{SITE}/docs/{slug + '/' if slug else ''}"
-        page_title = "Thriftor documentation" if not slug else f"{title} · Thriftor docs"
-        doc = f"""<!doctype html>
+    jump = (f'<div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">'
+            f'Go to page</label><select id="doc-jump">{options}</select></div>') if options else ""
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -259,20 +260,15 @@ def build(src_dir: str, out_dir: str) -> list:
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
-<meta property="og:image" content="{SITE}/brand/thriftor-icon-512.png">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
-<!-- Built by tools/build_docs.py from the thriftor repo's docs/ folder. Edit the Markdown there, not this file. -->
+<!-- {built_by} -->
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{root}" aria-label="Thriftor home">{LOGO}thriftor</a>
@@ -280,24 +276,24 @@ def build(src_dir: str, out_dir: str) -> list:
       <a href="{root}#outcomes">Product</a>
       <a href="{root}#trial">How it works</a>
       <a href="{root}#pricing">Pricing</a>
-      <a href="{root}#security">Security</a>
-      <a href="{root}docs/" aria-current="page">Docs</a>
+      <a href="{root}security/"{cur("security")}>Security</a>
+      <a href="{root}docs/"{cur("docs")}>Docs</a>
       <a href="{root}blog/">Blog</a>
       <a href="{root}#team">Company</a>
     </nav>
     <a class="btn btn-primary header-cta" href="{root}#contact">Talk to us</a>
   </div>
 </header>
-<div class="d-hero"><div class="wrap"><span class="label">Documentation</span><span class="sub">For the engineers setting Thriftor up · open-source core</span></div></div>
+<div class="d-hero"><div class="wrap"><span class="label">{html.escape(label)}</span><span class="sub">{html.escape(sub)}</span></div></div>
 <main class="wrap layout">
-  <aside class="side" aria-label="Documentation">
-    <ol>{"".join(side)}</ol>
-    <div class="side-foot">Stuck? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
+  <aside class="side" aria-label="{html.escape(label)}">
+    <ol>{side}</ol>
+    <div class="side-foot">Questions? <a href="mailto:sayed@thriftor.ai">Email us</a>.</div>
   </aside>
   <article>
-    <div class="mobile-nav"><label class="sr-only" for="doc-jump" style="position:absolute;left:-9999px">Go to page</label><select id="doc-jump">{"".join(options)}</select></div>
+    {jump}
 {body}
-    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Docs:%20{html.escape(nav_title)}">Tell us</a>, and we'll fix the page.</div>
+    <div class="help">Something here wrong, unclear or missing? <a href="mailto:sayed@thriftor.ai?subject=Site:%20{html.escape(nav_title)}">Tell us</a>, and we'll fix the page.</div>
     {pager}
   </article>
 </main>
@@ -308,6 +304,7 @@ def build(src_dir: str, out_dir: str) -> list:
     <nav aria-label="Footer">
       <a href="{root}#trial">How it works</a>
       <a href="{root}#pricing">Pricing</a>
+      <a href="{root}security/">Security</a>
       <a href="{root}docs/">Docs</a>
       <a href="{root}blog/">Blog</a>
       <a href="{root}privacy.html">Privacy</a>
@@ -321,17 +318,102 @@ def build(src_dir: str, out_dir: str) -> list:
 </body>
 </html>
 """
-        folder = os.path.join(out_dir, slug) if slug else out_dir
-        os.makedirs(folder, exist_ok=True)
-        path = os.path.join(folder, "index.html")
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(doc)
+
+
+def _write(path: str, doc: str) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(doc)
+
+
+def build(src_dir: str, out_dir: str, pro_dir: Optional[str] = None) -> list:
+    """The docs pages: the open-source core's, and (when ``pro_dir`` is given) Thriftor Pro's."""
+    global SLUGS
+    pages = [p for p in PAGES if p[3] == "core" or pro_dir]
+    SLUGS = {src: slug for src, slug, _, _ in pages}
+    written = []
+    pro_list = ""
+    if pro_dir:
+        items = []
+        for p_src, p_slug, p_title, p_group in pages:
+            if p_group == "pro":
+                _, _, p_desc, _ = _convert(open(os.path.join(pro_dir, p_src), encoding="utf-8").read(), "../")
+                items.append(f'<li><a href="{_href("../", p_slug)}"><strong>{html.escape(p_title)}</strong></a>: {html.escape(p_desc)}</li>')
+        pro_list = ('<h2 id="thriftor-pro">Thriftor Pro</h2><p>Guides for the paid features: acting on savings, budgets, '
+                    "and the signed records finance and security teams ask for.</p><ul>" + "".join(items) + "</ul>")
+    for i, (src, slug, nav_title, group) in enumerate(pages):
+        root = "../" * (2 if slug else 1)  # /docs/ or /docs/<slug>/
+        raw = open(os.path.join(pro_dir if group == "pro" else src_dir, src), encoding="utf-8").read()
+        body, title, desc, here = _convert(raw, root)
+        if not slug:
+            body += pro_list
+            here += '<li><a href="#thriftor-pro">Thriftor Pro</a></li>' if pro_list else ""
+
+        side, core_options, pro_options, shown_pro = [], [], [], False
+        for s_src, s_slug, s_title, s_group in pages:
+            href = _href(root, s_slug)
+            cur = ' aria-current="page"' if s_slug == slug else ""
+            if s_group == "pro" and not shown_pro:
+                side.append('<li class="group" aria-hidden="true">Thriftor Pro</li>')
+                shown_pro = True
+            side.append(f'<li><a href="{href}"{cur}>{s_title}</a>'
+                        + (f'<ol class="here">{here}</ol>' if s_slug == slug and here else "") + "</li>")
+            (pro_options if s_group == "pro" else core_options).append(
+                f'<option value="{href}"{" selected" if s_slug == slug else ""}>{s_title}</option>')
+        options = "".join(core_options) + (f'<optgroup label="Thriftor Pro">{"".join(pro_options)}</optgroup>' if pro_options else "")
+
+        prev_p = pages[i - 1] if i > 0 else None
+        next_p = pages[i + 1] if i + 1 < len(pages) else None
+        pager = '<nav class="pager" aria-label="Previous and next">'
+        if prev_p:
+            pager += f'<a href="{_href(root, prev_p[1])}"><span>Previous</span>{prev_p[2]}</a>'
+        if next_p:
+            pager += f'<a class="next" href="{_href(root, next_p[1])}"><span>Next</span>{next_p[2]}</a>'
+        pager += "</nav>"
+
+        pro = group == "pro"
+        doc = _shell(
+            page_title="Thriftor documentation" if not slug else f"{title} · Thriftor docs", desc=desc, title=title,
+            url=f"{SITE}/docs/{slug + '/' if slug else ''}", root=root, label="Documentation",
+            sub="Thriftor Pro · the paid features" if pro else "For the engineers setting Thriftor up · open-source core",
+            side="".join(side), options=options, body=body, pager=pager, nav_title=nav_title, current="docs",
+            built_by="Built by tools/build_docs.py from the docs/ folders of the thriftor and thriftor-pro repos. "
+                     "Edit the Markdown there, not this file.")
+        path = os.path.join(out_dir, slug, "index.html") if slug else os.path.join(out_dir, "index.html")
+        _write(path, doc)
         written.append(path)
     return written
 
 
+def build_security(content_dir: str, site_dir: str) -> list:
+    """/security/ from content/security.md: one page, with its own headings as the sidebar."""
+    raw = open(os.path.join(content_dir, "security.md"), encoding="utf-8").read()
+    root = "../"
+    body, title, desc, here = _convert(raw, root)
+    side = f'<li><a href="{root}security/" aria-current="page">{html.escape(title)}</a><ol class="here">{here}</ol></li>'
+    side += (f'<li><a href="{root}docs/data-and-security/">Data and security (technical detail)</a></li>'
+             f'<li><a href="{root}privacy.html">Privacy</a></li>')
+    doc = _shell(page_title="Security · Thriftor", desc=desc, title=title, url=f"{SITE}/security/", root=root,
+                 label="Security", sub="What we hold, what we don't, and what we haven't done yet", side=side, options="",
+                 body=body, pager="", nav_title="Security", current="security",
+                 built_by="Built by tools/build_docs.py from content/security.md. Edit the Markdown, not this file.")
+    path = os.path.join(site_dir, "security", "index.html")
+    _write(path, doc)
+    return [path]
+
+
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
+    site = os.path.join(here, "..")
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..", "thriftor", "docs")
-    for p in build(src, os.path.join(here, "..", "docs")):
-        print("wrote", os.path.relpath(p, os.path.join(here, "..")))
+    pro = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, "..", "..", "thriftor-pro", "docs")
+    if not os.path.isdir(pro):
+        print("note: the thriftor-pro docs folder wasn't found, so the Pro pages were not rebuilt.", file=sys.stderr)
+        pro = None
+    for p in build(src, os.path.join(site, "docs"), pro) + build_security(os.path.join(site, "content"), site):
+        print("wrote", os.path.relpath(p, site))
+    # Every page gets its fonts, share card, structured data and security policy.
+    sys.path.insert(0, here)
+    import build_site
+
+    raise SystemExit(build_site.main([]))
