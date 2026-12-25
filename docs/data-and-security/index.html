@@ -245,6 +245,7 @@ footer nav a:hover { color: #fff; }
 <p>Some Thriftor Pro features have to look at real requests to do their job. None of them run during a watch-only trial unless you set them up:</p>
 <ul>
 <li><strong>Model-switch trials and shadows</strong> send a small share of real requests to a second model in the background, to compare answers. That second model is a provider you choose, under your own key.</li>
+<li><strong>A redaction check</strong> sends a small share of real requests to the model you already use a second time with the personal data hidden and, when there's no score function, once more as they were. Nothing goes to anyone who hasn't had it already, and the hidden values are never written down.</li>
 <li><strong>The near-duplicate cache</strong> turns questions into embeddings with the embedding service you give it. The evidence it saves holds similarity scores, never text.</li>
 <li><strong>The equal-quality test</strong> scores answers with a grader you provide: your tests, your reference answers, or a judge model you choose.</li>
 </ul>

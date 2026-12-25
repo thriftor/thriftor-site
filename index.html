@@ -224,6 +224,14 @@ a.pill .go { color: #5EEAB8; }
 .feature p { margin-top: 10px; color: var(--ink-2); font-size: 1rem; }
 @media (max-width: 920px) { .features { grid-template-columns: minmax(0, 1fr); } }
 
+.screen.solid { background: var(--night); border-color: #1B2440; color: var(--night-fg); box-shadow: 0 30px 70px -40px rgba(7,11,22,.6); }
+.look-title { margin: 18px 0 0; font: 600 .82rem/1.4 var(--sans); color: #fff; }
+.look { list-style: none; margin: 8px 0 0; padding: 0; font-family: var(--sans); font-size: .88rem; line-height: 1.5; color: #B6C0D4; }
+.look li { position: relative; padding: 10px 0 10px 18px; border-top: 1px solid var(--night-line); }
+.look li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.look li.hot::before { background: #F87171; }
+.look b { color: #fff; font-weight: 600; }
+
 /* trial steps */
 .steps { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; }
 .steps li { padding: 26px 24px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
@@ -235,7 +243,7 @@ a.pill .go { color: #5EEAB8; }
 
 .drop { margin-top: 72px; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
 .drop h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
-.drop p { margin-top: 14px; color: var(--ink-2); }
+.drop > div:first-child p { margin-top: 14px; color: var(--ink-2); }
 .code { border-radius: 16px; background: var(--night); color: #D6DEEE; border: 1px solid #1B2440; box-shadow: 0 30px 70px -40px rgba(7,11,22,.6); overflow: hidden; min-width: 0; }
 .code-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--night-line); }
 .code-top .file { font-family: var(--mono); font-size: .78rem; color: var(--night-dim); }
@@ -491,7 +499,7 @@ footer nav a:hover { color: #fff; }
         <div class="feature">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
           <h3>See where the money goes</h3>
-          <p>Cost by step, conversation, team and user, at your negotiated rates and matched to your invoice. Spot runaway loops, cache misses, and the workflow eating half the budget.</p>
+          <p>Cost by step, team, customer and user, at your negotiated rates and matched to your invoice. Spot loops, cache misses, and the workflow eating half the budget.</p>
         </div>
         <div class="feature">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -507,6 +515,31 @@ footer nav a:hover { color: #fff; }
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
           <h3>A clear yes or no on new models</h3>
           <p>When a provider ships a new model, try it on a slice of real traffic in the background and get a signed verdict, step by step, before anyone switches.</p>
+        </div>
+      </div>
+
+      <div class="drop">
+        <div>
+          <span class="kicker">The spend page</span>
+          <h3 style="margin-top:12px">Open one page and know what changed.</h3>
+          <p>What AI cost this month, and where it's heading. If a step gets slower, costs more or stops running, the page says so, and shows what's behind a higher cost when the numbers can tell.</p>
+          <p>It counts only savings that have been proven, after taking off what the testing cost. The same summary can go to Slack or email every week.</p>
+        </div>
+        <div class="screen solid" role="img" aria-label="Illustrative spend page: $12,940 spent this month, heading for $18,300, $2,710 of proven savings, and three things that need a look.">
+          <div class="screen-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="screen-title">AI spend · December</span><span class="tag">Illustrative</span></div>
+          <div class="screen-body">
+            <div class="kpis">
+              <div class="kpi"><span>Spent so far</span><strong>$12,940</strong></div>
+              <div class="kpi"><span>Heading for</span><strong>$18,300</strong></div>
+              <div class="kpi win"><span>Proven savings</span><strong>$2,710</strong></div>
+            </div>
+            <p class="look-title">Needs a look</p>
+            <ul class="look">
+              <li class="hot"><b>research.extract</b> hasn't run since Tuesday, after running every day.</li>
+              <li><b>support.answer</b> costs 40% more per call than last week: prompts are 60% longer.</li>
+              <li><b>code.review</b>: 9% of answers stopped at the length limit, so they may be incomplete.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -596,6 +629,21 @@ llm = <span class="f">ThriftorChatModel</span>(
           <h3>Cross-user checks built in</h3>
           <p>If an agent's memory pulls another user's data into a prompt, Thriftor flags it, and can block it. The check runs inside your environment, like everything else.</p>
         </div>
+        <div class="sec-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.900-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span>
+          <h3>You decide where prompts can go</h3>
+          <p>List the providers and regions each step may use. Thriftor never moves a call to a model outside that list, and shows you where every call went.</p>
+        </div>
+        <div class="sec-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+          <h3>Runaway agents don't go unnoticed</h3>
+          <p>An agent stuck repeating itself, or a sudden jump in spend, raises an alert. You can also have a looping run stopped until a named person lets it go on. Every alert and stop is kept in a record you can sign and export.</p>
+        </div>
+        <div class="sec-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M4 12h6M4 17h9"/><path d="M15 14l2.500 2.500L22 12"/></svg></span>
+          <h3>Know what redaction costs you</h3>
+          <p>Hiding personal data can make answers worse. Bring the redaction tool you already use, and Thriftor tells you, step by step, where answers hold up and where they don't.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -639,6 +687,11 @@ llm = <span class="f">ThriftorChatModel</span>(
         <details>
           <summary>Can we stop a team from overspending?</summary>
           <p>Yes. Give each team a monthly budget and choose what happens as it fills up: alerts at the thresholds you pick, a warning when the month's pace means it will overrun, and at the limit either an alert only, a switch to a cheaper model, or a hard stop until the month turns. You can also cap what any one session, customer or hour can spend, so a runaway conversation stops long before it uses up the monthly budget.</p>
+        </details>
+        <details>
+          <summary>We hide personal data before it reaches a model. Does that hurt the answers?</summary>
+          <p>Sometimes, and it depends on the step. If you're about to switch redaction on, Thriftor can check first. It sends a redacted copy of a small share of your calls to the same model in the background and compares the answers. Your users still get today's answers. Each step then gets a clear result: safe to redact, hurts the answers, or not enough evidence yet.</p>
+          <p>We don't do the redacting, and we don't judge whether your tool finds everything. The check works with LangChain and LangGraph today.</p>
         </details>
         <details>
           <summary>Do you have SOC 2?</summary>
