@@ -386,7 +386,7 @@ function notify_(lead, lastThisHour) {
     to: NOTIFY_TO,
     replyTo: lead.email,
     name: 'Thriftor website',
-    subject: 'Trial request: ' + lead.company + ' (' + lead.name + ')',
+    subject: line_('Trial request: ' + lead.company + ' (' + lead.name + ')'),
     body: lines.join('\n')
   });
 }

@@ -237,6 +237,10 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8787        # Anthropic format
 <td>Require this token to read the live bill at <code>/thriftor/bill</code>.</td>
 </tr>
 <tr>
+<td><code>--keep N</code></td>
+<td>With <code>--ledger</code>, hold about this many of the latest calls in memory (default 50,000), so a gateway can run for months. The file keeps them all.</td>
+</tr>
+<tr>
 <td><code>--clients FILE</code></td>
 <td>Who may use the gateway: each caller sends its own key, and its team comes from this file. See below.</td>
 </tr>
